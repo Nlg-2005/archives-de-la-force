@@ -1018,6 +1018,41 @@ function tempsLecture(item) {
     return Math.max(1, Math.ceil(mots / 200));
 }
 
+// L'époque de chaque archive, pour le filtre par période.
+const epoquesArchives = {
+    "kotor": "ancienne-republique",
+    "the-acolyte": "haute-republique",
+    "episode-1": "republique-separatistes",
+    "episode-2": "republique-separatistes",
+    "the-clone-wars": "republique-separatistes",
+    "episode-3": "republique-separatistes",
+    "jedi-fallen-order-survivor": "empire",
+    "solo": "empire",
+    "obi-wan-kenobi": "empire",
+    "rebels": "empire",
+    "andor": "empire",
+    "rogue-one": "empire",
+    "episode-4": "rebellion",
+    "episode-5": "rebellion",
+    "star-wars-outlaws": "rebellion",
+    "episode-6": "rebellion",
+    "the-mandalorian": "nouvelle-republique",
+    "ahsoka": "nouvelle-republique",
+    "episode-7": "premier-ordre",
+    "episode-8": "premier-ordre",
+    "episode-9": "premier-ordre"
+};
+
+const nomsEpoques = {
+    "ancienne-republique": "Ancienne République",
+    "haute-republique": "Haute République",
+    "republique-separatistes": "République contre Séparatistes",
+    "empire": "Empire galactique",
+    "rebellion": "Rébellion contre l'Empire",
+    "nouvelle-republique": "Nouvelle République",
+    "premier-ordre": "Premier Ordre & Résistance"
+};
+
 // Choisit une archive au hasard, sans retomber sur la précédente.
 function archiveAuHasard(pool) {
     const derniere = sessionStorage.getItem("derniere-archive-aleatoire");
@@ -1040,6 +1075,7 @@ if (grille) {
     const champRecherche = document.getElementById("recherche");
     const boutonEffacer = document.getElementById("effacer-recherche");
     const champTri = document.getElementById("tri");
+    const champEpoque = document.getElementById("epoque");
     const compteur = document.getElementById("compteur");
     const boutonsFiltres = document.querySelectorAll(".filtre");
     const boutonAleatoire = document.getElementById("archive-aleatoire");
@@ -1051,8 +1087,19 @@ if (grille) {
     if (!["tous", "films", "series", "jeux"].includes(filtreActif)) filtreActif = "tous";
     let triActif = parametres.get("tri") || "chronologie";
     if (!["chronologie", "sortie-ancienne", "sortie-recente", "titre"].includes(triActif)) triActif = "chronologie";
+    let epoqueActive = parametres.get("epoque") || "toutes";
+    if (!["toutes", ...Object.keys(nomsEpoques)].includes(epoqueActive)) epoqueActive = "toutes";
     champRecherche.value = parametres.get("q") || "";
     champTri.value = triActif;
+    champEpoque.value = epoqueActive;
+
+    // Le nombre d'archives dans chaque époque du menu.
+    champEpoque.querySelectorAll("option").forEach((option) => {
+        const nombre = option.value === "toutes"
+            ? archivesSW.length
+            : archivesSW.filter((a) => epoquesArchives[a.id] === option.value).length;
+        option.textContent = `${option.textContent} (${nombre})`;
+    });
 
     let listeVisible = [...archivesSW];
 
@@ -1090,6 +1137,7 @@ if (grille) {
         if (champRecherche.value.trim()) params.set("q", champRecherche.value.trim());
         if (filtreActif !== "tous") params.set("filtre", filtreActif);
         if (triActif !== "chronologie") params.set("tri", triActif);
+        if (epoqueActive !== "toutes") params.set("epoque", epoqueActive);
         const adresse = params.toString() ? `?${params.toString()}` : window.location.pathname;
         window.history.replaceState(null, "", adresse);
     }
@@ -1100,8 +1148,9 @@ if (grille) {
 
         listeVisible = trierListe(archivesSW.filter((item) => {
             const bonFormat = filtreActif === "tous" || item.categorie === filtreActif;
+            const bonneEpoque = epoqueActive === "toutes" || epoquesArchives[item.id] === epoqueActive;
             const bonneRecherche = !recherche || texteRecherchable(item).includes(recherche);
-            return bonFormat && bonneRecherche;
+            return bonFormat && bonneEpoque && bonneRecherche;
         }));
 
         compteur.textContent = `${listeVisible.length} / ${archivesSW.length} archives affichées`;
@@ -1115,6 +1164,8 @@ if (grille) {
                 </div>`;
             document.getElementById("reinitialiser").addEventListener("click", () => {
                 champRecherche.value = "";
+                epoqueActive = "toutes";
+                champEpoque.value = "toutes";
                 choisirFiltre("tous");
                 afficherGrille();
                 champRecherche.focus();
@@ -1131,6 +1182,7 @@ if (grille) {
                 <span class="carte-titre">${item.titre}</span>
                 <span class="carte-chrono">${item.chronologieGalactique}</span>
                 <span class="carte-epoque">${item.epoque}</span>
+                <span class="carte-periode">${nomsEpoques[epoquesArchives[item.id]]}</span>
                 <span class="carte-heros"><strong>Héros :</strong> ${item.heros}</span>
                 <span class="carte-citation">${item.citation}</span>
                 <span class="carte-details">
@@ -1171,6 +1223,11 @@ if (grille) {
 
     champTri.addEventListener("change", () => {
         triActif = champTri.value;
+        afficherGrille();
+    });
+
+    champEpoque.addEventListener("change", () => {
+        epoqueActive = champEpoque.value;
         afficherGrille();
     });
 

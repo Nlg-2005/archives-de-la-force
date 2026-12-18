@@ -588,6 +588,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 
+.carte-periode {
+    align-self: flex-start;
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--carte-accent);
+    border-radius: 999px;
+    color: var(--carte-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
 .carte-citation {
     color: var(--texte);
     font-style: italic;
