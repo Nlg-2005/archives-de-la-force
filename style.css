@@ -1299,3 +1299,58 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .page-carte-large {
     width: min(1480px, calc(100% - 2rem));
 }
+
+/* ---------- Page planète ---------- */
+.page-planete {
+    max-width: 860px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+.lien-retour {
+    color: var(--accent-secondaire);
+    font-weight: 700;
+}
+
+.etiquette-planete {
+    color: #ff6b5e;
+    font-family: "Orbitron", sans-serif;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    margin-top: 1.5rem;
+}
+
+.titre-planete {
+    font-family: "Orbitron", sans-serif;
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    margin: 0.4rem 0;
+    text-shadow: 0 0 26px rgba(225, 6, 0, 0.45);
+}
+
+.accroche-planete {
+    color: var(--texte-doux);
+    font-size: 1.1rem;
+    border-left: 4px solid var(--accent);
+    padding-left: 1rem;
+    margin-bottom: 2rem;
+}
+
+.section-planete {
+    margin-bottom: 1.8rem;
+}
+
+.section-planete h2 {
+    font-family: "Orbitron", sans-serif;
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 0.4rem;
+    margin-bottom: 0.8rem;
+}
+
+.section-planete p {
+    color: var(--texte-doux);
+    line-height: 1.75;
+}
