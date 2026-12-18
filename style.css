@@ -926,7 +926,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* ---------- Carte galactique ---------- */
 .zone-carte {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
     align-items: start;
 }
@@ -1125,8 +1125,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .fiche-planete {
-    position: sticky;
-    top: 5.5rem;
     padding: 1.5rem;
     background: linear-gradient(145deg, var(--surface) 0%, #0a0a0c 100%);
     border: 1px solid var(--bordure);
@@ -1295,4 +1293,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
         transition: none !important;
         animation: none !important;
     }
+}
+
+
+.page-carte-large {
+    width: min(1480px, calc(100% - 2rem));
 }

@@ -187,17 +187,21 @@ function afficherCarte() {
             "Alderaan": [12, 16, "start"], "Kuat": [14, -10, "start"],
             "Tython": [-12, 16, "end"], "Dathomir": [-12, -10, "end"],
             "Mandalore": [0, 24, "middle"], "Akiva": [12, 10, "start"],
-            "Ord Mantell": [-12, -12, "end"], "Yavin 4": [12, -12, "start"],
+            "Yavin 4": [12, -12, "start"],
             "Tatooine": [-12, 16, "end"], "Géonosis": [12, -12, "start"],
             "Kamino": [12, 18, "start"], "Scarif": [12, -12, "start"],
             "Mustafar": [-12, -10, "end"], "Dagobah": [0, 24, "middle"],
             "Utapau": [12, -8, "start"], "Hoth": [-12, 16, "end"],
             "Bespin": [12, -12, "start"], "Mimban": [-12, 4, "end"],
-            "Pasaana": [12, 4, "start"], "Lothal": [-12, -8, "end"],
-            "Bogano": [0, 26, "middle"], "Cantonica": [0, 26, "middle"],
-            "Atollon": [-12, -8, "end"], "Kessel": [-12, -8, "end"],
+            "Pasaana": [12, 4, "start"],
+            "Bogano": [0, 26, "middle"],
+            "Kessel": [-12, -8, "end"],
             "Nal Hutta": [-12, -8, "end"], "Kamino": [-12, 20, "end"],
-            "Nevarro": [12, 16, "start"], "Peridea": [0, 30, "middle"]
+            "Nevarro": [12, 16, "start"], "Peridea": [0, 30, "middle"],
+            "Cantonica": [0, -16, "middle"], "Korriban / Moraband": [0, 28, "middle"],
+            "Felucia": [-12, 20, "end"], "Atollon": [12, -14, "start"],
+            "Jabiim": [-12, 20, "end"], "Lothal": [0, -16, "middle"],
+            "Ilum / Base Starkiller": [0, -16, "middle"], "Ord Mantell": [0, 28, "middle"]
         };
         const [ex, ey, ancre] = etiquettes[planete.nom] || [10, -8, "start"];
         return `
