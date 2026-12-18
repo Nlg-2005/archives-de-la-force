@@ -938,6 +938,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 #carte-galaxie {
     width: 100%;
     height: auto;
+    aspect-ratio: 1 / 1;
     display: block;
     background:
         radial-gradient(circle at 55% 42%, rgba(225, 6, 0, 0.16), transparent 58%),
@@ -985,7 +986,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .anneaux-projection {
-    transform-origin: 546px 408px;
+    transform-origin: 544px 412px;
     animation: hologramme-tourne 90s linear infinite;
 }
 

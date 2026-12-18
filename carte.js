@@ -88,11 +88,11 @@ const compteurPlanetes = document.getElementById("compteur-planetes");
 function coordonneesGrille(grille) {
     const colonne = grille.charCodeAt(0) - 65; // A = 0, U = 20
     const ligne = parseInt(grille.slice(2), 10) - 1; // 1 = 0, 21 = 20
-    return [40 + colonne * 46, 40 + ligne * 46];
+    return [62 + colonne * 43.8, 62 + ligne * 43.8];
 }
 
 function positionPlanete(planete) {
-    if (planete.horsCarte) return [905, 95];
+    if (planete.horsCarte) return [862, 112];
     const [x, y] = coordonneesGrille(planete.grille);
     const [dx, dy] = planete.decalage || [0, 0];
     return [x + dx, y + dy];
@@ -123,18 +123,18 @@ function fondCarte() {
     for (let bras = 0; bras < 4; bras++) {
         for (let i = 0; i < 190; i++) {
             const t = hasard();
-            const rayon = 35 + t * 430;
+            const rayon = 35 + t * 452;
             const angle = bras * (Math.PI / 2) + t * 2.6 + (hasard() - 0.5) * 0.55;
             const x = centreX + Math.cos(angle) * rayon;
             const y = centreY + Math.sin(angle) * rayon * 0.92;
-            if (x < 45 || x > 955 || y < 45 || y > 955) continue;
+            if (x < 30 || x > 970 || y < 30 || y > 970) continue;
             const taille = 0.7 + hasard() * 1.9;
             const opacite = (0.16 + hasard() * 0.62) * (1 - t * 0.45);
             fond += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${taille.toFixed(1)}" class="etoile-hologramme" opacity="${opacite.toFixed(2)}"/>`;
         }
     }
     // Anneaux de projection qui tournent lentement, comme un vrai hologramme.
-    fond += `<g class="anneaux-projection"><circle cx="${centreX}" cy="${centreY}" r="468" class="anneau-projection"/><circle cx="${centreX}" cy="${centreY}" r="486" class="anneau-projection anneau-projection-2"/></g>`;
+    fond += `<g class="anneaux-projection"><circle cx="${centreX}" cy="${centreY}" r="438" class="anneau-projection"/><circle cx="${centreX}" cy="${centreY}" r="454" class="anneau-projection anneau-projection-2"/></g>`;
     // Anneaux des régions, centrés sur le Noyau (Coruscant, L-9).
     const [cx, cy] = coordonneesGrille("L-9");
     const anneaux = [70, 130, 195, 265, 340, 450];
@@ -144,19 +144,20 @@ function fondCarte() {
     const nomsRegions = [
         [cx - 88, cy + 62, "Noyau"], [cx - 168, cy - 58, "Colonies"],
         [cx - 252, cy + 118, "Bordure Intérieure"], [cx + 118, cy + 252, "Expansion"],
-        [cx - 318, cy + 238, "Bordure Médiane"], [cx + 300, cy + 392, "Bordure Extérieure"]
+        [cx - 318, cy + 238, "Bordure Médiane"]
     ];
     for (const [x, y, nom] of nomsRegions) {
         fond += `<text x="${x}" y="${y}" class="nom-region">${nom}</text>`;
     }
     fond += `<text x="82" y="300" class="nom-region">Régions Inconnues</text>`;
+    fond += `<text x="938" y="${cy + 392}" text-anchor="end" class="nom-region">Bordure Extérieure</text>`;
     // Grille A-U / 1-21.
     for (let i = 0; i <= 20; i++) {
-        const p = 40 + i * 46;
-        fond += `<line x1="${p}" y1="40" x2="${p}" y2="960" class="ligne-grille"/>`;
-        fond += `<line x1="40" y1="${p}" x2="960" y2="${p}" class="ligne-grille"/>`;
-        fond += `<text x="${p}" y="28" class="etiquette-grille">${String.fromCharCode(65 + i)}</text>`;
-        fond += `<text x="18" y="${p + 4}" class="etiquette-grille">${i + 1}</text>`;
+        const p = 62 + i * 43.8;
+        fond += `<line x1="${p}" y1="62" x2="${p}" y2="938" class="ligne-grille"/>`;
+        fond += `<line x1="62" y1="${p}" x2="938" y2="${p}" class="ligne-grille"/>`;
+        fond += `<text x="${p}" y="42" class="etiquette-grille">${String.fromCharCode(65 + i)}</text>`;
+        fond += `<text x="34" y="${p + 4}" class="etiquette-grille">${i + 1}</text>`;
     }
     // Routes hyperspatiales.
     for (const [depart, arrivee] of routesHyperspatiales) {
@@ -168,8 +169,8 @@ function fondCarte() {
         fond += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="route-hyperspatiale"/>`;
     }
     // Encadré hors galaxie pour Peridea.
-    fond += `<rect x="800" y="45" width="170" height="105" class="encadre-hors-carte"/>`;
-    fond += `<text x="885" y="68" class="nom-region nom-region-centre">Hors galaxie</text>`;
+    fond += `<rect x="778" y="58" width="168" height="104" class="encadre-hors-carte"/>`;
+    fond += `<text x="862" y="82" class="nom-region nom-region-centre">Hors galaxie</text>`;
     return fond;
 }
 
