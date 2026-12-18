@@ -228,7 +228,7 @@ function afficherCarte() {
     });
 }
 
-function choisirPlanete(nom) {
+function choisirPlanete(nom, defiler = true) {
     const planete = planetes.find((p) => p.nom === nom);
     if (!planete) return;
     planeteChoisie = nom;
@@ -243,6 +243,9 @@ function choisirPlanete(nom) {
         <p>${planete.description}</p>
         <h4>Dans tes archives</h4>
         <ul class="liens-archives">${liens}</ul>`;
+    if (defiler) {
+        fichePlanete.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
     afficherCarte();
 }
 
@@ -289,4 +292,4 @@ svg.addEventListener("pointermove", (evenement) => {
 window.addEventListener("pointerup", () => { glissement = null; });
 
 afficherCarte();
-choisirPlanete("Coruscant");
+choisirPlanete("Coruscant", false);
