@@ -115,6 +115,10 @@ function fondCarte() {
         const [x1, y1] = positionPlanete(a);
         const [x2, y2] = positionPlanete(b);
         fond += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="route-hyperspatiale"/>`;
+        // Un vaisseau en vitesse lumière voyage sur chaque route, en permanence.
+        const duree = 6 + Math.hypot(x2 - x1, y2 - y1) / 45;
+        fond += `<g class="vaisseau-route"><circle r="3.2" class="vaisseau-point"/><line x1="-26" y1="0" x2="-4" y2="0" class="vaisseau-trainee"/><animateMotion dur="${duree.toFixed(1)}s" repeatCount="indefinite" rotate="auto" path="M ${x1} ${y1} L ${x2} ${y2}"/></g>`;
+        fond += `<g class="vaisseau-route vaisseau-retour"><circle r="2.4" class="vaisseau-point"/><line x1="-18" y1="0" x2="-3" y2="0" class="vaisseau-trainee"/><animateMotion dur="${(duree * 1.4).toFixed(1)}s" begin="-${(duree / 2).toFixed(1)}s" repeatCount="indefinite" rotate="auto" path="M ${x2} ${y2} L ${x1} ${y1}"/></g>`;
     }
     // Encadré hors galaxie pour Peridea.
     fond += `<rect x="778" y="58" width="168" height="104" class="encadre-hors-carte"/>`;
@@ -163,7 +167,7 @@ function afficherCarte() {
                 <text x="${x + ex}" y="${y + ey}" text-anchor="${ancre}" class="nom-planete">${planete.nom}</text>
             </g>`;
     }).join("");
-    svg.innerHTML = fondCarte() + points;
+    svg.innerHTML = fondCarte() + points + `<g id="evenements-carte"></g>`;
     svg.querySelectorAll(".point-planete").forEach((point) => {
         const choisir = () => {
             window.location.href = "planete.html?nom=" + encodeURIComponent(point.dataset.planete);
@@ -243,3 +247,36 @@ window.addEventListener("pointerup", () => { glissement = null; });
 
 afficherCarte();
 choisirPlanete("Coruscant", false);
+
+// Événements temporaires : batailles, comètes et signaux, au hasard.
+function evenementCarte() {
+    const couche = document.getElementById("evenements-carte");
+    if (!couche) return;
+    const type = Math.random();
+    let html = "";
+    if (type < 0.45) {
+        // Bataille près d'une planète : éclairs rouges et bleus qui s'échangent.
+        const planete = planetes[Math.floor(Math.random() * planetes.length)];
+        const [x, y] = positionPlanete(planete);
+        for (let i = 0; i < 7; i++) {
+            const dx = (Math.random() - 0.5) * 70, dy = (Math.random() - 0.5) * 70;
+            html += `<line x1="${x + dx}" y1="${y + dy}" x2="${x - dx}" y2="${y - dy}" class="tir-bataille ${i % 2 ? "tir-bleu" : "tir-rouge"}" style="animation-delay:${(i * 0.22).toFixed(2)}s"/>`;
+        }
+        html += `<circle cx="${x}" cy="${y}" r="16" class="explosion-bataille"/><text x="${x}" y="${y - 26}" text-anchor="middle" class="texte-bataille">BATAILLE</text>`;
+    } else if (type < 0.75) {
+        // Comète qui traverse la galaxie.
+        const y = 120 + Math.random() * 700;
+        html += `<g class="comete"><circle r="3.5" class="vaisseau-point"/><line x1="-70" y1="14" x2="-4" y2="0" class="comete-trainee"/><animateMotion dur="4.5s" repeatCount="1" path="M -80 ${y} L 1080 ${y - 180}"/></g>`;
+    } else {
+        // Signal de détresse qui clignote sur une planète.
+        const planete = planetes[Math.floor(Math.random() * planetes.length)];
+        const [x, y] = positionPlanete(planete);
+        html += `<circle cx="${x}" cy="${y}" r="10" class="signal-detresse"/><circle cx="${x}" cy="${y}" r="20" class="signal-detresse signal-2"/><text x="${x}" y="${y - 30}" text-anchor="middle" class="texte-signal">SOS</text>`;
+    }
+    const groupe = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    groupe.innerHTML = html;
+    couche.appendChild(groupe);
+    setTimeout(() => groupe.remove(), 5200);
+}
+setInterval(evenementCarte, 6500);
+setTimeout(evenementCarte, 1800);
