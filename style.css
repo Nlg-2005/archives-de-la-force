@@ -1428,3 +1428,22 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     color: var(--texte-doux);
     line-height: 1.75;
 }
+
+
+.image-faction {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--couleur-faction, var(--bordure));
+    box-shadow: 0 0 30px var(--couleur-faction, transparent);
+    margin-bottom: 1rem;
+}
+
+.lien-galerie {
+    margin-bottom: 1.8rem;
+}
+
+.lien-galerie a {
+    color: var(--couleur-faction, var(--accent-secondaire));
+    font-weight: 700;
+}
