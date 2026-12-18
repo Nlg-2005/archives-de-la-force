@@ -1442,3 +1442,86 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 .carte-image { width: 100%; height: auto; display: block; border: 1px solid var(--carte-accent, var(--bordure)); margin-bottom: 0.8rem; }
 .image-fiche { width: 100%; height: auto; display: block; border: 1px solid var(--bordure); margin: 1rem 0; }
+
+/* ---------- Mouvement : images vivantes et hologramme amélioré ---------- */
+
+/* L'image de faction respire : zoom très lent, comme une caméra qui avance */
+.image-faction {
+    animation: image-respire 24s ease-in-out infinite alternate;
+}
+
+@keyframes image-respire {
+    from { transform: scale(1); filter: brightness(1); }
+    to { transform: scale(1.06); filter: brightness(1.12); }
+}
+
+/* Les boutons de faction et de soldat brillent au survol */
+.bouton-faction, .bouton-soldat {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bouton-faction:hover, .bouton-soldat:hover {
+    transform: translateY(-2px);
+}
+
+/* Les cartes d'archives se soulèvent au survol */
+.carte-archive {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.carte-archive:hover {
+    transform: translateY(-4px);
+}
+
+/* Le fond étoilé du hero dérive lentement */
+.hero-galaxie::before {
+    animation: etoiles-derive 60s linear infinite alternate;
+}
+
+@keyframes etoiles-derive {
+    from { transform: translateY(0); }
+    to { transform: translateY(-18px); }
+}
+
+/* Carte galactique : les routes hyperspatiales défilent comme un flux */
+.route-hyperspatiale {
+    animation: route-flux 2.4s linear infinite;
+}
+
+@keyframes route-flux {
+    to { stroke-dashoffset: -26; }
+}
+
+/* Les halos des planètes pulsent doucement */
+.halo-planete {
+    animation: halo-pulse 3.2s ease-in-out infinite;
+    transform-origin: center;
+    transform-box: fill-box;
+}
+
+@keyframes halo-pulse {
+    0%, 100% { opacity: 0.55; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.35); }
+}
+
+/* Le cœur de la galaxie bat lentement */
+.coeur-galaxie {
+    animation: coeur-bat 5s ease-in-out infinite;
+    transform-origin: center;
+    transform-box: fill-box;
+}
+
+@keyframes coeur-bat {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.25); opacity: 1; }
+}
+
+/* Les étoiles de la spirale scintillent */
+.etoile-hologramme {
+    animation: etoile-scintille 4s ease-in-out infinite alternate;
+}
+
+@keyframes etoile-scintille {
+    from { opacity: 0.35; }
+    to { opacity: 1; }
+}
