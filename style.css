@@ -477,7 +477,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     display: flex;
     flex-direction: column;
     gap: 0.55rem;
-    min-height: 240px;
+    min-height: 300px;
     padding: 1.45rem;
     color: var(--texte);
     text-decoration: none;
@@ -569,6 +569,72 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .carte-ouvrir {
     color: var(--carte-accent);
     font-weight: 700;
+}
+
+
+.carte-citation {
+    color: var(--texte);
+    font-style: italic;
+    font-size: 0.92rem;
+    padding-left: 0.8rem;
+    border-left: 3px solid var(--carte-accent);
+}
+
+.carte-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    color: var(--texte-doux);
+    font-size: 0.85rem;
+}
+
+.carte-details strong {
+    color: var(--texte);
+}
+
+.archives-liees {
+    margin-top: 2rem;
+}
+
+.archives-liees h2 {
+    font-size: 1.3rem;
+    color: var(--accent-secondaire);
+    margin-bottom: 1.1rem;
+}
+
+.grille-liees {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+}
+
+.carte-liee {
+    --carte-accent: var(--accent);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.2rem 1.4rem;
+    background: linear-gradient(145deg, var(--surface) 0%, #070a12 100%);
+    border: 1px solid var(--bordure);
+    border-top: 3px solid var(--carte-accent);
+    border-radius: var(--rayon);
+    color: var(--texte-doux);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.carte-liee strong {
+    color: var(--texte);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.98rem;
+    line-height: 1.4;
+}
+
+.carte-liee:hover {
+    transform: translateY(-4px);
+    border-color: var(--carte-accent);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--carte-accent) 30%, transparent);
 }
 
 /* ---------- 5. Page fiche ---------- */

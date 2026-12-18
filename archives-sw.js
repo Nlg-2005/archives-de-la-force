@@ -861,6 +861,15 @@ function texteRecherchable(item) {
     );
 }
 
+// Temps de lecture estimé de la fiche, à partir des textes.
+function tempsLecture(item) {
+    const mots = [...item.contexte, ...item.histoirePasse, ...item.enjeuxForceEtLore]
+        .join(" ")
+        .split(/\s+/)
+        .length;
+    return Math.max(1, Math.ceil(mots / 200));
+}
+
 // Choisit une archive au hasard, sans retomber sur la précédente.
 function archiveAuHasard(pool) {
     const derniere = sessionStorage.getItem("derniere-archive-aleatoire");
@@ -975,8 +984,13 @@ if (grille) {
                 <span class="carte-chrono">${item.chronologieGalactique}</span>
                 <span class="carte-epoque">${item.epoque}</span>
                 <span class="carte-heros"><strong>Héros :</strong> ${item.heros}</span>
+                <span class="carte-citation">${item.citation}</span>
+                <span class="carte-details">
+                    <span><strong>Antagonistes :</strong> ${item.factionEnnemie}</span>
+                    <span><strong>Enjeu central :</strong> ${item.relique}</span>
+                </span>
                 <span class="carte-bas">
-                    <span class="carte-annee">${item.anneeSortie}</span>
+                    <span class="carte-annee">${item.anneeSortie} · ${tempsLecture(item)} min de lecture</span>
                     <span class="carte-ouvrir">Ouvrir la fiche →</span>
                 </span>
             </a>
@@ -1058,6 +1072,12 @@ if (zoneFiche) {
         const precedent = index > 0 ? archivesSW[index - 1] : null;
         const suivant = index < archivesSW.length - 1 ? archivesSW[index + 1] : null;
 
+        // Trois archives du même format, les plus proches dans la chronologie.
+        const liees = archivesSW
+            .filter((archive) => archive.categorie === item.categorie && archive.id !== item.id)
+            .sort((a, b) => Math.abs(archivesSW.indexOf(a) - index) - Math.abs(archivesSW.indexOf(b) - index))
+            .slice(0, 3);
+
         zoneFiche.innerHTML = `
             <header class="fiche-entete">
                 <p class="fiche-etiquette">Archive ${item.num} // ${nomsFormats[item.categorie]} // ${item.chronologieGalactique}</p>
@@ -1065,6 +1085,9 @@ if (zoneFiche) {
                 <div class="fiche-badges">
                     <span><strong>Héros :</strong> ${item.heros}</span>
                     <span><strong>Cadre :</strong> ${item.epoque}</span>
+                    <span><strong>Position :</strong> archive ${index + 1} sur ${archivesSW.length}</span>
+                    <span><strong>Lecture :</strong> environ ${tempsLecture(item)} min</span>
+                    <span><strong>Personnages &amp; mondes :</strong> ${item.personnagesEtLieux.length} fiches</span>
                 </div>
             </header>
 
@@ -1080,6 +1103,10 @@ if (zoneFiche) {
                 <div class="boite-info">
                     <small>Artefact / Enjeu central</small>
                     <strong>${item.relique}</strong>
+                </div>
+                <div class="boite-info">
+                    <small>Chronologie galactique</small>
+                    <strong>${item.chronologieGalactique}</strong>
                 </div>
             </div>
 
@@ -1115,6 +1142,19 @@ if (zoneFiche) {
                             <strong>${perso.nom}</strong>
                             <span>${perso.role}</span>
                         </div>
+                    `).join("")}
+                </div>
+            </section>
+
+            <section class="archives-liees">
+                <h2>À explorer ensuite</h2>
+                <div class="grille-liees">
+                    ${liees.map((archive) => `
+                        <a class="carte-liee" href="fiche.html?id=${archive.id}" style="--carte-accent: ${archive.couleurPrincipale}">
+                            <span class="carte-numero">ARCHIVE ${archive.num} · ${archive.anneeSortie}</span>
+                            <strong>${archive.titre}</strong>
+                            <span>${archive.chronologieGalactique}</span>
+                        </a>
                     `).join("")}
                 </div>
             </section>
