@@ -2159,5 +2159,77 @@ const personnagesGalaxie = [
         "histoire": "Choisis pour leur puissance et leur colère, les apprentis Sith subissent un entraînement brutal destiné à briser toute compassion : Maul est élevé comme une arme, Dooku converti par ambition, Anakin séduit par la peur de perdre Padmé. Ils exécutent les basses œuvres de leur maître, assassinats, guerres et manipulations, tout en complotant leur ascension. La plupart meurent avant de régner, remplacés sans pitié, comme l'exige la philosophie sith : seuls les plus forts survivent, et la trahison est à la fois le crime et la voie du pouvoir. Cette logique de succession violente assure, selon Dark Bane, que chaque génération de Sith est plus forte et plus rusée que la précédente, jusqu'à la victoire finale.",
         "arme": "Sabre laser à lame rouge, éclairs de Force, bure noire à capuche",
         "citation": "« Enfin, nous nous révélerons aux Jedi. »"
+    },
+    {
+        "affiliation": "Empire",
+        "arme": "Sabre laser double rotatif à lame rouge, l'arme signature des Inquisiteurs.",
+        "citation": "Je sais qui tu es, Obi-Wan.",
+        "histoire": "Enfant padawan au Temple de Coruscant, Reva survit à l'Ordre 66 en se cachant parmi les corps de ses camarades, puis voit Anakin Skywalker massacrer les siens. Recueillie par l'Empire, elle devient la Troisième Sœur, mais son vrai but reste secret : approcher Dark Vador pour le tuer et venger les Jedi. Dix ans après la chute de la République, elle traque Obi-Wan Kenobi sur Daiyu et Mapuzo, capture la jeune Leia Organa et manque de peu de réussir. Transpercée par Vador sur Jabiim, elle survit, renonce à sa vengeance et épargne Luke sur Tatooine, choisissant enfin de ne pas devenir ce qu'elle haïssait.",
+        "nom": "Reva Sevander",
+        "presentation": "Reva Sevander est une jeune femme humaine à la peau brune, aux cheveux noirs tressés serrés et au regard brûlant de colère contenue. Ancienne padawan du Temple Jedi, elle porte l'armure noire des Inquisiteurs, aux plaques anguleuses marquées du symbole impérial, avec une cape sombre et des gants renforcés. Son visage fin et déterminé ne cache jamais son impatience : Reva avance toujours trop vite, parle trop fort et défie ses supérieurs. Tout en elle trahit une survivante qui a transformé sa peur d'enfant en rage permanente contre l'Empire.",
+        "titre": "Troisième Sœur de l'Inquisitorius"
+    },
+    {
+        "affiliation": "Empire",
+        "arme": "Sabre laser double rotatif à lame rouge, utilisé aussi pour voler en hélice.",
+        "citation": "Tu ne peux pas m'échapper, Jedi.",
+        "histoire": "Ancien Jedi passé du côté de l'Empire, le Huitième Frère traque les survivants de l'Ordre 66 et les enfants sensibles à la Force. Sur Malachor, il affronte Kanan Jarrus, Ezra Bridger et Ahsoka Tano dans les ruines du temple Sith, aux côtés du Cinquième Frère et de la Septième Sœur. Le duel tourne mal : Kanan le blesse et endommage son sabre rotatif. En tentant de s'enfuir en faisant tournoyer sa lame comme une hélice, le mécanisme brisé lâche, et il chute dans le vide, victime de sa propre arme. Son agilité légendaire ne lui aura servi à rien face à un Jedi aveugle guidé par la Force.",
+        "nom": "Huitième Frère",
+        "presentation": "Le Huitième Frère est un Terrelian Jango Jumper, humanoïde musclé à la peau gris-vert et aux traits reptiliens, capable de bonds prodigieux grâce à ses jambes puissantes. Il porte l'armure noire et rouge des Inquisiteurs, un casque intégral aux yeux lumineux et un masque respiratoire qui déforme sa voix. Agile comme un prédateur, il escalade, saute et fond sur ses proies sans un bruit. Son allure d'assassin acrobate contraste avec la lourdeur des autres Inquisiteurs : lui chasse en mouvement, toujours en hauteur, toujours prêt à bondir.",
+        "titre": "Inquisiteur de l'Empire"
+    },
+    {
+        "affiliation": "Empire",
+        "arme": "Sabre laser double rotatif à lame rouge, manié avec une force brute écrasante.",
+        "citation": "Je peux sentir ta peur, petit Jedi.",
+        "histoire": "Ancienne Jedi devenue Inquisitrice, la Neuvième Sœur traque les fugitifs de la Force pour le compte de l'Empire. Sur Kashyyyk puis sur Bogano et Zeffo, elle affronte le jeune Cal Kestis, qu'elle sous-estime avant d'être vaincue et de perdre un œil dans leur duel. Humiliée, elle prépare sa revanche pendant des années. Sur Coruscant, elle piège de nouveau Cal et menace ses alliés, mais le Jedi, devenu plus fort, la terrasse définitivement. Sa chute montre que même la force brute et la lecture des esprits ne suffisent pas face à un Jedi qui a surmonté sa peur. Elle reste l'une des Inquisitrices les plus redoutées, et des plus haïes, de toute la galaxie impériale.",
+        "nom": "Neuvième Sœur",
+        "presentation": "La Neuvième Sœur est une Dowutin massive, géante à la peau grise, au visage large barré d'une cicatrice et à un œil manquant remplacé par une prothèse. Haute de plus de deux mètres, elle écrase ses adversaires par sa seule présence, sanglée dans une armure noire d'Inquisitrice aux plaques épaisses. Sa voix grave et moqueuse contraste avec sa brutalité : elle lit les émotions et les pensées superficielles de ses proies, ce qui la rend redoutable en interrogatoire. Chaque pas fait trembler le sol, chaque sourire promet de la douleur.",
+        "titre": "Inquisitrice de l'Empire"
+    },
+    {
+        "affiliation": "Empire",
+        "arme": "Sabre laser double rotatif à lame rouge, guidé par sa perception de la Force.",
+        "citation": "La Force me montre tout ce que tu caches.",
+        "histoire": "Maître Jedi pendant la Guerre des Clones, Prosset Dibs conteste les décisions du Conseil et finit emprisonné après un affrontement avec Mace Windu. Brisé par l'Ordre 66 et la chute des Jedi, il rejoint l'Empire et devient le Dixième Frère. Chargé de traquer les Jedi cachés, il suit la piste de Jocasta Nu, l'ancienne bibliothécaire du Temple, jusqu'à ses archives secrètes. La confrontation tourne à son désavantage, et sa traque s'achève dans la violence, laissant l'image d'un Jedi déchu consumé par le ressentiment envers l'Ordre qu'il servait autrefois. Son histoire rappelle que les Inquisiteurs étaient d'abord des Jedi brisés, retournés contre leurs anciens frères.",
+        "nom": "Dixième Frère",
+        "presentation": "Le Dixième Frère, autrefois le maître Jedi Prosset Dibs, est un Miraluka sans yeux, dont le visage est couvert d'un masque d'Inquisiteur noir et rouge ne laissant voir que sa bouche. Grand et mince, il porte l'armure sombre de l'Inquisitorius et se déplace avec une précision troublante, guidé uniquement par la Force. Son absence de regard le rend plus inquiétant encore : il perçoit les émotions, les intentions et les mensonges. Calme, méthodique et rancunier, il parle doucement, comme un juge qui a déjà prononcé la sentence.",
+        "titre": "Inquisiteur de l'Empire"
+    },
+    {
+        "affiliation": "Empire",
+        "arme": "Sabre laser double rotatif à lame rouge, manié avec agressivité.",
+        "citation": "Les Jedi t'ont abandonné, comme ils m'ont abandonnée.",
+        "histoire": "Padawan Jedi pendant la Guerre des Clones, Iskat Akaris survit à l'Ordre 66 mais est capturée et retournée par l'Empire, devenant la Treizième Sœur. Envoyée traquer les Jedi survivants, elle affronte notamment Cal Kestis et croise la route d'autres fugitifs de la Force. Sa cruauté et son impulsivité la rendent dangereuse, mais aussi imprévisible pour ses propres supérieurs. Derrière la chasseresse se cache une jeune femme qui n'a jamais digéré l'abandon de l'Ordre Jedi, et qui fait payer aux autres la douleur de sa propre chute dans le côté obscur. Pour l'Empire, elle n'était qu'un outil de chasse, remplaçable comme tous les autres Inquisiteurs de la galaxie.",
+        "nom": "Treizième Sœur",
+        "presentation": "La Treizième Sœur, née Iskat Akaris, est une humaine à la peau pâle marquée de tatouages sombres, aux cheveux rasés sur les côtés et au regard dur d'ancienne padawan brisée. Elle porte l'armure noire des Inquisiteurs, ajustée et menaçante, avec le symbole impérial sur la poitrine. Agressive et instable, elle aime provoquer ses proies avant de frapper, savourant leur peur. Son visage garde les traces de ses années de guerre : cicatrices, fatigue et une colère qui ne s'éteint jamais, même au repos.",
+        "titre": "Inquisitrice de l'Empire"
+    },
+    {
+        "affiliation": "Empire",
+        "arme": "Sabre laser double rotatif à lame rouge, l'arme standard des Inquisiteurs.",
+        "citation": "L'Empire ne laisse aucun Jedi s'échapper.",
+        "histoire": "Ancienne Jedi retournée par l'Empire, la Quatrième Sœur sert l'Inquisitorius dans la traque des survivants de l'Ordre 66. Dix ans après la chute de la République, elle participe à la chasse contre Obi-Wan Kenobi, aux côtés du Grand Inquisiteur, du Cinquième Frère et de la Troisième Sœur. Présente sur Daiyu et lors des opérations impériales contre le réseau de la Voie, elle exécute les ordres sans état d'âme apparent. Son destin exact reste dans l'ombre, comme celui de beaucoup d'Inquisiteurs disparus sans laisser de trace dans les archives impériales. Comme ses frères et sœurs d'armes, elle chassait sans relâche, de planète en planète, sans jamais montrer son visage.",
+        "nom": "Quatrième Sœur",
+        "presentation": "La Quatrième Sœur est une humaine au visage caché sous un casque noir d'Inquisitrice aux lignes rouges, ne laissant apparaître que ses yeux perçants. Silhouette élancée dans son armure sombre aux plaques asymétriques, elle se déplace sans bruit, presque comme une ombre. Peu bavarde, elle observe, écoute et frappe au moment exact où sa proie baisse sa garde. Son anonymat fait partie de son arme : sans nom ni visage, elle incarne la peur que l'Empire veut inspirer à tous les Jedi encore cachés dans la galaxie.",
+        "titre": "Inquisitrice de l'Empire"
+    },
+    {
+        "affiliation": "Empire",
+        "arme": "Sabre laser double rotatif à lame rouge, aux cristaux saignés.",
+        "citation": "Montre-toi, Jedi, ou ce village paiera pour toi.",
+        "histoire": "Ancien Jedi passé à l'Empire, le Sixième Frère traque les survivants de l'Ordre 66 dans les années qui suivent la chute de la République. Il croise notamment la route d'Ahsoka Tano, retirée sur la lune de Raada sous une fausse identité, et menace les habitants pour la forcer à se révéler. Ahsoka, sans sabre, le désarme grâce à la Force et récupère ses cristaux kyber, qu'elle purifiera pour forger ses lames blanches. Le Sixième Frère meurt dans l'affrontement, et ses cristaux saignés deviennent le symbole de la renaissance d'Ahsoka. C'est ainsi qu'un chasseur de Jedi a, malgré lui, permis la naissance des célèbres lames blanches d'Ahsoka.",
+        "nom": "Sixième Frère",
+        "presentation": "Le Sixième Frère est un humanoïde grand et voûté, au visage pâle et émacié, souvent dissimulé sous le capuchon et le masque sombre des Inquisiteurs. Son armure noire, usée et griffée, témoigne de nombreuses chasses. Il parle d'une voix sifflante et moqueuse, aimant tourmenter ses victimes avant de les achever. Moins imposant que la Neuvième Sœur, il compense par la ruse et la patience du prédateur qui attend des heures. Ses yeux jaunes, injectés de côté obscur, ne quittent jamais sa proie une fois repérée.",
+        "titre": "Inquisiteur de l'Empire"
+    },
+    {
+        "affiliation": "Empire",
+        "arme": "Sabre laser double rotatif à lame rouge, manié en silence absolu.",
+        "citation": "",
+        "histoire": "Ancien Inquisiteur de l'Empire, Marrok survit à la chute de Palpatine et se met au service de Morgan Elsbeth, alliée du Grand Amiral Thrawn. Sur Corellia puis Seatos, il affronte Ahsoka Tano et Sabine Wren, traquant la carte vers Peridea. Lors de leur duel final, Ahsoka le transperce : au lieu de sang, une fumée verte de magie des Sœurs de la Nuit s'échappe de son armure, qui s'effondre vide. Marrok n'était plus qu'une coquille animée par la sorcellerie, un fantôme de l'Inquisitorius revenu hanter la Nouvelle République. Son identité d'origine, ancien Jedi ou simple soldat, reste inconnue, engloutie avec les secrets de l'Inquisitorius impérial.",
+        "nom": "Marrok",
+        "presentation": "Marrok est un Inquisiteur mystérieux entièrement cuirassé de noir, casque intégral aux visières étroites, cape sombre et armure marquée du symbole impérial. On ne voit jamais son visage : seule une respiration mécanique et une présence glaciale le signalent. Sa silhouette massive et silencieuse avance comme un exécuteur, sabre double rotatif à la main. Même après la chute de l'Empire, il continue de servir les héritiers de l'ombre, mercenaire de la Force au service de Morgan Elsbeth. Tout en lui évoque un mort-vivant que la magie des Sœurs de la Nuit aurait relevé.",
+        "titre": "Inquisiteur de l'Empire"
     }
 ];
