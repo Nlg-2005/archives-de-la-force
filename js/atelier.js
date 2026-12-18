@@ -72,6 +72,15 @@ function allumerSabre() {
     sabre.className = "sabre " + choix.type.classe + (choix.couleur.nom === "Noir" ? " lame-noire" : "");
     sabre.style.setProperty("--couleur-lame", choix.couleur.couleur);
     sabre.style.setProperty("--couleur-manche", choix.manche.couleur);
+    sabre.querySelectorAll(".lame, .garde-croisee").forEach((lame) => {
+        if (choix.couleur.nom === "Noir") {
+            lame.style.background = "linear-gradient(90deg, #000, #1f2937 50%, #000)";
+            lame.style.border = "2px solid #f8fafc";
+        } else {
+            lame.style.background = "";
+            lame.style.border = "";
+        }
+    });
     // Petit rallumage à chaque changement.
     sabre.classList.remove("sabre-allume");
     void sabre.offsetWidth;
