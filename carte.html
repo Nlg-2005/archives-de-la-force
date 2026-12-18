@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Carte galactique interactive Star Wars : planètes placées selon la grille galactique, régions, routes hyperspatiales et archives liées.">
+    <meta name="theme-color" content="#050505">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>Carte galactique — Archives de la Force</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="barre-haut">
+        <a class="marque" href="index.html">ARCHIVES <span>DE LA FORCE</span></a>
+        <nav class="menu" aria-label="Navigation principale">
+            <a href="index.html#archives">Archives</a>
+            <a href="carte.html" aria-current="page">Carte galactique</a>
+        </nav>
+    </header>
+
+    <main class="conteneur page-carte">
+        <section class="section">
+            <div class="entete-section">
+                <h2>Carte de la galaxie</h2>
+                <p class="texte-secondaire">
+                    Les planètes de tes archives, placées selon la grille galactique standard
+                    (colonnes A à U, lignes 1 à 21) : Coruscant en L-9 au centre, Tatooine en R-16
+                    dans la Bordure Extérieure, Mandalore en O-7 au nord-est, Hoth en K-18 au sud-ouest.
+                    Clique une planète pour voir sa région, ses coordonnées et les archives où elle apparaît.
+                    Zoome avec les boutons ou la molette, déplace la carte en la faisant glisser.
+                </p>
+            </div>
+
+            <div class="barre-outils">
+                <div class="zone-recherche">
+                    <label class="sr-only" for="recherche-planete">Rechercher une planète</label>
+                    <input type="search" id="recherche-planete" class="champ-recherche" placeholder="Rechercher une planète (ex. Tatooine, Mandalore…)" autocomplete="off">
+                </div>
+                <label class="zone-tri">
+                    <span>Région</span>
+                    <select id="filtre-region" class="champ-tri">
+                        <option value="toutes">Toutes les régions</option>
+                        <option value="Noyau">Mondes du Noyau</option>
+                        <option value="Colonies">Colonies</option>
+                        <option value="Bordure Intérieure">Bordure Intérieure</option>
+                        <option value="Région d'Expansion">Région d'Expansion</option>
+                        <option value="Bordure Médiane">Bordure Médiane</option>
+                        <option value="Bordure Extérieure">Bordure Extérieure</option>
+                        <option value="Espace Hutt">Espace Hutt</option>
+                        <option value="Régions Inconnues">Régions Inconnues</option>
+                        <option value="Espace Sauvage">Espace Sauvage</option>
+                        <option value="Hors galaxie">Hors galaxie</option>
+                    </select>
+                </label>
+                <label class="zone-tri">
+                    <span>Époque</span>
+                    <select id="filtre-epoque-carte" class="champ-tri">
+                        <option value="toutes">Toutes les époques</option>
+                        <option value="ancienne-republique">Ancienne République</option>
+                        <option value="haute-republique">Haute République</option>
+                        <option value="republique-separatistes">République contre Séparatistes</option>
+                        <option value="empire">Empire galactique</option>
+                        <option value="rebellion">Rébellion contre l'Empire</option>
+                        <option value="nouvelle-republique">Nouvelle République</option>
+                        <option value="premier-ordre">Premier Ordre &amp; Résistance</option>
+                    </select>
+                </label>
+                <span id="compteur-planetes" class="compteur" aria-live="polite">Chargement…</span>
+            </div>
+
+            <div class="zone-carte">
+                <div class="carte-gauche">
+                    <div class="controles-carte">
+                        <button type="button" id="zoom-plus" aria-label="Zoomer">+</button>
+                        <button type="button" id="zoom-moins" aria-label="Dézoomer">−</button>
+                        <button type="button" id="zoom-reset">Recentrer</button>
+                    </div>
+                    <svg id="carte-galaxie" viewBox="0 0 1000 1000" role="img" aria-label="Carte interactive de la galaxie Star Wars"></svg>
+                    <p class="note-carte">
+                        Positions selon la grille galactique standard des cartes officielles.
+                        Quelques mondes peu cartographiés (Tanalorr, Peridea…) sont placés de façon approchée.
+                    </p>
+                </div>
+                <aside id="fiche-planete" class="fiche-planete" aria-live="polite">
+                    <h3>Choisis une planète</h3>
+                    <p>Clique un point sur la carte, ou cherche un nom, pour afficher sa fiche ici.</p>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pied-page">
+        <p class="pied-codes">
+            <span class="code-jedi"><strong>Jedi :</strong> Il n'y a pas d'émotion, il y a la paix.</span>
+            <span class="code-sith"><strong>Sith :</strong> La paix est un mensonge, il n'y a que la passion.</span>
+        </p>
+        <p class="pied-note">Projet de fan, non affilié à Lucasfilm, Disney ou Star Wars.</p>
+    </footer>
+
+    <noscript><p class="message-vide">Active JavaScript pour afficher la carte galactique.</p></noscript>
+
+    <script src="archives-sw.js"></script>
+    <script src="carte.js"></script>
+</body>
+</html>
