@@ -22,7 +22,9 @@ const couleursFactions = {
 
 const imagesFactions = {
     "Ordre Jedi": illustrationsFactions.jedi,
-    "Sith": illustrationsFactions.sith
+    "Sith": illustrationsFactions.sith,
+    "Confédération des Systèmes Indépendants (Séparatistes)": illustrationsFactions.separatistes,
+    "Alliance rebelle": illustrationsFactions.rebellion
 };
 
 const galeriesOfficielles = {
