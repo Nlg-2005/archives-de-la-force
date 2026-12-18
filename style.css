@@ -29,6 +29,25 @@ body {
     transition: background-color 0.35s ease;
 }
 
+/* Lien d'évitement : visible seulement au clavier (touche Tab) */
+.lien-evitement {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    background-color: var(--accent-secondaire);
+    color: var(--fond-nuit);
+    padding: 0.6rem 1rem;
+    border-radius: 4px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: top 0.2s ease;
+}
+
+.lien-evitement:focus {
+    top: 1rem;
+}
+
 h1, h2, h3, .brand {
     font-family: 'Orbitron', sans-serif;
     letter-spacing: 1.4px;

@@ -3,11 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Archives de la Force : 21 films, séries et jeux Star Wars en ordre chronologique galactique, avec recherche, filtres et fiches détaillées.">
+    <meta name="theme-color" content="#04060a">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <title>HOLOCRON // ARCHIVES GALACTIQUES — Star Wars</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+
+    <a class="lien-evitement" href="#archives-sw">Aller directement aux archives</a>
 
     <header class="topbar">
         <div class="brand">HOLOCRON <span>// ARCHIVES JEDI & SITH</span></div>
@@ -71,14 +78,14 @@
                     <button type="button" id="btn-aleatoire-sw" class="btn-aleatoire">
                         🎲 Archive aléatoire
                     </button>
-                    <span id="compteur-sw" class="compteur-sw">Chargement...</span>
+                    <span id="compteur-sw" class="compteur-sw" aria-live="polite">Chargement...</span>
                 </div>
 
                 <div class="filtres-rapides" id="filtres-sw">
-                    <button class="filtre-btn actif" data-filtre="tous">Tout l'univers</button>
-                    <button class="filtre-btn" data-filtre="films">Films (Saga & Spin-offs)</button>
-                    <button class="filtre-btn" data-filtre="series">Séries (Live & Animation)</button>
-                    <button class="filtre-btn" data-filtre="jeux">Jeux Vidéo</button>
+                    <button type="button" class="filtre-btn actif" data-filtre="tous" aria-pressed="true">Tout l'univers</button>
+                    <button type="button" class="filtre-btn" data-filtre="films" aria-pressed="false">Films (Saga & Spin-offs)</button>
+                    <button type="button" class="filtre-btn" data-filtre="series" aria-pressed="false">Séries (Live & Animation)</button>
+                    <button type="button" class="filtre-btn" data-filtre="jeux" aria-pressed="false">Jeux Vidéo</button>
                 </div>
             </div>
 
@@ -89,6 +96,8 @@
     <footer class="pied-page">
         <p>Archives Holocron — Il n'y a pas d'émotion, il y a la paix. La paix est un mensonge, il n'y a que la passion.</p>
     </footer>
+
+    <noscript><p class="message-vide">Active JavaScript pour afficher et filtrer les archives.</p></noscript>
 
     <script src="archives-sw.js"></script>
 </body>

@@ -890,8 +890,9 @@ if (grilleSW) {
 
     boutonsFiltresSW.forEach((btn) => {
         btn.addEventListener("click", () => {
-            boutonsFiltresSW.forEach(b => b.classList.remove("actif"));
+            boutonsFiltresSW.forEach(b => { b.classList.remove("actif"); b.setAttribute("aria-pressed", "false"); });
             btn.classList.add("actif");
+            btn.setAttribute("aria-pressed", "true");
             filtreActifSW = btn.dataset.filtre;
             mettreAJourGrilleSW();
         });
