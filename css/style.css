@@ -2169,3 +2169,31 @@ main { flex: 1; }
     margin-top: 1.4rem;
     flex-wrap: wrap;
 }
+
+/* ===== Passe finale : cohérence de toutes les pages ===== */
+::selection { background: #e10600; color: #fff; }
+html { scroll-behavior: smooth; }
+body { line-height: 1.65; }
+.conteneur { width: min(1180px, 100% - 2rem); margin-inline: auto; }
+.menu { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+.menu a { padding: .35rem .55rem; border-bottom: 2px solid transparent; }
+.menu a:hover, .menu a[aria-current="page"] { border-bottom-color: #e10600; color: #fff; }
+.titre-planete, .titre-faction { letter-spacing: .04em; text-wrap: balance; }
+.accroche-planete { max-width: 72ch; }
+.barre-outils, .outils-personnages { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }
+.champ-recherche { min-width: min(340px, 100%); }
+.bouton-faction, .bouton-soldat, .filtre, button { cursor: pointer; }
+.grille-personnages { align-items: stretch; }
+.carte-personnage { height: 100%; text-align: left; }
+.carte-personnage span:last-child { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.fiche-hologramme, .section-planete, .detail-soldat { max-width: 100%; overflow-wrap: break-word; }
+.section-planete p, .fiche-hologramme p { max-width: 78ch; }
+.nav-fiche button { min-width: 170px; }
+img { max-width: 100%; height: auto; }
+footer, .pied-page { margin-top: auto; }
+@media (max-width: 720px) {
+    .conteneur { width: calc(100% - 1.2rem); }
+    .menu { gap: .2rem .55rem; font-size: .92rem; }
+    .nav-fiche button { flex: 1 1 140px; min-width: 0; }
+    .grille-personnages { grid-template-columns: 1fr; }
+}
