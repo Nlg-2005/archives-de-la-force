@@ -24,26 +24,11 @@ const imagesFactions = {
     "Ordre Jedi": illustrationsFactions.jedi,
     "Sith": illustrationsFactions.sith,
     "Confédération des Systèmes Indépendants (Séparatistes)": illustrationsFactions.separatistes,
-    "Alliance rebelle": illustrationsFactions.rebellion
+    "Alliance rebelle": illustrationsFactions.rebellion,
+    "Mandaloriens": illustrationsFactions.mandaloriens,
+    "Cartel des Hutts": illustrationsFactions.hutts
 };
 
-const galeriesOfficielles = {
-    "Ordre Jedi": "https://starwars.fandom.com/wiki/Jedi_Order",
-    "Sith": "https://starwars.fandom.com/wiki/Sith",
-    "République galactique": "https://starwars.fandom.com/wiki/Galactic_Republic",
-    "Confédération des Systèmes Indépendants (Séparatistes)": "https://starwars.fandom.com/wiki/Confederacy_of_Independent_Systems",
-    "Empire galactique": "https://starwars.fandom.com/wiki/Galactic_Empire",
-    "Alliance rebelle": "https://starwars.fandom.com/wiki/Alliance_to_Restore_the_Republic",
-    "Nouvelle République": "https://starwars.fandom.com/wiki/New_Republic",
-    "Premier Ordre": "https://starwars.fandom.com/wiki/First_Order",
-    "Résistance": "https://starwars.fandom.com/wiki/Resistance",
-    "Mandaloriens": "https://starwars.fandom.com/wiki/Mandalorian",
-    "Cartel des Hutts": "https://starwars.fandom.com/wiki/Hutt_Clan",
-    "Syndicat Pyke": "https://starwars.fandom.com/wiki/Pyke_Syndicate",
-    "Crimson Dawn (Aube écarlate)": "https://starwars.fandom.com/wiki/Crimson_Dawn",
-    "Soleil Noir": "https://starwars.fandom.com/wiki/Black_Sun",
-    "Guilde des chasseurs de primes": "https://starwars.fandom.com/wiki/Bounty_Hunters%27_Guild"
-};
 
 function classeCote(cote) {
     const texte = (cote || "").toLowerCase();
@@ -67,7 +52,6 @@ function afficherFaction(faction) {
         <p class="etiquette-planete">${faction.cote}</p>
         <h2 class="titre-faction">${faction.nom}</h2>
         ${imagesFactions[faction.nom] ? `<img class="image-faction" src="${imagesFactions[faction.nom]}" alt="Illustration originale : ${faction.nom}">` : ""}
-        <p class="lien-galerie"><a href="${galeriesOfficielles[faction.nom]}" target="_blank" rel="noopener">Voir les photos officielles des films, séries et jeux sur Wookieepedia ↗</a></p>
         <section class="section-planete"><h2>Présentation</h2><p>${faction.presentation}</p></section>
         <section class="section-planete"><h2>Histoire</h2><p>${faction.histoire}</p></section>
         <section class="section-planete"><h2>Organisation</h2><p>${faction.organisation}</p></section>

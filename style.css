@@ -1439,11 +1439,3 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     margin-bottom: 1rem;
 }
 
-.lien-galerie {
-    margin-bottom: 1.8rem;
-}
-
-.lien-galerie a {
-    color: var(--couleur-faction, var(--accent-secondaire));
-    font-weight: 700;
-}
