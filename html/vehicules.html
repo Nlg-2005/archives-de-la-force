@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="248 véhicules Star Wars : Jedi, Sith, clones, droïdes, stormtroopers, Mandaloriens et chasseurs de primes, avec présentation, affiliation et histoire.">
+    <meta name="theme-color" content="#050505">
+    <title>Véhicules — Archives de la Force</title>
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="barre-haut">
+        <a class="marque" href="index.html">Archives de la Force</a>
+        <nav class="menu" aria-label="Navigation principale">
+            <a href="index.html">Accueil</a>
+            <a href="véhicules.html" aria-current="page">Véhicules</a>
+            <a href="vehicules.html">Véhicules</a>
+            <a href="factions.html">Factions</a>
+            <a href="carte.html">Carte galactique</a>
+            <a href="atelier.html">Atelier sabre</a>
+        </nav>
+    </header>
+    <main class="conteneur page-véhicules">
+        <h1 class="titre-planete">Les véhicules de la galaxie</h1>
+        <p class="accroche-planete">239 vaisseaux, véhicules terrestres et maritimes. Cherche un nom, filtre par catégorie, clique une carte pour sa fiche complète.</p>
+        <div class="barre-outils">
+            <div class="zone-recherche">
+                <label class="sr-only" for="recherche-vehicule">Rechercher un personnage</label>
+                <input type="search" id="recherche-vehicule" class="champ-recherche" placeholder="Rechercher un personnage (ex. Vador, Rex, droïdeka…)" autocomplete="off">
+            </div>
+            <span id="compteur-véhicules" class="compteur" aria-live="polite">Chargement…</span>
+        </div>
+        <div id="filtres-categorie" class="boutons-factions" role="group" aria-label="Filtrer par catégorie"></div>
+        <article id="fiche-vehicule"></article>
+        <div id="grille-véhicules" class="grille-véhicules"></div>
+        <noscript><p>Active JavaScript pour explorer les véhicules.</p></noscript>
+    </main>
+    <footer class="pied">
+        <div class="pied-codes">
+            <p class="code-jedi"><strong>Jedi :</strong> « Il n'y a pas d'émotion, il y a la paix. »</p>
+            <p class="code-sith"><strong>Sith :</strong> « La paix est un mensonge, il n'y a que la passion. »</p>
+        </div>
+        <p>Projet de fan, non affilié à Lucasfilm, Disney ou Star Wars.</p>
+    </footer>
+    <script src="../js/archives-sw.js"></script>
+    <script src="../js/véhicules-data.js"></script>
+    <script src="../js/véhicules.js"></script>
+</body>
+</html>
