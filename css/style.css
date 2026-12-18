@@ -1929,3 +1929,48 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* Bataille : tirs et explosions pendant les 10 secondes */
 .tir-bataille { animation-iteration-count: 10; }
 .explosion-bataille { animation-iteration-count: 9; }
+
+/* ---------- Page Personnages ---------- */
+
+.grille-personnages {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.8rem;
+    margin-top: 1.2rem;
+}
+
+.carte-personnage {
+    display: grid;
+    gap: 0.35rem;
+    text-align: left;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--texte);
+    border: 1px solid var(--bordure);
+    border-top: 3px solid var(--couleur-faction, var(--bordure));
+    font: inherit;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.carte-personnage:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 18px var(--couleur-faction, transparent);
+}
+
+.carte-personnage strong { font-family: 'Orbitron', sans-serif; }
+.carte-personnage span:last-child { color: var(--texte-doux); }
+
+.fiche-hologramme {
+    padding: 1.4rem;
+    margin-top: 1.2rem;
+}
+
+.citation-personnage {
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--couleur-faction, var(--texte));
+    border-left: 3px solid var(--couleur-faction, var(--bordure));
+    margin: 1rem 0;
+    padding-left: 1rem;
+}

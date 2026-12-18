@@ -1,0 +1,74 @@
+// Page Personnages : recherche, filtres par affiliation, fiche complète.
+const couleursAffiliations = {
+    "Jedi": "#38bdf8", "Sith": "#ff2a1f", "Empire": "#e10600",
+    "Rébellion": "#f97316", "République": "#b91c1c", "Séparatistes": "#2563eb",
+    "Mandaloriens": "#9ca3af", "Chasseurs de primes": "#b45309", "Cartels": "#65a30d",
+    "Résistance": "#f59e0b", "Premier Ordre": "#dc2626", "Nouvelle République": "#60a5fa",
+    "Indépendants": "#c7ccd4"
+};
+
+const champRecherche = document.getElementById("recherche-personnage");
+const zoneFiltres = document.getElementById("filtres-affiliation");
+const grille = document.getElementById("grille-personnages");
+const fiche = document.getElementById("fiche-personnage");
+const compteur = document.getElementById("compteur-personnages");
+let affiliationChoisie = "Toutes";
+
+const affiliations = ["Toutes", ...Object.keys(couleursAffiliations).filter(
+    (a) => personnagesGalaxie.some((p) => p.affiliation === a))];
+
+zoneFiltres.innerHTML = affiliations.map((a) => {
+    const nombre = a === "Toutes" ? personnagesGalaxie.length
+        : personnagesGalaxie.filter((p) => p.affiliation === a).length;
+    return `<button type="button" class="bouton-faction" data-affiliation="${a}" aria-pressed="${a === "Toutes"}" style="--couleur-faction:${couleursAffiliations[a] || "#e10600"}">${a} (${nombre})</button>`;
+}).join("");
+
+function personnagesVisibles() {
+    const recherche = nettoyerTexte(champRecherche.value);
+    return personnagesGalaxie.filter((p) =>
+        (affiliationChoisie === "Toutes" || p.affiliation === affiliationChoisie)
+        && (!recherche || nettoyerTexte(p.nom + " " + p.titre + " " + p.affiliation).includes(recherche)));
+}
+
+function afficherGrille() {
+    const visibles = personnagesVisibles();
+    compteur.textContent = `${visibles.length} / ${personnagesGalaxie.length} personnages affichés`;
+    grille.innerHTML = visibles.map((p) => `
+        <button type="button" class="carte-personnage" data-nom="${p.nom}" style="--couleur-faction:${couleursAffiliations[p.affiliation]}">
+            <span class="etiquette-planete">${p.affiliation}</span>
+            <strong>${p.nom}</strong>
+            <span>${p.titre}</span>
+        </button>`).join("") || "<p>Aucun personnage trouvé.</p>";
+    grille.querySelectorAll(".carte-personnage").forEach((carte) => {
+        carte.addEventListener("click", () => afficherFiche(carte.dataset.nom));
+    });
+}
+
+function afficherFiche(nom) {
+    const p = personnagesGalaxie.find((x) => x.nom === nom);
+    if (!p) return;
+    fiche.style.setProperty("--couleur-faction", couleursAffiliations[p.affiliation]);
+    fiche.innerHTML = `
+        <div class="cadre-image-faction fiche-hologramme">
+            <p class="etiquette-planete">${p.affiliation}</p>
+            <h2 class="titre-faction">${p.nom}</h2>
+            <p class="accroche-planete">${p.titre}</p>
+            ${p.citation ? `<blockquote class="citation-personnage">« ${p.citation} »</blockquote>` : ""}
+            <section class="section-planete"><h2>Présentation</h2><p>${p.presentation}</p></section>
+            <section class="section-planete"><h2>Histoire</h2><p>${p.histoire}</p></section>
+            <section class="section-planete"><h2>Arme et style</h2><p>${p.arme}</p></section>
+            <span class="particules"></span>
+        </div>`;
+    fiche.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+zoneFiltres.querySelectorAll(".bouton-faction").forEach((bouton) => {
+    bouton.addEventListener("click", () => {
+        affiliationChoisie = bouton.dataset.affiliation;
+        zoneFiltres.querySelectorAll(".bouton-faction").forEach((b) =>
+            b.setAttribute("aria-pressed", String(b === bouton)));
+        afficherGrille();
+    });
+});
+champRecherche.addEventListener("input", afficherGrille);
+afficherGrille();
