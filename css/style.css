@@ -2304,3 +2304,13 @@ body::before {
         radial-gradient(ellipse at 50% 0%, rgba(225,6,0,.10), transparent 55%);
     opacity: .75;
 }
+
+/* Téléphone : rien ne déborde, tout se touche facilement */
+@media (max-width: 720px) {
+    body { overflow-x: hidden; font-size: 16px; }
+    .menu a, .bouton-faction, .bouton-soldat { min-height: 42px; display: inline-flex; align-items: center; }
+    .champ-recherche, select, input { width: 100%; font-size: 16px; }
+    .grille-archives, .grille-personnages { grid-template-columns: 1fr; }
+    .carte-galaxie, svg { max-width: 100%; }
+    h1 { font-size: clamp(1.7rem, 9vw, 2.6rem); }
+}
