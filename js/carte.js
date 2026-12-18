@@ -254,7 +254,7 @@ function evenementCarte() {
     if (!couche) return;
     const type = Math.random();
     let html = "";
-    if (type < 0.45) {
+    if (type < 0.35) {
         // Bataille près d'une planète : éclairs rouges et bleus qui s'échangent.
         const planete = planetes[Math.floor(Math.random() * planetes.length)];
         const [x, y] = positionPlanete(planete);
@@ -263,10 +263,24 @@ function evenementCarte() {
             html += `<line x1="${x + dx}" y1="${y + dy}" x2="${x - dx}" y2="${y - dy}" class="tir-bataille ${i % 2 ? "tir-bleu" : "tir-rouge"}" style="animation-delay:${(i * 0.22).toFixed(2)}s"/>`;
         }
         html += `<circle cx="${x}" cy="${y}" r="16" class="explosion-bataille"/><text x="${x}" y="${y - 26}" text-anchor="middle" class="texte-bataille">⚔ BATAILLE — ${planete.nom}</text>`;
-    } else if (type < 0.75) {
+    } else if (type < 0.60) {
+        // Menace : une flotte sombre approche d'une planète.
+        const planete = planetes[Math.floor(Math.random() * planetes.length)];
+        const [x, y] = positionPlanete(planete);
+        html += `<circle cx="${x}" cy="${y}" r="34" class="menace-zone"/><text x="${x}" y="${y - 46}" text-anchor="middle" class="texte-menace">⚠ MENACE — ${planete.nom}</text>`;
+        for (let i = 0; i < 5; i++) {
+            const dx = -120 + i * 26, dy = -70 + (i % 2) * 22;
+            html += `<g class="vaisseau-menace"><polygon points="0,-6 16,0 0,6 -5,0" class="menace-coque"/><animateMotion dur="10s" repeatCount="1" rotate="auto" path="M ${x + dx} ${y + dy} L ${x - 24} ${y - 10}"/></g>`;
+        }
+    } else if (type < 0.85) {
+        // Signal de détresse qui clignote sur une planète.
+        const planete = planetes[Math.floor(Math.random() * planetes.length)];
+        const [x, y] = positionPlanete(planete);
+        html += `<circle cx="${x}" cy="${y}" r="10" class="signal-detresse"/><circle cx="${x}" cy="${y}" r="20" class="signal-detresse signal-2"/><text x="${x}" y="${y - 30}" text-anchor="middle" class="texte-signal">SOS — ${planete.nom}</text>`;
+    } else if (type < 1.01) {
         // Comète qui traverse la galaxie.
         const y = 120 + Math.random() * 700;
-        html += `<g class="comete"><circle r="3.5" class="vaisseau-point"/><line x1="-70" y1="14" x2="-4" y2="0" class="comete-trainee"/><animateMotion dur="4.5s" repeatCount="1" path="M -80 ${y} L 1080 ${y - 180}"/></g>`;
+        html += `<g class="comete"><circle r="3.5" class="vaisseau-point"/><line x1="-70" y1="14" x2="-4" y2="0" class="comete-trainee"/><animateMotion dur="9.5s" repeatCount="1" path="M -80 ${y} L 1080 ${y - 180}"/></g>`;
     } else {
         // Signal de détresse qui clignote sur une planète.
         const planete = planetes[Math.floor(Math.random() * planetes.length)];
@@ -276,7 +290,11 @@ function evenementCarte() {
     const groupe = document.createElementNS("http://www.w3.org/2000/svg", "g");
     groupe.innerHTML = html;
     couche.appendChild(groupe);
-    setTimeout(() => groupe.remove(), 5200);
+    setTimeout(() => groupe.remove(), 10000);
 }
-setInterval(evenementCarte, 6500);
-setTimeout(evenementCarte, 1800);
+// Un seul événement à la fois : 10 secondes d'événement, puis 20 secondes de calme.
+function boucleEvenements() {
+    evenementCarte();
+    setTimeout(boucleEvenements, 30000);
+}
+setTimeout(boucleEvenements, 2500);
