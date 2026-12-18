@@ -2114,3 +2114,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
         color-mix(in srgb, var(--couleur-lame) 55%, #fff), #fff, color-mix(in srgb, var(--couleur-lame) 55%, #fff));
     box-shadow: 0 0 8px #fff, 0 0 22px var(--couleur-lame), 0 0 55px var(--couleur-lame);
 }
+
+/* Sabre noir, après le style réaliste : cœur vraiment noir */
+.sabre.lame-noire .lame,
+.sabre.lame-noire .garde-croisee {
+    background: linear-gradient(90deg, #000, #111827 50%, #000);
+    border: 2px solid #f8fafc;
+    box-shadow: 0 0 8px #f8fafc, 0 0 24px #f8fafc, 0 0 60px #94a3b8;
+}
