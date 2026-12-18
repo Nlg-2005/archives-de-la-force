@@ -2049,3 +2049,68 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     border: 2px solid #f8fafc;
     box-shadow: 0 0 10px #f8fafc, 0 0 28px #f8fafc, 0 0 55px #94a3b8;
 }
+
+/* ---------- Sabre plus réaliste ---------- */
+
+.cadre-sabre {
+    background:
+        radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--couleur-faction, #38bdf8) 22%, transparent), transparent 55%),
+        radial-gradient(circle at 50% 100%, color-mix(in srgb, var(--couleur-faction, #38bdf8) 14%, transparent), transparent 60%),
+        #000;
+}
+
+.sabre { filter: drop-shadow(0 0 18px var(--couleur-lame)); }
+
+.lame {
+    width: 16px;
+    border-radius: 50% 50% 6px 6px / 22px 22px 6px 6px;
+    background: linear-gradient(90deg,
+        color-mix(in srgb, var(--couleur-lame) 55%, #fff),
+        #fff 38%, #fff 62%,
+        color-mix(in srgb, var(--couleur-lame) 55%, #fff));
+    box-shadow:
+        0 0 6px #fff,
+        0 0 14px var(--couleur-lame),
+        0 0 34px var(--couleur-lame),
+        0 0 80px var(--couleur-lame),
+        0 0 130px var(--couleur-lame);
+    animation: lame-bourdonne 0.09s infinite alternate;
+}
+
+.lame-bas { border-radius: 6px 6px 50% 50% / 6px 6px 22px 22px; }
+
+@keyframes lame-bourdonne {
+    from { filter: brightness(1); }
+    to { filter: brightness(1.18); }
+}
+
+.manche-sabre {
+    width: 30px;
+    height: 104px;
+    border-radius: 5px;
+    background:
+        linear-gradient(180deg, #e5e7eb 0 7px, #374151 7px 12px, transparent 12px),
+        repeating-linear-gradient(180deg, transparent 0 13px, #00000066 13px 16px),
+        linear-gradient(90deg, #00000088, var(--couleur-manche) 28%, #ffffff55 50%, var(--couleur-manche) 72%, #00000088);
+    box-shadow: inset 0 0 8px #000000aa, 0 10px 24px #000000cc;
+    position: relative;
+}
+
+.manche-sabre::after {
+    content: "";
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    margin-left: -5px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff, #b91c1c 60%, #450a0a);
+    box-shadow: 0 0 7px #ef4444;
+}
+
+.garde-croisee {
+    background: linear-gradient(180deg,
+        color-mix(in srgb, var(--couleur-lame) 55%, #fff), #fff, color-mix(in srgb, var(--couleur-lame) 55%, #fff));
+    box-shadow: 0 0 8px #fff, 0 0 22px var(--couleur-lame), 0 0 55px var(--couleur-lame);
+}
