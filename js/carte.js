@@ -270,7 +270,7 @@ function evenementCarte() {
         html += `<circle cx="${x}" cy="${y}" r="34" class="menace-zone"/><text x="${x}" y="${y - 46}" text-anchor="middle" class="texte-menace">⚠ MENACE — ${planete.nom}</text>`;
         for (let i = 0; i < 5; i++) {
             const dx = -120 + i * 26, dy = -70 + (i % 2) * 22;
-            html += `<g class="vaisseau-menace"><polygon points="0,-6 16,0 0,6 -5,0" class="menace-coque"/><animateMotion dur="10s" repeatCount="1" rotate="auto" path="M ${x + dx} ${y + dy} L ${x - 24} ${y - 10}"/></g>`;
+            html += `<g class="vaisseau-menace"><polygon points="0,-6 16,0 0,6 -5,0" class="menace-coque"/><animateMotion dur="8s" repeatCount="1" rotate="auto" path="M ${x + dx} ${y + dy} L ${x - 24} ${y - 10}"/></g>`;
         }
     } else if (type < 0.85) {
         // Signal de détresse qui clignote sur une planète.
@@ -280,7 +280,7 @@ function evenementCarte() {
     } else if (type < 1.01) {
         // Comète qui traverse la galaxie.
         const y = 120 + Math.random() * 700;
-        html += `<g class="comete"><circle r="3.5" class="vaisseau-point"/><line x1="-70" y1="14" x2="-4" y2="0" class="comete-trainee"/><animateMotion dur="9.5s" repeatCount="1" path="M -80 ${y} L 1080 ${y - 180}"/></g>`;
+        html += `<g class="comete"><circle r="3.5" class="vaisseau-point"/><line x1="-70" y1="14" x2="-4" y2="0" class="comete-trainee"/><animateMotion dur="7.5s" repeatCount="1" path="M -80 ${y} L 1080 ${y - 180}"/></g>`;
     } else {
         // Signal de détresse qui clignote sur une planète.
         const planete = planetes[Math.floor(Math.random() * planetes.length)];
@@ -290,11 +290,12 @@ function evenementCarte() {
     const groupe = document.createElementNS("http://www.w3.org/2000/svg", "g");
     groupe.innerHTML = html;
     couche.appendChild(groupe);
-    setTimeout(() => groupe.remove(), 10000);
+    setTimeout(() => groupe.remove(), 8000);
 }
-// Un seul événement à la fois : 10 secondes d'événement, puis 20 secondes de calme.
+// Enchaînement : un événement dure 8 secondes, le suivant apparaît ailleurs
+// au bout de 5 secondes, avant que le premier se termine, et ainsi de suite.
 function boucleEvenements() {
     evenementCarte();
-    setTimeout(boucleEvenements, 30000);
+    setTimeout(boucleEvenements, 5000);
 }
 setTimeout(boucleEvenements, 2500);
