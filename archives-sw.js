@@ -827,182 +827,327 @@ const archivesSW = [
 ];
 
 // ==================================================
-// 1. RECHERCHE, FILTRES, BOUTON ALÉATOIRE & GRILLE (index.html)
+// LOGIQUE DU SITE
+// Les données des 21 archives sont au-dessus, inchangées.
+// Ici : recherche, filtres, tri, grille et page fiche.
 // ==================================================
-const grilleSW = document.getElementById("grille-sw");
-const boutonsFiltresSW = document.querySelectorAll(".filtre-btn");
-const champRechercheSW = document.getElementById("recherche-sw");
-const compteurSW = document.getElementById("compteur-sw");
-const btnAleatoireSW = document.getElementById("btn-aleatoire-sw");
 
-let filtreActifSW = "tous";
-let termeRechercheSW = "";
-let listeCouranteSW = [...archivesSW];
+// Enlève les accents et passe en minuscules :
+// "Épisode" devient "episode", donc la recherche trouve tout.
+function nettoyerTexte(texte) {
+    return texte
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+}
 
-function mettreAJourGrilleSW() {
-    if (!grilleSW) return;
-    grilleSW.innerHTML = "";
+const nomsFormats = {
+    films: "Film",
+    series: "Série",
+    jeux: "Jeu vidéo"
+};
 
-    const recherche = termeRechercheSW.trim().toLowerCase();
+// Tous les textes d'une archive, pour chercher partout :
+// titre, héros, époque, faction, relique, citation,
+// personnages et planètes clés.
+function texteRecherchable(item) {
+    const personnages = item.personnagesEtLieux
+        .map((p) => `${p.nom} ${p.role}`)
+        .join(" ");
+    return nettoyerTexte(
+        `${item.titre} ${item.heros} ${item.epoque} ${item.chronologieGalactique} ` +
+        `${item.factionEnnemie} ${item.relique} ${item.citation} ${item.anneeSortie} ${personnages}`
+    );
+}
 
-    listeCouranteSW = archivesSW.filter((item) => {
-        const okCategorie = filtreActifSW === "tous" || item.categorie === filtreActifSW;
-        const blocTexte = `${item.titre} ${item.heros} ${item.epoque} ${item.chronologieGalactique} ${item.factionEnnemie} ${item.relique} ${item.anneeSortie}`.toLowerCase();
-        const okRecherche = !recherche || blocTexte.includes(recherche);
-        return okCategorie && okRecherche;
-    });
-
-    if (compteurSW) {
-        compteurSW.textContent = `${listeCouranteSW.length} / ${archivesSW.length} archives affichées`;
-    }
-
-    if (listeCouranteSW.length === 0) {
-        grilleSW.innerHTML = `<div class="message-vide">Aucune archive Star Wars ne correspond à votre recherche.</div>`;
-        return;
-    }
-
-    listeCouranteSW.forEach((item) => {
-        const carte = document.createElement("a");
-        carte.href = `fiche.html?id=${item.id}`;
-        carte.className = "bouton-archive" + (item.image ? " avec-image" : "");
-        if (item.image) {
-            carte.style.backgroundImage = `url('${item.image}')`;
+// Choisit une archive au hasard, sans retomber sur la précédente.
+function archiveAuHasard(pool) {
+    const derniere = sessionStorage.getItem("derniere-archive-aleatoire");
+    let choix = pool[Math.floor(Math.random() * pool.length)];
+    if (pool.length > 1) {
+        while (choix.id === derniere) {
+            choix = pool[Math.floor(Math.random() * pool.length)];
         }
-        carte.style.setProperty("--btn-accent", item.couleurPrincipale);
-
-        carte.innerHTML = `
-            <div class="bouton-contenu">
-                <div>
-                    <div class="bouton-num">ARCHIVE ${item.num} • ${item.chronologieGalactique}</div>
-                    <div class="bouton-titre">${item.titre}</div>
-                    <div class="bouton-epoque">${item.epoque}</div>
-                </div>
-                <div class="bouton-ouvrir">Ouvrir le dossier Holocron →</div>
-            </div>
-        `;
-
-        grilleSW.appendChild(carte);
-    });
+    }
+    sessionStorage.setItem("derniere-archive-aleatoire", choix.id);
+    return choix;
 }
 
-if (grilleSW) {
-    mettreAJourGrilleSW();
+// ==================================================
+// 1. PAGE D'ACCUEIL : grille, recherche, filtres, tri
+// ==================================================
+const grille = document.getElementById("grille");
 
-    boutonsFiltresSW.forEach((btn) => {
+if (grille) {
+    const champRecherche = document.getElementById("recherche");
+    const boutonEffacer = document.getElementById("effacer-recherche");
+    const champTri = document.getElementById("tri");
+    const compteur = document.getElementById("compteur");
+    const boutonsFiltres = document.querySelectorAll(".filtre");
+    const boutonAleatoire = document.getElementById("archive-aleatoire");
+
+    // L'état de départ peut venir de l'adresse :
+    // index.html?q=anakin&filtre=films&tri=titre
+    const parametres = new URLSearchParams(window.location.search);
+    let filtreActif = parametres.get("filtre") || "tous";
+    if (!["tous", "films", "series", "jeux"].includes(filtreActif)) filtreActif = "tous";
+    let triActif = parametres.get("tri") || "chronologie";
+    if (!["chronologie", "sortie-ancienne", "sortie-recente", "titre"].includes(triActif)) triActif = "chronologie";
+    champRecherche.value = parametres.get("q") || "";
+    champTri.value = triActif;
+
+    let listeVisible = [...archivesSW];
+
+    // Les chiffres du hero, comptés depuis les vraies données.
+    document.getElementById("chiffre-total").textContent = archivesSW.length;
+    document.getElementById("chiffre-films").textContent = archivesSW.filter((a) => a.categorie === "films").length;
+    document.getElementById("chiffre-series").textContent = archivesSW.filter((a) => a.categorie === "series").length;
+    document.getElementById("chiffre-jeux").textContent = archivesSW.filter((a) => a.categorie === "jeux").length;
+
+    // Le nombre d'archives dans chaque bouton filtre.
+    boutonsFiltres.forEach((btn) => {
+        const format = btn.dataset.filtre;
+        const nombre = format === "tous"
+            ? archivesSW.length
+            : archivesSW.filter((a) => a.categorie === format).length;
+        btn.textContent = `${btn.textContent} (${nombre})`;
+    });
+
+    function trierListe(liste) {
+        const copie = [...liste];
+        if (triActif === "sortie-ancienne") {
+            copie.sort((a, b) => parseInt(a.anneeSortie) - parseInt(b.anneeSortie));
+        } else if (triActif === "sortie-recente") {
+            copie.sort((a, b) => parseInt(b.anneeSortie) - parseInt(a.anneeSortie));
+        } else if (triActif === "titre") {
+            copie.sort((a, b) => a.titre.localeCompare(b.titre, "fr"));
+        }
+        // "chronologie" : l'ordre du tableau est déjà l'ordre galactique.
+        return copie;
+    }
+
+    // L'adresse suit la recherche, pour pouvoir la partager.
+    function mettreAJourAdresse() {
+        const params = new URLSearchParams();
+        if (champRecherche.value.trim()) params.set("q", champRecherche.value.trim());
+        if (filtreActif !== "tous") params.set("filtre", filtreActif);
+        if (triActif !== "chronologie") params.set("tri", triActif);
+        const adresse = params.toString() ? `?${params.toString()}` : window.location.pathname;
+        window.history.replaceState(null, "", adresse);
+    }
+
+    function afficherGrille() {
+        const recherche = nettoyerTexte(champRecherche.value);
+        boutonEffacer.hidden = champRecherche.value.length === 0;
+
+        listeVisible = trierListe(archivesSW.filter((item) => {
+            const bonFormat = filtreActif === "tous" || item.categorie === filtreActif;
+            const bonneRecherche = !recherche || texteRecherchable(item).includes(recherche);
+            return bonFormat && bonneRecherche;
+        }));
+
+        compteur.textContent = `${listeVisible.length} / ${archivesSW.length} archives affichées`;
+        mettreAJourAdresse();
+
+        if (listeVisible.length === 0) {
+            grille.innerHTML = `
+                <div class="message-vide">
+                    <p>Aucune archive ne correspond à cette recherche.</p>
+                    <button type="button" id="reinitialiser" class="bouton-aleatoire">Tout réafficher</button>
+                </div>`;
+            document.getElementById("reinitialiser").addEventListener("click", () => {
+                champRecherche.value = "";
+                choisirFiltre("tous");
+                afficherGrille();
+                champRecherche.focus();
+            });
+            return;
+        }
+
+        grille.innerHTML = listeVisible.map((item) => `
+            <a class="carte-archive" href="fiche.html?id=${item.id}" style="--carte-accent: ${item.couleurPrincipale}">
+                <span class="carte-haut">
+                    <span class="carte-numero">ARCHIVE ${item.num}</span>
+                    <span class="carte-format">${nomsFormats[item.categorie]}</span>
+                </span>
+                <span class="carte-titre">${item.titre}</span>
+                <span class="carte-chrono">${item.chronologieGalactique}</span>
+                <span class="carte-epoque">${item.epoque}</span>
+                <span class="carte-heros"><strong>Héros :</strong> ${item.heros}</span>
+                <span class="carte-bas">
+                    <span class="carte-annee">${item.anneeSortie}</span>
+                    <span class="carte-ouvrir">Ouvrir la fiche →</span>
+                </span>
+            </a>
+        `).join("");
+    }
+
+    function choisirFiltre(format) {
+        filtreActif = format;
+        boutonsFiltres.forEach((btn) => {
+            const actif = btn.dataset.filtre === format;
+            btn.classList.toggle("actif", actif);
+            btn.setAttribute("aria-pressed", actif ? "true" : "false");
+        });
+    }
+
+    boutonsFiltres.forEach((btn) => {
         btn.addEventListener("click", () => {
-            boutonsFiltresSW.forEach(b => { b.classList.remove("actif"); b.setAttribute("aria-pressed", "false"); });
-            btn.classList.add("actif");
-            btn.setAttribute("aria-pressed", "true");
-            filtreActifSW = btn.dataset.filtre;
-            mettreAJourGrilleSW();
+            choisirFiltre(btn.dataset.filtre);
+            afficherGrille();
         });
     });
 
-    if (champRechercheSW) {
-        champRechercheSW.addEventListener("input", (e) => {
-            termeRechercheSW = e.target.value;
-            mettreAJourGrilleSW();
-        });
-    }
+    champRecherche.addEventListener("input", afficherGrille);
 
-    if (btnAleatoireSW) {
-        btnAleatoireSW.addEventListener("click", () => {
-            const pool = listeCouranteSW.length > 0 ? listeCouranteSW : archivesSW;
-            const hasard = Math.floor(Math.random() * pool.length);
-            window.location.href = `fiche.html?id=${pool[hasard].id}`;
-        });
-    }
+    boutonEffacer.addEventListener("click", () => {
+        champRecherche.value = "";
+        afficherGrille();
+        champRecherche.focus();
+    });
+
+    champTri.addEventListener("change", () => {
+        triActif = champTri.value;
+        afficherGrille();
+    });
+
+    boutonAleatoire.addEventListener("click", () => {
+        const pool = listeVisible.length > 0 ? listeVisible : archivesSW;
+        window.location.href = `fiche.html?id=${archiveAuHasard(pool).id}`;
+    });
+
+    // La touche / place le curseur dans la recherche.
+    document.addEventListener("keydown", (evenement) => {
+        const enTrainDEcrire = ["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName);
+        if (evenement.key === "/" && !enTrainDEcrire) {
+            evenement.preventDefault();
+            champRecherche.focus();
+        }
+    });
+
+    choisirFiltre(filtreActif);
+    afficherGrille();
 }
 
 // ==================================================
-// 2. PAGE DÉTAILLÉE + COULEURS DA + DONNÉES HOLOCRON (fiche.html)
+// 2. PAGE FICHE : une archive en détail
 // ==================================================
-const zoneDetailSW = document.getElementById("detail-sw");
+const zoneFiche = document.getElementById("fiche");
 
-if (zoneDetailSW) {
-    const params = new URLSearchParams(window.location.search);
-    const idDemande = params.get("id");
+if (zoneFiche) {
+    const idDemande = new URLSearchParams(window.location.search).get("id");
+    const index = archivesSW.findIndex((archive) => archive.id === idDemande);
+    const item = archivesSW[index];
 
-    const index = archivesSW.findIndex(entry => entry.id === idDemande);
-    const item = index !== -1 ? archivesSW[index] : archivesSW[0];
+    if (!item) {
+        document.title = "Archive introuvable — Archives de la Force";
+        zoneFiche.innerHTML = `
+            <div class="message-vide">
+                <h1>Archive introuvable</h1>
+                <p>Cette archive n'existe pas dans la base de données galactique.</p>
+                <p><a class="bouton-principal" href="index.html#archives">Retour aux archives</a></p>
+            </div>`;
+    } else {
+        // Les couleurs de la fiche suivent celles de l'archive.
+        document.documentElement.style.setProperty("--accent", item.couleurPrincipale);
+        document.documentElement.style.setProperty("--accent-secondaire", item.couleurSecondaire);
+        document.documentElement.style.setProperty("--accent-lueur", item.couleurGlow);
+        document.title = `${item.titre} — Archives de la Force`;
 
-    document.documentElement.style.setProperty("--accent", item.couleurPrincipale);
-    document.documentElement.style.setProperty("--accent-secondaire", item.couleurSecondaire);
-    document.documentElement.style.setProperty("--accent-glow", item.couleurGlow);
+        const precedent = index > 0 ? archivesSW[index - 1] : null;
+        const suivant = index < archivesSW.length - 1 ? archivesSW[index + 1] : null;
 
-    document.title = `${item.titre} — Archives Holocron Star Wars`;
-
-    const precedent = index > 0 ? archivesSW[index - 1] : null;
-    const suivant = index < archivesSW.length - 1 ? archivesSW[index + 1] : null;
-
-    zoneDetailSW.innerHTML = `
-        <header class="entete-dossier ${item.image ? "avec-image" : ""}" ${item.image ? `style="background-image: url('${item.image}');"` : ""}>
-            <div class="entete-dossier-contenu">
-                <p class="tag-holocron">HOLOCRON #${item.num} // ${item.chronologieGalactique.toUpperCase()}</p>
+        zoneFiche.innerHTML = `
+            <header class="fiche-entete">
+                <p class="fiche-etiquette">Archive ${item.num} // ${nomsFormats[item.categorie]} // ${item.chronologieGalactique}</p>
                 <h1>${item.titre}</h1>
-                <div class="badges-infos">
+                <div class="fiche-badges">
                     <span><strong>Héros :</strong> ${item.heros}</span>
                     <span><strong>Cadre :</strong> ${item.epoque}</span>
                 </div>
-            </div>
-        </header>
+            </header>
 
-        <section class="bloc-chapitre">
-            <div class="grille-archive">
-                <div class="boite-archive">
+            <div class="grille-infos">
+                <div class="boite-info">
                     <small>Sortie / Diffusion</small>
                     <strong>${item.anneeSortie}</strong>
                 </div>
-                <div class="boite-archive">
+                <div class="boite-info">
                     <small>Faction / Antagonistes</small>
                     <strong>${item.factionEnnemie}</strong>
                 </div>
-                <div class="boite-archive">
+                <div class="boite-info">
                     <small>Artefact / Enjeu central</small>
                     <strong>${item.relique}</strong>
                 </div>
             </div>
-            <blockquote class="citation-opus">${item.citation}</blockquote>
-        </section>
 
-        <nav class="barre-ancres">
-            <a href="#sec-contexte" class="ancre-btn">1. Contexte Galactique</a>
-            <a href="#sec-histoire" class="ancre-btn">2. Histoire Complète</a>
-            <a href="#sec-force" class="ancre-btn">3. La Force & Enjeux</a>
-            <a href="#sec-persos" class="ancre-btn">4. Personnages & Planètes</a>
-        </nav>
+            <blockquote class="citation">${item.citation}</blockquote>
 
-        <section id="sec-contexte" class="bloc-chapitre">
-            <h2>1. Contexte Géopolitique & Situation de la Galaxie</h2>
-            ${item.contexte.map(p => `<p>${p}</p>`).join("")}
-        </section>
+            <nav class="barre-ancres" aria-label="Sommaire de la fiche">
+                <a href="#contexte">1. Contexte galactique</a>
+                <a href="#histoire">2. Histoire complète</a>
+                <a href="#force">3. La Force &amp; enjeux</a>
+                <a href="#personnages">4. Personnages &amp; planètes</a>
+            </nav>
 
-        <section id="sec-histoire" class="bloc-chapitre">
-            <h2>2. Histoire Complète (Récit Détaillé)</h2>
-            ${item.histoirePasse.map(p => `<p>${p}</p>`).join("")}
-        </section>
+            <section id="contexte" class="bloc-chapitre">
+                <h2>1. Contexte géopolitique &amp; situation de la galaxie</h2>
+                ${item.contexte.map((paragraphe) => `<p>${paragraphe}</p>`).join("")}
+            </section>
 
-        <section id="sec-force" class="bloc-chapitre">
-            <h2>3. Enjeux de la Force, Philosophie & Impact sur la Saga</h2>
-            ${item.enjeuxForceEtLore.map(p => `<p>${p}</p>`).join("")}
-        </section>
+            <section id="histoire" class="bloc-chapitre">
+                <h2>2. Histoire complète (récit détaillé)</h2>
+                ${item.histoirePasse.map((paragraphe) => `<p>${paragraphe}</p>`).join("")}
+            </section>
 
-        <section id="sec-persos" class="bloc-chapitre">
-            <h2>4. Personnages Clés & Mondes Emblématiques</h2>
-            <div class="grille-persos">
-                ${item.personnagesEtLieux.map(p => `
-                    <div class="carte-perso">
-                        <strong>${p.nom}</strong>
-                        <span>${p.role}</span>
-                    </div>
-                `).join("")}
-            </div>
-        </section>
+            <section id="force" class="bloc-chapitre">
+                <h2>3. Enjeux de la Force, philosophie &amp; impact sur la saga</h2>
+                ${item.enjeuxForceEtLore.map((paragraphe) => `<p>${paragraphe}</p>`).join("")}
+            </section>
 
-        <div class="nav-opus">
-            ${precedent ? `<a href="fiche.html?id=${precedent.id}" class="btn-opus">← ${precedent.titre}</a>` : `<span></span>`}
-            <a href="index.html#archives-sw" class="btn-opus">Toutes les Archives</a>
-            ${suivant ? `<a href="fiche.html?id=${suivant.id}" class="btn-opus">${suivant.titre} →</a>` : `<span></span>`}
-        </div>
-    `;
+            <section id="personnages" class="bloc-chapitre">
+                <h2>4. Personnages clés &amp; mondes emblématiques</h2>
+                <div class="grille-persos">
+                    ${item.personnagesEtLieux.map((perso) => `
+                        <div class="carte-perso">
+                            <strong>${perso.nom}</strong>
+                            <span>${perso.role}</span>
+                        </div>
+                    `).join("")}
+                </div>
+            </section>
+
+            <nav class="navigation-fiche" aria-label="Archives précédente et suivante">
+                ${precedent
+                    ? `<a class="bouton-nav" href="fiche.html?id=${precedent.id}"><small>← Archive précédente</small>${precedent.titre}</a>`
+                    : `<span></span>`}
+                <button type="button" id="fiche-aleatoire" class="bouton-nav centre">🎲 Une autre au hasard</button>
+                ${suivant
+                    ? `<a class="bouton-nav suivant" href="fiche.html?id=${suivant.id}"><small>Archive suivante →</small>${suivant.titre}</a>`
+                    : `<span></span>`}
+            </nav>
+        `;
+
+        document.getElementById("fiche-aleatoire").addEventListener("click", () => {
+            const autres = archivesSW.filter((archive) => archive.id !== item.id);
+            window.location.href = `fiche.html?id=${archiveAuHasard(autres).id}`;
+        });
+    }
+
+    // Barre de progression de lecture + bouton retour en haut.
+    const barreProgression = document.getElementById("barre-progression");
+    const boutonRetourHaut = document.getElementById("retour-haut");
+
+    window.addEventListener("scroll", () => {
+        const hauteurLisible = document.documentElement.scrollHeight - window.innerHeight;
+        const progression = hauteurLisible > 0 ? (window.scrollY / hauteurLisible) * 100 : 0;
+        barreProgression.style.width = `${progression}%`;
+        boutonRetourHaut.hidden = window.scrollY < 600;
+    }, { passive: true });
+
+    boutonRetourHaut.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 }

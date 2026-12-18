@@ -6,7 +6,7 @@
     <meta name="description" content="Fiche détaillée d'une archive Star Wars : contexte, histoire complète, enjeux de la Force, personnages et planètes clés.">
     <meta name="theme-color" content="#04060a">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <title>Dossier Holocron — Archives Star Wars</title>
+    <title>Fiche d'archive — Archives de la Force</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,20 +14,25 @@
 </head>
 <body>
 
-    <header class="topbar">
-        <div class="brand"><a href="index.html">HOLOCRON <span>// ARCHIVES JEDI & SITH</span></a></div>
-        <nav class="nav-links">
-            <a href="index.html#archives-sw" class="btn-retour">← Retour aux Archives</a>
+    <div id="barre-progression" class="barre-progression" aria-hidden="true"></div>
+
+    <header class="barre-haut">
+        <a class="marque" href="index.html">ARCHIVES <span>DE LA FORCE</span></a>
+        <nav class="menu" aria-label="Navigation principale">
+            <a href="index.html#archives">← Retour aux archives</a>
         </nav>
     </header>
 
-    <main class="conteneur page-detail">
-        <div id="detail-sw"></div>
+    <main class="conteneur page-fiche">
+        <div id="fiche"></div>
     </main>
 
     <footer class="pied-page">
-        <p>Archives Holocron — Décryptage complet de la chronologie galactique.</p>
+        <p>Archives de la Force — Décryptage complet de la chronologie galactique.</p>
+        <p class="pied-note">Projet de fan, non affilié à Lucasfilm, Disney ou Star Wars.</p>
     </footer>
+
+    <button type="button" id="retour-haut" class="retour-haut" hidden aria-label="Retour en haut de la page">↑</button>
 
     <noscript><p class="message-vide">Active JavaScript pour afficher cette fiche d'archive.</p></noscript>
 

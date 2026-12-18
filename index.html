@@ -6,7 +6,7 @@
     <meta name="description" content="Archives de la Force : 21 films, séries et jeux Star Wars en ordre chronologique galactique, avec recherche, filtres et fiches détaillées.">
     <meta name="theme-color" content="#04060a">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <title>HOLOCRON // ARCHIVES GALACTIQUES — Star Wars</title>
+    <title>Archives de la Force — Star Wars</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,87 +14,116 @@
 </head>
 <body>
 
-    <a class="lien-evitement" href="#archives-sw">Aller directement aux archives</a>
+    <a class="lien-evitement" href="#archives">Aller directement aux archives</a>
 
-    <header class="topbar">
-        <div class="brand">HOLOCRON <span>// ARCHIVES JEDI & SITH</span></div>
-        <nav class="nav-links">
-            <a href="#code">La Force</a>
-            <a href="#factions">Factions</a>
-            <a href="#archives-sw">Toutes les Archives</a>
+    <header class="barre-haut">
+        <a class="marque" href="index.html">ARCHIVES <span>DE LA FORCE</span></a>
+        <nav class="menu" aria-label="Navigation principale">
+            <a href="#equilibre">La Force</a>
+            <a href="#equilibre">Factions</a>
+            <a href="#archives">Toutes les archives</a>
         </nav>
     </header>
 
-    <section id="code" class="hero-galaxie">
-        <div class="hero-inner">
-            <p class="tag-holocron">TRANSMISSION IMPÉRIALE & RÉPUBLICAINE // BASE DE DONNÉES COMPLÈTE</p>
-            <h1>« QUE LA FORCE SOIT<br><span>AVEC TOI, TOUJOURS. »</span></h1>
+    <section class="hero">
+        <div class="hero-contenu">
+            <p class="hero-etiquette">TRANSMISSION IMPÉRIALE &amp; RÉPUBLICAINE // BASE DE DONNÉES COMPLÈTE</p>
+            <h1>« Que la Force soit<br><span>avec toi, toujours. »</span></h1>
             <p class="hero-texte">
-                Des origines de la Haute République jusqu'à la chute du Premier Ordre, explorez l'encyclopédie complète des <strong>films, séries et jeux vidéo</strong> de l'univers <em>Star Wars</em> : contexte géopolitique, intrigue intégrale, mystères de la Force, planètes et personnages clés.
+                Des origines de la Haute République jusqu'à la chute du Premier Ordre, explorez
+                l'encyclopédie complète des <strong>films, séries et jeux vidéo</strong> de l'univers
+                <em>Star Wars</em> : contexte géopolitique, intrigue intégrale, mystères de la Force,
+                planètes et personnages clés.
             </p>
-            <div class="hero-actions">
-                <a href="#archives-sw" class="btn-principal">Explorer les Archives</a>
-                <a href="#factions" class="btn-contour">Comprendre la Galaxie</a>
+            <div class="hero-boutons">
+                <a href="#archives" class="bouton-principal">Explorer les archives</a>
+                <a href="#equilibre" class="bouton-contour">Comprendre la galaxie</a>
             </div>
+            <ul class="hero-chiffres" aria-label="Contenu des archives">
+                <li><strong id="chiffre-total">21</strong><span>archives</span></li>
+                <li><strong id="chiffre-films">11</strong><span>films</span></li>
+                <li><strong id="chiffre-series">7</strong><span>séries</span></li>
+                <li><strong id="chiffre-jeux">3</strong><span>jeux vidéo</span></li>
+            </ul>
         </div>
     </section>
 
     <main class="conteneur">
-        <section id="factions" class="section-bloc">
+
+        <section id="equilibre" class="section">
             <h2>L'Équilibre de la Galaxie</h2>
             <div class="grille-deux">
-                <article class="carte-lore">
-                    <h3>Le Côté Lumineux & L'Ordre Jedi</h3>
+                <article class="carte-lore carte-lumineuse">
+                    <h3>Le Côté Lumineux &amp; l'Ordre Jedi</h3>
                     <p>
-                        Gardiens de la paix et de la justice dans la République pendant plus de mille générations, les Jedi puisent leur force dans la sérénité, le détachement et l'harmonie avec la Force vivante.
+                        Gardiens de la paix et de la justice dans la République pendant plus de mille
+                        générations, les Jedi puisent leur force dans la sérénité, le détachement et
+                        l'harmonie avec la Force vivante.
                     </p>
                 </article>
-                <article class="carte-lore">
-                    <h3>Le Côté Obscur & Les Sith</h3>
+                <article class="carte-lore carte-obscure">
+                    <h3>Le Côté Obscur &amp; les Sith</h3>
                     <p>
-                        Guidés par la passion, la colère et la quête du pouvoir absolu, les Seigneurs Sith — régis par la Règle des Deux — manipulent les conflits galactiques dans l'ombre pour renverser l'ordre établi.
+                        Guidés par la passion, la colère et la quête du pouvoir absolu, les Seigneurs
+                        Sith — régis par la Règle des Deux — manipulent les conflits galactiques dans
+                        l'ombre pour renverser l'ordre établi.
                     </p>
                 </article>
             </div>
         </section>
 
-        <section id="archives-sw" class="section-bloc">
-            <div class="entete-archives">
-                <div>
-                    <h2>Toutes les Archives Star Wars</h2>
-                    <p class="texte-secondaire">
-                        Filtrez par format, recherchez une planète, un personnage ou une époque, ou lancez une archive au hasard.
-                    </p>
-                </div>
+        <section id="archives" class="section">
+            <div class="entete-section">
+                <h2>Toutes les archives Star Wars</h2>
+                <p class="texte-secondaire">
+                    En ordre chronologique galactique, de l'Ancienne République à la chute du Premier
+                    Ordre. Filtrez par format, recherchez une planète, un personnage ou une époque,
+                    ou lancez une archive au hasard.
+                </p>
+            </div>
 
-                <div class="barre-outils">
+            <div class="barre-outils">
+                <div class="zone-recherche">
+                    <label class="sr-only" for="recherche">Rechercher une archive Star Wars</label>
                     <input
                         type="search"
-                        id="recherche-sw"
+                        id="recherche"
                         class="champ-recherche"
-                        placeholder="Rechercher (ex. Anakin, Coruscant, Mandalore, Andor, KOTOR...)"
-                        aria-label="Rechercher une archive Star Wars"
+                        placeholder="Rechercher (ex. Anakin, Coruscant, Mandalore, Andor, KOTOR…)"
+                        autocomplete="off"
                     >
-                    <button type="button" id="btn-aleatoire-sw" class="btn-aleatoire">
-                        🎲 Archive aléatoire
-                    </button>
-                    <span id="compteur-sw" class="compteur-sw" aria-live="polite">Chargement...</span>
+                    <button type="button" id="effacer-recherche" class="bouton-effacer" hidden aria-label="Effacer la recherche">✕</button>
                 </div>
 
-                <div class="filtres-rapides" id="filtres-sw">
-                    <button type="button" class="filtre-btn actif" data-filtre="tous" aria-pressed="true">Tout l'univers</button>
-                    <button type="button" class="filtre-btn" data-filtre="films" aria-pressed="false">Films (Saga & Spin-offs)</button>
-                    <button type="button" class="filtre-btn" data-filtre="series" aria-pressed="false">Séries (Live & Animation)</button>
-                    <button type="button" class="filtre-btn" data-filtre="jeux" aria-pressed="false">Jeux Vidéo</button>
-                </div>
+                <label class="zone-tri">
+                    <span>Trier</span>
+                    <select id="tri" class="champ-tri">
+                        <option value="chronologie">Chronologie galactique</option>
+                        <option value="sortie-ancienne">Sortie : plus ancien d'abord</option>
+                        <option value="sortie-recente">Sortie : plus récent d'abord</option>
+                        <option value="titre">Titre de A à Z</option>
+                    </select>
+                </label>
+
+                <button type="button" id="archive-aleatoire" class="bouton-aleatoire">🎲 Archive aléatoire</button>
+                <span id="compteur" class="compteur" aria-live="polite">Chargement…</span>
             </div>
 
-            <div id="grille-sw" class="grille-cartes"></div>
+            <div class="filtres" role="group" aria-label="Filtrer par format">
+                <button type="button" class="filtre actif" data-filtre="tous" aria-pressed="true">Tout l'univers</button>
+                <button type="button" class="filtre" data-filtre="films" aria-pressed="false">Films (saga &amp; spin-offs)</button>
+                <button type="button" class="filtre" data-filtre="series" aria-pressed="false">Séries (live &amp; animation)</button>
+                <button type="button" class="filtre" data-filtre="jeux" aria-pressed="false">Jeux vidéo</button>
+            </div>
+
+            <div id="grille" class="grille-cartes"></div>
         </section>
+
     </main>
 
     <footer class="pied-page">
-        <p>Archives Holocron — Il n'y a pas d'émotion, il y a la paix. La paix est un mensonge, il n'y a que la passion.</p>
+        <p>Archives de la Force — Il n'y a pas d'émotion, il y a la paix. La paix est un mensonge, il n'y a que la passion.</p>
+        <p class="pied-note">Projet de fan, non affilié à Lucasfilm, Disney ou Star Wars.</p>
     </footer>
 
     <noscript><p class="message-vide">Active JavaScript pour afficher et filtrer les archives.</p></noscript>
