@@ -1642,3 +1642,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @keyframes particules-montent {
     to { background-position: 0 -280px, 60px -350px; }
 }
+
+/* Couleur des traînées propre à la faction (Empire : blanc bleuté) */
+.trainee {
+    background: linear-gradient(90deg, transparent, var(--couleur-trainee, #fff), #fff);
+    box-shadow: 0 0 8px var(--couleur-trainee, #fff);
+}

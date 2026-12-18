@@ -2,6 +2,7 @@
 const boutonsFactions = document.getElementById("boutons-factions");
 const zoneFaction = document.getElementById("presentation-faction");
 
+const factionsInterieur = ["Cartel des Hutts", "Syndicat Pyke", "Crimson Dawn (Aube écarlate)", "Soleil Noir", "Guilde des chasseurs de primes"];
 const couleursFactions = {
     "Ordre Jedi": "#38bdf8",
     "Sith": "#ff2a1f",
@@ -57,10 +58,11 @@ function afficherFaction(faction) {
     ).join("");
     zoneFaction.className = classeCote(faction.cote);
     zoneFaction.style.setProperty("--couleur-faction", couleursFactions[faction.nom] || "#e10600");
+    zoneFaction.style.setProperty("--couleur-trainee", faction.nom === "Empire galactique" ? "#bfe3ff" : (couleursFactions[faction.nom] || "#ffffff"));
     zoneFaction.innerHTML = `
         <p class="etiquette-planete">${faction.cote}</p>
         <h2 class="titre-faction">${faction.nom}</h2>
-        ${imagesFactions[faction.nom] ? `<div class="cadre-image-faction"><img class="image-faction" src="${imagesFactions[faction.nom]}" alt="Illustration originale : ${faction.nom}"><span class="trainee trainee-1"></span><span class="trainee trainee-2"></span><span class="trainee trainee-3"></span><span class="particules"></span></div>` : ""}
+        ${imagesFactions[faction.nom] ? `<div class="cadre-image-faction"><img class="image-faction" src="${imagesFactions[faction.nom]}" alt="Illustration originale : ${faction.nom}">${factionsInterieur.includes(faction.nom) ? "" : '<span class="trainee trainee-1"></span><span class="trainee trainee-2"></span><span class="trainee trainee-3"></span>'}<span class="particules"></span></div>` : ""}
         <section class="section-planete"><h2>Présentation</h2><p>${faction.presentation}</p></section>
         <section class="section-planete"><h2>Histoire</h2><p>${faction.histoire}</p></section>
         <section class="section-planete"><h2>Organisation</h2><p>${faction.organisation}</p></section>
