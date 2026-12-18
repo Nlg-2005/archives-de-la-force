@@ -7,27 +7,46 @@ const couleursLames = [
     { nom: "Jaune", couleur: "#facc15", sens: "La lame des Sentinelles Jedi et des gardes du Temple, comme celle de Rey à la fin de son voyage.", porteurs: "Gardes du Temple, Rey" },
     { nom: "Orange", couleur: "#f97316", sens: "Une lame rare et ardente, portée par les Jedi des marges comme Cal Kestis.", porteurs: "Cal Kestis, Baylan Skoll" },
     { nom: "Blanc", couleur: "#f8fafc", sens: "La lame purifiée d'Ahsoka Tano, qui a lavé les cristaux saignés d'un Inquisiteur.", porteurs: "Ahsoka Tano" },
-    { nom: "Noir", couleur: "#1f2937", sens: "Le sabre noir de Mandalore, lame unique au halo blanc, symbole du pouvoir mandalorien.", porteurs: "Tarre Vizsla, Bo-Katan, Din Djarin" }
+    { nom: "Noir", couleur: "#1f2937", sens: "Le sabre noir de Mandalore, lame unique au halo blanc, symbole du pouvoir mandalorien.", porteurs: "Tarre Vizsla, Bo-Katan, Din Djarin" },
+    { nom: "Cyan", couleur: "#06b6d4", sens: "Une lame turquoise lumineuse, entre le bleu des Gardiens et le vert des Consulaires.", porteurs: "Jedi de la Haute République" },
+    { nom: "Rose", couleur: "#ec4899", sens: "Une lame magenta rare et éclatante, presque provocante dans la pénombre.", porteurs: "Rares Jedi des marges" },
+    { nom: "Indigo", couleur: "#6366f1", sens: "Un bleu-violet profond, lame des Jedi qui marchent à la frontière de l'obscurité.", porteurs: "Sentinelles de l'Ordre" },
+    { nom: "Doré", couleur: "#eab308", sens: "Une lame d'or pur, éclatante comme un soleil, proche du jaune des gardes du Temple.", porteurs: "Gardes du Temple Jedi" },
+    { nom: "Argent", couleur: "#e2e8f0", sens: "Une lame argentée froide et nette, pure comme le beskar poli.", porteurs: "Chevaliers errants" },
+    { nom: "Turquoise", couleur: "#14b8a6", sens: "Le vert-bleu des océans de Mon Cala, lame apaisée et fluide.", porteurs: "Jedi consulaires" }
 ];
 const typesLames = [
     { nom: "Lame simple", classe: "type-simple", sens: "Le sabre classique des Jedi et des Sith, équilibré et polyvalent." },
     { nom: "Double lame", classe: "type-double", sens: "Deux lames opposées, l'arme terrifiante de Dark Maul et des Inquisiteurs." },
     { nom: "Garde croisée", classe: "type-croisee", sens: "Des lames latérales en garde, comme le sabre ancestral de Kylo Ren." },
     { nom: "Lame instable", classe: "type-instable", sens: "Une lame qui crépite et crache des étincelles, cristal fissuré, puissance brute." },
-    { nom: "Lame courbée", classe: "type-courbee", sens: "Le manche courbé du Comte Dooku, fait pour l'escrime élégante du Makashi." }
+    { nom: "Lame courbée", classe: "type-courbee", sens: "Le manche courbé du Comte Dooku, fait pour l'escrime élégante du Makashi." },
+    { nom: "Shoto court", classe: "type-shoto", sens: "Une lame courte d'appoint, tenue dans la main faible comme le shoto d'Ahsoka." },
+    { nom: "Pique laser", classe: "type-pique", sens: "Un long manche de garde, comme les piques des gardes du Temple et de la Garde royale." },
+    { nom: "Fouet laser", classe: "type-fouet", sens: "Une lame flexible qui ondule comme un fouet, arme rare et imprévisible." },
+    { nom: "Double rotatif", classe: "type-rotatif", sens: "La double lame tournante des Inquisiteurs, qui peut même servir à voler." }
 ];
 const manches = [
     { nom: "Argenté classique", couleur: "#c7ccd4", sens: "Le manche Jedi traditionnel, acier poli et lignes épurées." },
     { nom: "Noir Sith", couleur: "#111827", sens: "Un manche sombre et agressif, fait pour intimider avant même d'allumer la lame." },
     { nom: "Doré", couleur: "#d4a017", sens: "Le manche orné des maîtres et des gardes du Temple, prestige et cérémonie." },
     { nom: "Bois de wroshyr", couleur: "#92400e", sens: "Le bois sacré de Kashyyyk, comme le sabre du jeune Jedi wookiee Gungi." },
-    { nom: "Beskar", couleur: "#9ca3af", sens: "L'acier mandalorien quasi indestructible, capable de résister à une lame." }
+    { nom: "Beskar", couleur: "#9ca3af", sens: "L'acier mandalorien quasi indestructible, capable de résister à une lame." },
+    { nom: "Cuir sombre", couleur: "#78350f", sens: "Un grip en cuir tressé, prise ferme et aspect de guerrier des marges." },
+    { nom: "Os sculpté", couleur: "#e7e5e4", sens: "Un manche taillé dans l'os, trophée des chasseurs et des Sith anciens." },
+    { nom: "Cristal visible", couleur: "#7dd3fc", sens: "Un manche transparent qui laisse voir le cristal kyber briller à l'intérieur." },
+    { nom: "Manche long", couleur: "#475569", sens: "Un manche allongé à deux mains, comme celui de la double lame de Maul." },
+    { nom: "Bronze ancien", couleur: "#b45309", sens: "Le bronze patiné des sabres de l'Ancienne République, lourds et nobles." }
 ];
 const cristaux = [
     { nom: "Kyber classique", sens: "Le cristal vivant d'Ilum ou de Jedha, qui choisit son Jedi autant qu'il est choisi." },
     { nom: "Cristal saigné", sens: "Un kyber torturé par le côté obscur jusqu'à saigner en rouge : la voie des Sith." },
     { nom: "Cristal purifié", sens: "Un cristal saigné lavé par la lumière, redevenu blanc comme ceux d'Ahsoka." },
-    { nom: "Cristal de synthèse", sens: "Fabriqué en laboratoire, puissant mais instable, utilisé par les Sith de l'Empire." }
+    { nom: "Cristal de synthèse", sens: "Fabriqué en laboratoire, puissant mais instable, utilisé par les Sith de l'Empire." },
+    { nom: "Perle de dragon Krayt", sens: "La perle rare du ventre d'un dragon Krayt de Tatooine, puissante et capricieuse." },
+    { nom: "Cristal pontite", sens: "Le cristal d'Adéga, réputé le plus pur, qui apaise celui qui le porte." },
+    { nom: "Cristal rubat", sens: "Le cristal de Phemis, qui rend la lame plus nette et plus facile à guider." },
+    { nom: "Cristal opila", sens: "Le cristal qui intensifie la lame jusqu'à percer presque tout." }
 ];
 
 const choix = { couleur: couleursLames[0], type: typesLames[0], manche: manches[0], cristal: cristaux[0] };

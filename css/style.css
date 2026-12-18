@@ -2122,3 +2122,19 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     border: 2px solid #f8fafc;
     box-shadow: 0 0 8px #f8fafc, 0 0 24px #f8fafc, 0 0 60px #94a3b8;
 }
+
+/* Nouveaux types de lame */
+.sabre-allume.type-shoto .lame-haut { height: 170px; }
+.type-pique .manche-sabre { height: 240px; }
+.sabre-allume.type-pique .lame-haut { height: 220px; }
+.type-fouet .lame-haut { transform-origin: bottom center; animation: fouet-ondule 1.6s ease-in-out infinite alternate; }
+@keyframes fouet-ondule {
+    from { transform: rotate(-7deg) skewX(-4deg); }
+    to { transform: rotate(7deg) skewX(4deg); }
+}
+.sabre.type-rotatif { animation: sabre-tourne 1.1s linear infinite; }
+.sabre-allume.type-rotatif .lame-bas { height: 300px; }
+@keyframes sabre-tourne {
+    from { transform: rotate(18deg); }
+    to { transform: rotate(378deg); }
+}
