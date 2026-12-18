@@ -329,6 +329,22 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 .carte-lore p {
     color: var(--texte-doux);
+    margin-bottom: 1rem;
+}
+
+.carte-reperes {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--bordure);
+    color: var(--texte-doux);
+    font-size: 0.9rem;
+}
+
+.carte-reperes strong {
+    color: var(--texte);
 }
 
 /* ---------- 4. Barre d'outils, filtres et grille ---------- */
