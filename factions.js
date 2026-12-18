@@ -30,7 +30,11 @@ const imagesFactions = {
     "Nouvelle République": illustrationsFactions.nouvelle_republique,
     "Premier Ordre": illustrationsFactions.premier_ordre,
     "Résistance": illustrationsFactions.resistance,
-    "Syndicat Pyke": illustrationsFactions.pyke
+    "Syndicat Pyke": illustrationsFactions.pyke,
+    "République galactique": illustrationsFactions.republique,
+    "Empire galactique": illustrationsFactions.empire,
+    "Crimson Dawn (Aube écarlate)": illustrationsFactions.crimson_dawn,
+    "Soleil Noir": illustrationsFactions.soleil_noir
 };
 
 
