@@ -1179,7 +1179,6 @@ if (grille) {
                     <span class="carte-numero">ARCHIVE ${item.num}</span>
                     <span class="carte-format">${nomsFormats[item.categorie]}</span>
                 </span>
-                ${typeof illustrationsArchives !== "undefined" && illustrationsArchives[item.id] ? `<img class="carte-image" src="${illustrationsArchives[item.id]}" alt="Illustration originale : ${item.titre}" loading="lazy">` : ""}
                 <span class="carte-titre">${item.titre}</span>
                 <span class="carte-chrono">${item.chronologieGalactique}</span>
                 <span class="carte-epoque">${item.epoque}</span>
@@ -1288,7 +1287,6 @@ if (zoneFiche) {
             <header class="fiche-entete">
                 <p class="fiche-etiquette">Archive ${item.num} // ${nomsFormats[item.categorie]} // ${item.chronologieGalactique}</p>
                 <h1>${item.titre}</h1>
-                ${typeof illustrationsArchives !== "undefined" && illustrationsArchives[item.id] ? `<img class="image-fiche" src="${illustrationsArchives[item.id]}" alt="Illustration originale : ${item.titre}">` : ""}
                 <div class="fiche-badges">
                     <span><strong>Héros :</strong> ${item.heros}</span>
                     <span><strong>Cadre :</strong> ${item.epoque}</span>
