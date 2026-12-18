@@ -973,11 +973,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .lueur-noyau {
-    fill: rgba(255, 42, 31, 0.14);
+    fill: rgba(255, 42, 31, 0.10);
 }
 
 .coeur-galaxie {
-    fill: rgba(255, 80, 60, 0.35);
+    fill: rgba(255, 80, 60, 0.28);
 }
 
 .etoile-hologramme {
@@ -1041,8 +1041,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .nom-region {
-    fill: rgba(255, 110, 95, 0.75);
-    font-size: 15px;
+    fill: rgba(255, 110, 95, 0.62);
+    font-size: 14px;
+    paint-order: stroke;
+    stroke: #050505;
+    stroke-width: 4;
     font-family: 'Orbitron', sans-serif;
     letter-spacing: 1px;
     text-transform: uppercase;
@@ -1092,12 +1095,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .nom-planete {
-    fill: #ffb3ab;
-    font-size: 14px;
-    font-weight: 600;
+    fill: #ffd9d4;
+    font-size: 15px;
+    font-weight: 700;
     paint-order: stroke;
     stroke: #050505;
-    stroke-width: 4;
+    stroke-width: 5;
 }
 
 .point-planete:hover .coeur-planete,

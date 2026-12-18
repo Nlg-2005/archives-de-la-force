@@ -118,8 +118,8 @@ function fondCarte() {
         graine = (graine * 1103515245 + 12345) % 2147483648;
         return graine / 2147483648;
     };
-    fond += `<circle cx="${centreX}" cy="${centreY}" r="95" class="lueur-noyau"/>`;
-    fond += `<circle cx="${centreX}" cy="${centreY}" r="34" class="coeur-galaxie"/>`;
+    fond += `<circle cx="${centreX}" cy="${centreY}" r="58" class="lueur-noyau"/>`;
+    fond += `<circle cx="${centreX}" cy="${centreY}" r="20" class="coeur-galaxie"/>`;
     for (let bras = 0; bras < 4; bras++) {
         for (let i = 0; i < 190; i++) {
             const t = hasard();
@@ -137,15 +137,19 @@ function fondCarte() {
     fond += `<g class="anneaux-projection"><circle cx="${centreX}" cy="${centreY}" r="468" class="anneau-projection"/><circle cx="${centreX}" cy="${centreY}" r="486" class="anneau-projection anneau-projection-2"/></g>`;
     // Anneaux des régions, centrés sur le Noyau (Coruscant, L-9).
     const [cx, cy] = coordonneesGrille("L-9");
-    const anneaux = [
-        [70, "Noyau"], [130, "Colonies"], [195, "Bordure Intérieure"],
-        [265, "Expansion"], [340, "Bordure Médiane"], [450, "Bordure Extérieure"]
-    ];
-    for (const [rayon, nom] of anneaux) {
+    const anneaux = [70, 130, 195, 265, 340, 450];
+    for (const rayon of anneaux) {
         fond += `<circle cx="${cx}" cy="${cy}" r="${rayon}" class="anneau-region"/>`;
-        fond += `<text x="${cx + rayon * 0.72}" y="${cy - rayon * 0.72}" class="nom-region">${nom}</text>`;
     }
-    fond += `<text x="120" y="300" class="nom-region">Régions Inconnues</text>`;
+    const nomsRegions = [
+        [cx - 88, cy + 62, "Noyau"], [cx - 168, cy - 58, "Colonies"],
+        [cx - 252, cy + 118, "Bordure Intérieure"], [cx + 118, cy + 252, "Expansion"],
+        [cx - 318, cy + 238, "Bordure Médiane"], [cx + 300, cy + 392, "Bordure Extérieure"]
+    ];
+    for (const [x, y, nom] of nomsRegions) {
+        fond += `<text x="${x}" y="${y}" class="nom-region">${nom}</text>`;
+    }
+    fond += `<text x="82" y="300" class="nom-region">Régions Inconnues</text>`;
     // Grille A-U / 1-21.
     for (let i = 0; i <= 20; i++) {
         const p = 40 + i * 46;
@@ -188,7 +192,11 @@ function afficherCarte() {
             "Mustafar": [-12, -10, "end"], "Dagobah": [0, 24, "middle"],
             "Utapau": [12, -8, "start"], "Hoth": [-12, 16, "end"],
             "Bespin": [12, -12, "start"], "Mimban": [-12, 4, "end"],
-            "Pasaana": [12, 4, "start"], "Lothal": [-12, -8, "end"]
+            "Pasaana": [12, 4, "start"], "Lothal": [-12, -8, "end"],
+            "Bogano": [0, 26, "middle"], "Cantonica": [0, 26, "middle"],
+            "Atollon": [-12, -8, "end"], "Kessel": [-12, -8, "end"],
+            "Nal Hutta": [-12, -8, "end"], "Kamino": [-12, 20, "end"],
+            "Nevarro": [12, 16, "start"], "Peridea": [0, 30, "middle"]
         };
         const [ex, ey, ancre] = etiquettes[planete.nom] || [10, -8, "start"];
         return `
