@@ -2314,3 +2314,20 @@ body::before {
     .carte-galaxie, svg { max-width: 100%; }
     h1 { font-size: clamp(1.7rem, 9vw, 2.6rem); }
 }
+
+/* Menu téléphone : bouton trois barres */
+.bouton-menu-mobile { display: none; }
+@media (max-width: 720px) {
+    .bouton-menu-mobile {
+        display: inline-flex; flex-direction: column; gap: 5px;
+        background: transparent; border: 1px solid #2e3138; border-radius: 4px;
+        padding: 10px; cursor: pointer; margin-left: auto;
+    }
+    .bouton-menu-mobile span { display: block; width: 22px; height: 2px; background: #f4f4f5; transition: transform .25s, opacity .25s; }
+    .bouton-menu-mobile.menu-ouvert span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .bouton-menu-mobile.menu-ouvert span:nth-child(2) { opacity: 0; }
+    .bouton-menu-mobile.menu-ouvert span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .menu { display: none; width: 100%; flex-direction: column; align-items: stretch; }
+    .menu.menu-ouvert { display: flex; }
+    .menu a { padding: 12px 4px; border-top: 1px solid #2e3138; }
+}
