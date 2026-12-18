@@ -26,7 +26,11 @@ const imagesFactions = {
     "Confédération des Systèmes Indépendants (Séparatistes)": illustrationsFactions.separatistes,
     "Alliance rebelle": illustrationsFactions.rebellion,
     "Mandaloriens": illustrationsFactions.mandaloriens,
-    "Cartel des Hutts": illustrationsFactions.hutts
+    "Cartel des Hutts": illustrationsFactions.hutts,
+    "Nouvelle République": illustrationsFactions.nouvelle_republique,
+    "Premier Ordre": illustrationsFactions.premier_ordre,
+    "Résistance": illustrationsFactions.resistance,
+    "Syndicat Pyke": illustrationsFactions.pyke
 };
 
 
