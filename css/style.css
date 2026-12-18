@@ -1525,3 +1525,62 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     from { opacity: 0.35; }
     to { opacity: 1; }
 }
+
+/* ---------- Mouvement renforcé, bien visible ---------- */
+
+/* Toutes les images de factions : vraie caméra qui zoome et glisse */
+.image-faction {
+    animation: image-camera 14s ease-in-out infinite alternate;
+}
+
+@keyframes image-camera {
+    0% { transform: scale(1.02) translate(0, 0); filter: brightness(0.95) saturate(1); }
+    50% { transform: scale(1.1) translate(-1.5%, -1%); filter: brightness(1.12) saturate(1.15); }
+    100% { transform: scale(1.16) translate(1.5%, 1%); filter: brightness(1.05) saturate(1.25); }
+}
+
+/* La spirale de la galaxie tourne lentement autour du Noyau */
+.spirale-galaxie {
+    transform-origin: 544px 412px;
+    animation: hologramme-tourne 240s linear infinite;
+}
+
+/* Une ligne de balayage holographique traverse la carte */
+.carte-gauche::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 90px;
+    top: -90px;
+    pointer-events: none;
+    z-index: 1;
+    background: linear-gradient(180deg, transparent, rgba(255, 42, 31, 0.14), rgba(255, 42, 31, 0.35), transparent);
+    animation: balayage-hologramme 5s linear infinite;
+}
+
+@keyframes balayage-hologramme {
+    to { transform: translateY(calc(100% + 900px)); }
+}
+
+/* Halos des planètes : pulsation plus forte et plus rapide */
+.halo-planete {
+    animation-duration: 2s;
+}
+
+@keyframes halo-pulse {
+    0%, 100% { opacity: 0.4; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.7); }
+}
+
+/* Routes hyperspatiales : flux plus rapide et plus lumineux */
+.route-hyperspatiale {
+    stroke: rgba(255, 80, 60, 0.85);
+    stroke-width: 2.2;
+    animation-duration: 1.2s;
+}
+
+/* Anneaux de projection : rotation plus visible */
+.anneaux-projection {
+    animation-duration: 45s;
+}

@@ -66,6 +66,7 @@ function fondCarte() {
     };
     fond += `<circle cx="${centreX}" cy="${centreY}" r="58" class="lueur-noyau"/>`;
     fond += `<circle cx="${centreX}" cy="${centreY}" r="20" class="coeur-galaxie"/>`;
+    fond += `<g class="spirale-galaxie">`;
     for (let bras = 0; bras < 4; bras++) {
         for (let i = 0; i < 190; i++) {
             const t = hasard();
@@ -79,6 +80,7 @@ function fondCarte() {
             fond += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${taille.toFixed(1)}" class="etoile-hologramme" opacity="${opacite.toFixed(2)}"/>`;
         }
     }
+    fond += `</g>`;
     // Anneaux de projection qui tournent lentement, comme un vrai hologramme.
     fond += `<g class="anneaux-projection"><circle cx="${centreX}" cy="${centreY}" r="438" class="anneau-projection"/><circle cx="${centreX}" cy="${centreY}" r="454" class="anneau-projection anneau-projection-2"/></g>`;
     // Anneaux des régions, centrés sur le Noyau (Coruscant, L-9).
