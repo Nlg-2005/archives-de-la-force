@@ -2138,3 +2138,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     from { transform: rotate(18deg); }
     to { transform: rotate(378deg); }
 }
+
+/* Anneau des Inquisiteurs autour du manche */
+.anneau-inquisiteur { display: none; }
+.type-rotatif .anneau-inquisiteur {
+    display: block;
+    width: 190px;
+    height: 190px;
+    margin-bottom: -146px;
+    border: 14px solid #1f2937;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 3px #9ca3af, 0 0 18px #000000cc;
+    z-index: -1;
+}
