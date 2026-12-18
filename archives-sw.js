@@ -32,14 +32,19 @@ const archivesSW = [
         ],
         enjeuxForceEtLore: [
             "Knights of the Old Republic a posé les fondations de l'Ancienne République dans l'imaginaire Star Wars : les ruines de Korriban, la sagesse non dogmatique de Jolee Bindo qui refuse de voir la Force en noir et blanc, et l'esthétique des sabres et tenues d'époque.",
-            "Le parcours de Revan pose une question centrale de la saga : sommes-nous définis par nos fautes passées ou par les choix que nous faisons lorsque nous reprenons le contrôle de notre esprit ?"
+            "Le parcours de Revan pose une question centrale de la saga : sommes-nous définis par nos fautes passées ou par les choix que nous faisons lorsque nous reprenons le contrôle de notre esprit ?",
+            "Le jeu fait du joueur le véritable arbitre de la Force : chaque dialogue, chaque aide accordée ou refusée déplace Revan vers la lumière ou l'obscurité, et ses compagnons réagissent à ces choix. Cette mécanique transforme la philosophie Jedi et Sith en expérience vécue plutôt qu'en discours, et elle a durablement influencé les jeux de rôle Star Wars, où l'alignement moral façonne pouvoirs, relations et dénouement. Le lien de Force entre Revan et Bastila, né lors de sa capture, symbolise cette interdépendance : ils se sauvent, se corrompent et se relèvent mutuellement, loin des héros solitaires.",
+            "En arrière-plan, la chute de Revan et Malak pendant les Guerres Mandaloriennes pose une question que la saga reprendra souvent : jusqu'où des Jedi peuvent-ils aller pour sauver la République sans devenir ce qu'ils combattent ? Le Conseil, resté passif face à l'invasion mandalorienne, porte aussi sa part de responsabilité, annonçant les aveuglements de l'Ordre que les prélogues montreront quatre mille ans plus tard. Cette ambiguïté nourrit encore les débats des fans sur la vraie nature de Revan, héros, tyran ou stratège prêt à sacrifier la galaxie pour la préparer à une menace plus grande."
         ],
         personnagesEtLieux: [
             { nom: "Revan", role: "Ancien stratège Jedi devenu Seigneur Sith redoutable puis amnésique qui choisit son propre destin." },
             { nom: "Bastila Shan", role: "Jeune Jedi fière et puissante dont la Méditation de Combat renverse le cours des batailles." },
             { nom: "Darth Malak", role: "Ancien second de Revan, impulsif et brutal, qui convoite la puissance infinie de la Forge Stellaire." },
             { nom: "Carth Onasi, Jolee Bindo & HK-47", role: "Officier républicain loyal, ermite Jedi clairvoyant et droïde assassin cynique." },
-            { nom: "Taris, Dantooine, Korriban & Lehon", role: "La cité-monde dévastée, les plaines de l'enclave Jedi, le monde des tombeaux Sith et la planète de la Forge Stellaire." }
+            { nom: "Taris, Dantooine, Korriban & Lehon", role: "La cité-monde dévastée, les plaines de l'enclave Jedi, le monde des tombeaux Sith et la planète de la Forge Stellaire." },
+            { nom: "Mission Vao & Zaalbar", role: "Jeune Twi'lek débrouillarde des bas-fonds de Taris et Wookiee exilé lié par une dette de vie, ils incarnent la loyauté des compagnons rencontrés au fil de l'aventure." },
+            { nom: "Canderous Ordo", role: "Mercenaire mandalorien vétéran des Guerres Mandaloriennes, il raconte de l'intérieur la chute de son peuple et le respect que les Mandaloriens vouaient à Revan, leur vainqueur." },
+            { nom: "Manaan, Kashyyyk & Tatooine", role: "La planète océan des Selkath et de son kolto convoité, le monde forestier des Wookiees asservis par Czerka et le désert des Cartes stellaires gardées par un dragon krayt." }
         ]
     },
     {
@@ -75,14 +80,19 @@ const archivesSW = [
         ],
         enjeuxForceEtLore: [
             "The Acolyte montre que les fissures de l'Ordre Jedi — secret, ingérence au nom de ce qu'un Jedi croit juste et aveuglement face au Côté Obscur — existaient déjà bien avant l'ascension de Palpatine.",
-            "La série enrichit le lore de la Force avec le cortosis, la création particulière des jumelles par le coven, la corruption d'un cristal kyber et l'apparition discrète de Darth Plagueis."
+            "La série enrichit le lore de la Force avec le cortosis, la création particulière des jumelles par le coven, la corruption d'un cristal kyber et l'apparition discrète de Darth Plagueis.",
+            "La série déplace le regard : les Jedi de la Haute République ne sont plus seulement des gardiens de paix, mais une institution puissante qui surveille les autres utilisateurs de la Force et couvre ses propres fautes. Quand Vernestra Rwoh choisit le mensonge officiel plutôt que la vérité sur Brendok et Khofar, elle protège la réputation de l'Ordre au prix de sa mission, un mécanisme qui mènera, un siècle plus tard, à l'aveuglement face à Palpatine. Le Sénat, qui commence à vouloir contrôler les Jedi, annonce aussi le basculement politique à venir : une République qui se méfie de ses gardiens prépare le terrain à ceux qui promettront l'ordre par la peur.",
+            "Le parcours croisé des jumelles interroge aussi la liberté : Osha, formée par les Jedi puis rejetée par leurs règles, choisit elle-même le Côté Obscur et saigne son cristal jusqu'au rouge, tandis que Mae renonce à la vengeance. Qimir, lui, promet une Force sans permission ni doctrine. Cette tension entre institution, héritage et choix personnel relie directement la Haute République aux Sith cachés de Darth Plagueis. La série laisse ainsi une question ouverte au cœur de la saga : le Côté Obscur séduit-il par le mal, ou par la liberté qu'il promet à ceux que les institutions ont rejetés ou enfermés ?"
         ],
         personnagesEtLieux: [
             { nom: "Osha & Mae Aniseya", role: "Jumelles séparées par la tragédie de Brendok dont l'une quitte l'Ordre Jedi et l'autre suit la voie de la vengeance." },
             { nom: "Maître Sol", role: "Jedi dévoué et attachant dont la faute cachée sur Brendok déclenche le drame." },
             { nom: "Qimir / L'Étranger", role: "Maître du Côté Obscur redoutable, armé de cortosis, qui rejette les règles des Jedi et du Sénat." },
             { nom: "Jecki Lon & Maître Indara", role: "Jeune Padawan brillante et Maître Jedi chevronnée tombées face à la menace." },
-            { nom: "Brendok, Khofar & Coruscant", role: "La planète du coven, la forêt aux grands arbres et le siège du Conseil Jedi." }
+            { nom: "Brendok, Khofar & Coruscant", role: "La planète du coven, la forêt aux grands arbres et le siège du Conseil Jedi." },
+            { nom: "Vernestra Rwoh", role: "Maître Jedi respectée de la Haute République, ancienne mentor de Qimir, elle supervise l'enquête puis étouffe la vérité pour protéger l'image de l'Ordre devant le Sénat." },
+            { nom: "Torbin & Kelnacca", role: "Jeune Jedi rongé par la culpabilité de Brendok, retrouvé en méditation de Force, et Wookiee Jedi ermite de Khofar, tous deux cibles de la vengeance de Mae." },
+            { nom: "Mère Aniseya & le coven", role: "Cheffe des sorcières de Brendok qui a créé Osha et Mae par la Force, elle défend une autre manière d'utiliser son pouvoir, loin des dogmes Jedi et Sith." }
         ]
     },
     {
@@ -117,7 +127,9 @@ const archivesSW = [
         ],
         enjeuxForceEtLore: [
             "Le film introduit la prophétie de l'Élu et la notion des midichloriens, tout en mettant en lumière la division entre une approche dogmatique de la Force au sein du Conseil et la vision plus intuitive de Qui-Gon Jinn.",
-            "La disparition de Qui-Gon prive Anakin d'un guide paternel doux et patient, ce qui pèsera lourdement sur son avenir."
+            "La disparition de Qui-Gon prive Anakin d'un guide paternel doux et patient, ce qui pèsera lourdement sur son avenir.",
+            "Derrière l'aventure, le film montre une République déjà malade : le Sénat, paralysé par la bureaucratie et les intérêts des corporations, laisse la Fédération du Commerce affamer Naboo, pendant que l'esclavage prospère sur Tatooine hors de sa juridiction. Les Jedi eux-mêmes ne peuvent ni libérer Shmi ni agir sans mandat. C'est ce déclin politique, exploité par Palpatine, qui rendra possible l'Empire. Padmé, elle, apprend que la diplomatie seule ne suffit pas et doit reprendre sa planète par les armes, première étape d'une trajectoire qui la mènera du trône au Sénat puis à la résistance contre l'Empire naissant.",
+            "Le duel final contre Darth Maul, premier affrontement Jedi contre Sith depuis un millénaire, confirme le retour de l'ennemi ancestral et la Règle des Deux. La victoire a un goût amer : Qui-Gon meurt, Obi-Wan hérite d'Anakin par promesse plutôt que par choix, et le Conseil accepte la formation de l'enfant à contrecœur. Toutes les graines de la tragédie des Skywalker sont plantées dès ce premier épisode. Anakin, séparé de sa mère et déjà trop âgé selon le Conseil, entre dans l'Ordre avec une peur de la perte que personne ne saura apaiser, exactement la faille que Sidious creusera pendant treize ans."
         ],
         personnagesEtLieux: [
             { nom: "Qui-Gon Jinn", role: "Maître Jedi clairvoyant et indépendant qui découvre Anakin et pressent le retour des Sith." },
@@ -125,7 +137,10 @@ const archivesSW = [
             { nom: "Anakin Skywalker", role: "Jeune pilote prodige de Tatooine dont le destin est au cœur de la prophétie de l'Élu." },
             { nom: "Padmé Amidala & Palpatine", role: "Reine courageuse de Naboo et manipulateur politique qui accède au pouvoir suprême." },
             { nom: "Darth Maul & Jar Jar Binks", role: "Assassin Sith silencieux au sabre à double lame et Gungan exilé qui facilite l'alliance avec son peuple." },
-            { nom: "Naboo, Tatooine & Coruscant", role: "Les cités et marais de Naboo, le désert de Mos Espa et la capitale du Sénat et du Temple Jedi." }
+            { nom: "Naboo, Tatooine & Coruscant", role: "Les cités et marais de Naboo, le désert de Mos Espa et la capitale du Sénat et du Temple Jedi." },
+            { nom: "Shmi Skywalker", role: "Mère esclave d'Anakin à Mos Espa, elle laisse partir son fils vers un destin qu'elle pressent immense ; son abandon forcé nourrira durablement la peur de perdre ceux qu'il aime." },
+            { nom: "R2-D2", role: "Droïde astromécano de Naboo qui sauve le vaisseau royal pendant la fuite du blocus, il commence ici une carrière de héros discret traversant toute la saga Skywalker." },
+            { nom: "Boss Nass & les Gungans", role: "Chef des Gungans des cités sous-marines de Naboo, il accepte l'alliance proposée par Padmé et envoie son armée affronter les droïdes, permettant la reconquête du palais de Theed." }
         ]
     },
     {
@@ -160,13 +175,18 @@ const archivesSW = [
         ],
         enjeuxForceEtLore: [
             "La découverte de l'armée de clones montre comment les Sith ont retourné les propres instruments de la République contre elle en préparant une guerre sur mesure pour concentrer les pouvoirs entre les mains de Palpatine.",
-            "Le massacre des Tuskens et le mariage secret d'Anakin marquent des points de rupture décisifs dans son cheminement vers le Côté Obscur."
+            "Le massacre des Tuskens et le mariage secret d'Anakin marquent des points de rupture décisifs dans son cheminement vers le Côté Obscur.",
+            "L'armée de clones pose une question morale que les Jedi esquivent : peut-on défendre la République avec des soldats créés, achetés et programmés pour obéir, sans vie propre ? En acceptant de devenir généraux, les Jedi transforment leur ordre de gardiens de paix en machine de guerre, exactement le piège tendu par Sidious, qui commande en secret les deux camps du conflit. La bataille de Géonosis, première grande bataille de la guerre, montre des Jedi dépassés, décimés dans l'arène puis sauvés par l'armée qu'ils n'ont pas commandée : la République vient de signer, sans le savoir, son arrêt de mort.",
+            "Le film approfondit aussi la chute d'Anakin par l'amour interdit : le Code Jedi lui impose de renoncer à Padmé, alors qu'elle est son seul ancrage affectif après la mort de sa mère. Son mariage secret, célébré en cachette sur Naboo, l'oblige à vivre dans le mensonge permanent, une fracture que Palpatine exploitera jusqu'à la promesse de sauver Padmé de la mort. Dooku, ancien Jedi idéaliste devenu apprenti Sith, incarne cette corruption des intentions : parti dénoncer la décadence du Sénat, il finit instrument du maître qui orchestre la guerre des deux côtés."
         ],
         personnagesEtLieux: [
             { nom: "Comte Dooku / Darth Tyranus", role: "Ancien Jedi charismatique passé du côté des Sith et figure de proue des Séparatistes." },
             { nom: "Jango Fett & Boba Fett", role: "Chasseur de primes modèle génétique des clones et son fils non modifié élevé par lui." },
             { nom: "Yoda & Mace Windu", role: "Piliers du Conseil Jedi confrontés à l'entrée en guerre de l'Ordre." },
-            { nom: "Kamino, Géonosis & Naboo", role: "Les cités de clonage sous l'orage, l'arène séparatiste et le refuge secret du mariage." }
+            { nom: "Kamino, Géonosis & Naboo", role: "Les cités de clonage sous l'orage, l'arène séparatiste et le refuge secret du mariage." },
+            { nom: "Anakin Skywalker", role: "Padawan de dix-neuf ans, pilote et duelliste prodige mais impatient et rebelle, il oscille entre son devoir de Jedi, son amour pour Padmé et sa colère après la mort de sa mère." },
+            { nom: "Padmé Amidala", role: "Ancienne reine devenue sénatrice de Naboo, opposante à la création d'une armée républicaine, elle survit aux tentatives d'assassinat et épouse secrètement Anakin malgré leurs deux vocations incompatibles." },
+            { nom: "Lama Su & Taun We", role: "Premier ministre et administratrice kaminoiens des installations de clonage de Tipoca City, ils présentent à Obi-Wan l'armée commandée au nom du Jedi Sifo-Dyas, sans en révéler le véritable commanditaire." }
         ]
     },
     {
@@ -201,14 +221,19 @@ const archivesSW = [
         ],
         enjeuxForceEtLore: [
             "The Clone Wars transforme des soldats anonymes en personnages bouleversants dotés d'une conscience, d'amitiés et de doutes, rendant la trahison de l'Ordre 66 infiniment plus cruelle.",
-            "Le départ d'Ahsoka et les erreurs politiques du Conseil Jedi montrent comment l'Ordre s'est éloigné de sa mission spirituelle en devenant un instrument militaire."
+            "Le départ d'Ahsoka et les erreurs politiques du Conseil Jedi montrent comment l'Ordre s'est éloigné de sa mission spirituelle en devenant un instrument militaire.",
+            "La série explore la Force sous des angles inédits : sur Mortis, le Père, la Fille et le Fils incarnent l'équilibre entre lumière et obscurité, et Anakin y entrevoit son avenir de Dark Vador. Les Sœurs de la Nuit de Dathomir, le temple Jedi bâti sur un sanctuaire Sith ou les visions de Yoda élargissent la mythologie bien au-delà du duel classique entre Jedi et Sith. Ces arcs donnent aussi une profondeur nouvelle aux films : l'amitié d'Anakin et Obi-Wan, l'enseignement d'Ahsoka ou le respect entre Rex et ses généraux expliquent pourquoi l'Ordre 66 brise autant de destins d'un seul coup.",
+            "Elle suit aussi les destins brisés par la guerre : Ventress cherche une rédemption, Maul reconstruit un empire criminel par pure haine, Satine meurt pour ses idéaux pacifistes et les clones découvrent les puces inhibitrices sans pouvoir empêcher l'Ordre 66. En humanisant tous les camps, la série fait de la chute de la République une tragédie collective plutôt qu'un simple complot de Palpatine. La neutralité de Mandalore et la chute de Satine montrent enfin comment la guerre écrase même ceux qui refusent de choisir un camp, thème que la saga reprendra jusqu'à la Résistance."
         ],
         personnagesEtLieux: [
             { nom: "Ahsoka Tano", role: "Padawan fougueuse devenue une guerrière lucide et libre après son départ de l'Ordre Jedi." },
             { nom: "Capitaine Rex & Fives", role: "Commandant emblématique de la 501e et soldat clone qui a percé le secret des puces inhibitrices." },
             { nom: "Maul, Asajj Ventress & Bo-Katan Kryze", role: "Ancien apprenti Sith bâtisseur d'empire criminel, ancienne acolyte de Dooku et héritière mandalorienne." },
             { nom: "Général Grievous & Duchesse Satine", role: "Général cyborg chasseur de Jedi et dirigeante pacifiste de Mandalore." },
-            { nom: "Mandalore, Mortis, Umbara & Coruscant", role: "Les mondes clés des batailles, visions et intrigues de la guerre." }
+            { nom: "Mandalore, Mortis, Umbara & Coruscant", role: "Les mondes clés des batailles, visions et intrigues de la guerre." },
+            { nom: "Anakin Skywalker & Obi-Wan Kenobi", role: "Le duo de généraux le plus célèbre de la République, frères d'armes inséparables pendant la guerre, dont la complicité rendra leur affrontement de Mustafar encore plus déchirant quelques années plus tard." },
+            { nom: "Padmé Amidala & Bail Organa", role: "Sénateurs de Naboo et d'Alderaan, ils défendent la diplomatie et les libertés au Sénat pendant que la guerre concentre les pouvoirs, préparant en secret les fondations de la future Rébellion." },
+            { nom: "Mère Talzin & Savage Opress", role: "Matriarche des Sœurs de la Nuit de Dathomir et frère de Maul transformé en guerrier monstrueux, ils incarnent une magie de la Force ancienne, vengeresse et étrangère aux Jedi comme aux Sith." }
         ]
     },
     {
@@ -243,14 +268,19 @@ const archivesSW = [
         ],
         enjeuxForceEtLore: [
             "La Revanche des Sith montre comment une démocratie peut basculer dans la dictature avec le consentement d'une population effrayée, et comment le désir possessif de sauver un être aimé peut conduire un héros à détruire tout ce qu'il défendait.",
-            "L'ironie tragique d'Anakin réside dans le fait que c'est sa propre chute dans le Côté Obscur qui précipite la mort de Padmé qu'il cherchait désespérément à éviter."
+            "L'ironie tragique d'Anakin réside dans le fait que c'est sa propre chute dans le Côté Obscur qui précipite la mort de Padmé qu'il cherchait désespérément à éviter.",
+            "L'épisode expose aussi l'aveuglement de l'Ordre Jedi, devenu une institution militaire trop proche du pouvoir pour percevoir le piège qui se referme sur elle. En envoyant ses chevaliers commander des clones, le Conseil trahit peu à peu sa vocation de gardien de la paix et nourrit la méfiance du public. Sidious n'a pas seulement vaincu les Jedi par la force : il les a poussés à compromettre leurs principes, jusqu'à ce que leur chute paraisse légitime aux yeux de la galaxie. Le procès de Palpatine n'aura jamais lieu, car les Jedi, en tentant de l'arrêter sans mandat, offrent à Sidious le prétexte parfait pour les présenter comme des traîtres.",
+            "Pourtant, la naissance de Luke et Leïa transforme la défaite en promesse. La prophétie de l'Élu reste inachevée, mais l'espoir survit hors des institutions, porté par des familles discrètes et par Yoda et Obi-Wan en exil. Le film relie ainsi directement la prélogie à la trilogie originale : l'Empire naît dans les applaudissements, tandis que les graines de la Rébellion et du retour des Jedi sont semées en secret. Les enfants Skywalker incarnent les deux versants de cet espoir : la diplomatie et la révolte politique pour Leïa, la voie Jedi pour Luke."
         ],
         personnagesEtLieux: [
             { nom: "Darth Sidious / Palpatine", role: "Architecte patient de la chute de la République et fondateur de l'Empire galactique." },
             { nom: "Dark Vador (Anakin)", role: "Ancien héros de la République brisé par ses peurs et enfermé dans son armure iconique." },
             { nom: "Obi-Wan Kenobi & Yoda", role: "Derniers grands piliers de l'Ordre Jedi qui organisent la survie des jumeaux Skywalker." },
             { nom: "Mace Windu & Général Grievous", role: "Maître Jedi tombé face à la trahison d'Anakin et chef militaire cyborg vaincu par Obi-Wan sur Utapau." },
-            { nom: "Coruscant, Utapau & Mustafar", role: "Le Temple Jedi en flammes, la planète des gouffres et l'enfer volcanique du duel final." }
+            { nom: "Coruscant, Utapau & Mustafar", role: "Le Temple Jedi en flammes, la planète des gouffres et l'enfer volcanique du duel final." },
+            { nom: "Padmé Amidala", role: "Sénatrice de Naboo et épouse secrète d'Anakin, elle voit la République mourir sous les applaudissements et donne naissance aux jumeaux avant de s'éteindre, brisée par la chute de son mari." },
+            { nom: "Bail Organa", role: "Sénateur d'Alderaan loyal à la démocratie, il sauve Yoda et Obi-Wan, assiste impuissant à la naissance de l'Empire, puis adopte Leïa et prépare en secret les fondations de la Rébellion." },
+            { nom: "Kashyyyk & Polis Massa", role: "La planète forestière des Wookiees, où Yoda échappe à l'Ordre 66 grâce à Chewbacca et Tarfful, et l'astéroïde médical isolé où naissent Luke et Leïa, loin des yeux de l'Empire." }
         ]
     },
     {
@@ -284,14 +314,19 @@ const archivesSW = [
         ],
         enjeuxForceEtLore: [
             "Le parcours de Cal Kestis illustre avec finesse la reconstruction après un traumatisme de guerre et la tentation du Côté Obscur lorsqu'on lutte seul contre un empire tout-puissant.",
-            "La saga relie directement l'ère de la Haute République (Dagan Gera, Santari Khri, Tanalorr) à la résistance sous l'Empire et au réseau du Passage vu dans Obi-Wan Kenobi."
+            "La saga relie directement l'ère de la Haute République (Dagan Gera, Santari Khri, Tanalorr) à la résistance sous l'Empire et au réseau du Passage vu dans Obi-Wan Kenobi.",
+            "La quête de l'holocron pose une question essentielle : faut-il reconstruire l'Ordre Jedi à tout prix, même en exposant des enfants sensibles à la Force à la traque impériale ? En détruisant l'holocron, Cal choisit de protéger des vies plutôt que de restaurer une institution, une leçon d'humilité que l'ancien Conseil n'avait pas su tirer. Survivre ne signifie plus seulement résister, mais savoir renoncer au passé pour laisser l'avenir libre. Ce choix oppose Cal à Cere, d'abord obsédée par la restauration de l'Ordre, avant qu'elle ne comprenne elle aussi que les survivants comptent davantage que les symboles.",
+            "Survivor prolonge cette réflexion à travers la famille choisie de Cal et le miroir que lui tend Bode, prêt à trahir pour protéger sa fille. Tanalorr n'est pas une fuite hors de la galaxie, mais la recherche d'un foyer où les survivants pourraient vivre sans se cacher. Les jeux montrent ainsi que l'attachement, condamné par l'ancien Ordre, peut devenir une force lorsqu'il protège sans posséder. Le jeu interroge ainsi ce que signifie être Jedi sans Temple, sans Conseil et sans règles imposées, lorsque seule la conscience guide encore les choix."
         ],
         personnagesEtLieux: [
             { nom: "Cal Kestis & BD-1", role: "Survivant de l'Ordre 66 devenu Chevalier Jedi résilient et son fidèle droïde explorateur." },
             { nom: "Cere Junda, Merrin & Greez", role: "Ancienne Maître Jedi, Sœur de la Nuit et pilote bourru formant l'équipage du Mantis." },
             { nom: "Trilla Suduri (Seconde Sœur)", role: "Ancienne Padawan de Cere brisée par la torture impériale." },
             { nom: "Dagan Gera & Bode Akuna", role: "Jedi déchu de la Haute République et père prêt à tout pour sauver sa fille." },
-            { nom: "Bogano, Dathomir, Koboh & Tanalorr", role: "Les mondes mystérieux des Zeffo, des Sœurs de la Nuit et du refuge caché." }
+            { nom: "Bogano, Dathomir, Koboh & Tanalorr", role: "Les mondes mystérieux des Zeffo, des Sœurs de la Nuit et du refuge caché." },
+            { nom: "Eno Cordova", role: "Maître Jedi archéologue disparu pendant la Purge, il a caché l'holocron des enfants sensibles à la Force et laissé derrière lui les indices qui guident Cal à travers les ruines zeffo." },
+            { nom: "Kata Akuna", role: "Fille de Bode, sensible à la Force et raison de sa trahison, elle devient l'héritière innocente du drame et la promesse d'un avenir que Cal et Merrin veulent protéger." },
+            { nom: "Zeffo & Nur", role: "La planète des tombes des sages zeffo, où Cal découvre les secrets de Cordova, et la lune océanique de la forteresse des Inquisiteurs, cœur de la traque impériale contre les Jedi." }
         ]
     },
     {
@@ -325,14 +360,19 @@ const archivesSW = [
         ],
         enjeuxForceEtLore: [
             "Solo montre la face quotidienne et rugueuse de l'occupation impériale loin des Jedi : enrôlement forcé, esclavage sur Kessel et règne des cartels.",
-            "La révélation de Maul à la tête de l'Aube Écarlate relie directement la pègre galactique aux événements de The Clone Wars et Rebels."
+            "La révélation de Maul à la tête de l'Aube Écarlate relie directement la pègre galactique aux événements de The Clone Wars et Rebels.",
+            "Le film raconte la naissance du cynisme de Han Solo : chaque trahison, de Beckett à Qi'ra, lui apprend à ne plus faire confiance, mais son amitié avec Chewbacca et son geste envers Enfys Nest montrent que son cœur n'a jamais complètement durci. Cette tension entre le contrebandier qui prétend ne penser qu'à lui et l'homme qui finit toujours par aider les autres deviendra le moteur de son parcours dans la trilogie originale. Sa rencontre avec Lando et le gain du Faucon Millenium au sabacc complètent ce portrait : Han devient le capitaine que la galaxie connaîtra, déjà endetté et déjà libre.",
+            "Solo éclaire aussi l'économie criminelle de l'Empire, où le coaxium vaut plus que des vies et où les syndicats prospèrent sous le regard complaisant des autorités. Face à eux, les Cloud-Riders d'Enfys Nest annoncent déjà la Rébellion : des pillards apparents qui financent en réalité la résistance. Le film relie ainsi la pègre galactique à la naissance du soulèvement contre l'Empire. Qi'ra, elle, choisit l'ascension dans les syndicats plutôt que la fuite avec Han, montrant que l'Empire corrompt aussi par les promesses de pouvoir et de sécurité. Personne n'en sort vraiment innocent."
         ],
         personnagesEtLieux: [
             { nom: "Han Solo & Chewbacca", role: "Jeune contrebandier fougueux et guerrier Wookiee devenant partenaires à vie." },
             { nom: "Qi'ra & Tobias Beckett", role: "Femme forgée par la survie dans les syndicats et mentor cynique de Han." },
             { nom: "Lando Calrissian & L3-37", role: "Joueur élégant propriétaire initial du Faucon et droïde rebelle intégré à l'ordinateur du vaisseau." },
             { nom: "Dryden Vos & Maul", role: "Bras droit élégant et cruel de l'Aube Écarlate et maître secret du syndicat." },
-            { nom: "Corellia, Vandor, Kessel & Savareen", role: "Les chantiers navals, les montagnes glacées, les mines et la planète de raffinage." }
+            { nom: "Corellia, Vandor, Kessel & Savareen", role: "Les chantiers navals, les montagnes glacées, les mines et la planète de raffinage." },
+            { nom: "Enfys Nest & les Cloud-Riders", role: "Jeune cheffe masquée des Cloud-Riders, elle passe pour une pirate redoutée alors qu'elle détourne les richesses des syndicats pour financer les débuts de la rébellion contre l'Empire." },
+            { nom: "Val & Rio Durant", role: "Compagne de Beckett et pilote ardennien de l'équipe, ils meurent pendant le vol du train sur Vandor, première leçon brutale pour Han sur le prix des plans trop ambitieux." },
+            { nom: "Mimban", role: "Planète boueuse ravagée par la guerre impériale, où Han, soldat malgré lui, rencontre Chewbacca dans une fosse et gagne sa liberté grâce à son courage et à sa débrouillardise." }
         ]
     },
     {
@@ -366,14 +406,19 @@ const archivesSW = [
         ],
         enjeuxForceEtLore: [
             "La série explique la profondeur du lien entre Obi-Wan et Leïa (qui nommera plus tard son propre fils Ben) et montre comment Obi-Wan passe d'un homme hanté par l'échec à un maître apaisé.",
-            "La scène du masque brisé révèle la fracture intérieure irréversible entre Anakin Skywalker et Dark Vador."
+            "La scène du masque brisé révèle la fracture intérieure irréversible entre Anakin Skywalker et Dark Vador.",
+            "La série montre comment l'Empire traque les Jedi survivants grâce à l'Inquisitorius, en transformant d'anciens Padawans brisés en chasseurs de leurs semblables. Face à cette machine de terreur, le réseau du Passage incarne une résistance humble et clandestine, faite de passeurs, de planques et de sacrifices anonymes. Bien avant l'Alliance rebelle, ce sont ces gens ordinaires qui maintiennent l'espoir en vie, au péril de leur propre existence. Reva incarne le revers de cette traque : une survivante du Temple retournée contre les siens par la peur et la soif de vengeance, jusqu'à renoncer à tuer Luke.",
+            "L'enfance de Luke et Leïa, élevés loin l'un de l'autre, donne aussi un poids nouveau à leur rencontre future. Obi-Wan comprend que son rôle n'est plus de combattre, mais de veiller, d'attendre et de transmettre. Son exil sur Tatooine devient un apprentissage de la patience, jusqu'à entendre enfin la voix de Qui-Gon, preuve que la Force répond à ceux qui cessent de se punir. La série prépare ainsi le vieil ermite de l'Épisode IV, apaisé et capable de guider Luke sans lui imposer le poids de son propre passé, ni ses regrets."
         ],
         personnagesEtLieux: [
             { nom: "Obi-Wan Kenobi", role: "Maître Jedi en exil qui surmonte son traumatisme pour protéger les enfants d'Anakin." },
             { nom: "Dark Vador & Reva", role: "Le Seigneur Sith impitoyable et l'Inquisitrice animée par une vengeance secrète." },
             { nom: "Jeune Leïa Organa", role: "Princesse d'Alderaan pleine d'esprit dont le courage réveille la flamme d'Obi-Wan." },
             { nom: "Tala Durith", role: "Agent infiltrée du Passage qui donne sa vie pour sauver les fugitifs." },
-            { nom: "Tatooine, Daiyu, Nur & Jabiim", role: "Le désert de l'exil, la cité interlope, la forteresse des Inquisiteurs et la base du Passage." }
+            { nom: "Tatooine, Daiyu, Nur & Jabiim", role: "Le désert de l'exil, la cité interlope, la forteresse des Inquisiteurs et la base du Passage." },
+            { nom: "Owen & Beru Lars", role: "Oncle et tante de Luke sur Tatooine, ils le protègent des Inquisiteurs et tiennent Obi-Wan à distance, convaincus que l'enfant mérite une vie normale loin des Jedi et de la guerre." },
+            { nom: "Bail & Breha Organa", role: "Parents adoptifs de Leïa sur Alderaan, ils l'élèvent comme une princesse tout en soutenant secrètement la résistance, et c'est Bail qui arrache Obi-Wan à son exil pour la secourir." },
+            { nom: "Haja Estree & Roken", role: "Faux Jedi escroc de Daiyu devenu passeur courageux, et chef du réseau du Passage sur Jabiim, ils montrent que la résistance naît aussi chez les gens ordinaires et imparfaits." }
         ]
     },
     {
@@ -408,14 +453,19 @@ const archivesSW = [
         ],
         enjeuxForceEtLore: [
             "Rebels développe le versant mystique et écologique de la Force : les liens profonds avec les animaux (loups de Lothal, Bendu, purrgils) et le Monde entre les Mondes.",
-            "La relation entre Kanan et Ezra incarne l'un des duos maître-élève les plus aboutis de Star Wars, fondé sur l'humilité et le don de soi."
+            "La relation entre Kanan et Ezra incarne l'un des duos maître-élève les plus aboutis de Star Wars, fondé sur l'humilité et le don de soi.",
+            "Rebels raconte la naissance concrète de l'Alliance rebelle : des cellules isolées qui apprennent à coopérer, à partager leurs ressources et à penser au-delà de leur propre planète. La libération de Lothal devient le modèle de ce soulèvement, prouvant qu'un monde peut se libérer lui-même lorsque ses habitants cessent d'attendre un sauveur. Cette victoire locale annonce la guerre galactique ouverte qui mènera à Yavin et à Endor. Thrawn, en face, incarne un Empire plus intelligent et patient, qui étudie l'art et la culture de ses ennemis pour mieux les détruire de l'intérieur.",
+            "La série fait aussi le pont entre les générations de Jedi : Ahsoka affronte son ancien maître devenu Dark Vador, Rex transmet la mémoire des clones, et Sabine brandit le sabre noir pour rallier Mandalore. L'héritage ne se transmet plus par un Ordre disparu, mais par des survivants qui choisissent de guider sans imposer. C'est cette transmission libre qui prépare directement les événements d'Ahsoka. Le sacrifice de Kanan et le départ d'Ezra avec les purrgils laissent une victoire inachevée, dont la résolution attendra des années, jusqu'à la série Ahsoka, bien plus tard."
         ],
         personnagesEtLieux: [
             { nom: "Ezra Bridger & Kanan Jarrus", role: "Apprenti de Lothal au grand cœur et Jedi survivant devenu un maître sage et aveugle." },
             { nom: "Hera Syndulla, Sabine Wren, Zeb & Chopper", role: "La famille choisie du Ghost qui bâtit l'Alliance rebelle." },
             { nom: "Grand Amiral Thrawn", role: "Génie tactique de la Marine impériale à la peau bleue et aux yeux rouges." },
             { nom: "Le Bendu & Maul", role: "Entité ancienne située au centre de la Force sur Atollon et rival obsessionnel d'Obi-Wan." },
-            { nom: "Lothal, Atollon & Malachor", role: "La planète natale d'Ezra, la base rebelle secrète et le sanctuaire Sith." }
+            { nom: "Lothal, Atollon & Malachor", role: "La planète natale d'Ezra, la base rebelle secrète et le sanctuaire Sith." },
+            { nom: "Agent Kallus", role: "Officier du BSI chargé de traquer les Spectres, il découvre l'honneur des rebelles sur la lune de Bahryn, devient l'informateur Fulcrum, puis rejoint la Rébellion qu'il pourchassait autrefois." },
+            { nom: "Ahsoka Tano", role: "Ancienne Padawan d'Anakin devenue agente de la rébellion sous le nom de Fulcrum, elle affronte Dark Vador sur Malachor et disparaît, avant de revenir guider Sabine des années plus tard." },
+            { nom: "Mandalore & Dathomir", role: "Le monde natal des Mandaloriens, que Sabine tente de libérer avec le sabre noir, et la planète rouge des Sœurs de la Nuit, où Maul et les esprits anciens hantent encore les voyageurs." }
         ]
     },
     {
@@ -449,14 +499,19 @@ const archivesSW = [
         ],
         enjeuxForceEtLore: [
             "Andor offre un regard adulte, politique et réaliste sur la genèse de la Rébellion : sans sabre laser, la liberté se gagne par le renseignement, le financement secret, les compromis moraux et le courage collectif.",
-            "Le monologue de Luthen Rael sur le prix personnel de la clandestinité compte parmi les pages les plus marquantes de tout l'univers Star Wars."
+            "Le monologue de Luthen Rael sur le prix personnel de la clandestinité compte parmi les pages les plus marquantes de tout l'univers Star Wars.",
+            "La série montre aussi comment un régime autoritaire fabrique lui-même ses opposants : surveillance généralisée, peines disproportionnées, travail forcé et propagande transforment des gens ordinaires en rebelles. Ferrix, Narkina 5 ou Ghorman ne sont pas de simples décors, mais des démonstrations concrètes de la violence quotidienne de l'Empire. Face à elle, la résistance n'a rien de romantique : elle exige de mentir, de voler, de tuer parfois, et d'accepter que certains combats ne seront jamais reconnus. Andor redonne ainsi un poids politique et moral à la Rébellion que les films, centrés sur les héros, laissaient souvent en arrière-plan.",
+            "Son impact sur la saga est considérable, car elle rend Rogue One et Un nouvel espoir plus poignants : derrière les plans de l'Étoile de la Mort, il y a des années de sacrifices anonymes, de réseaux clandestins et de vies brisées. Le discours de Mon Mothma, le massacre de Ghorman et la mort de Luthen montrent que la liberté ne naît pas d'un seul acte héroïque, mais d'une accumulation de refus. Sans Jedi ni prophétie, Andor prouve que la Force de Star Wars peut aussi résider dans la solidarité, la mémoire des morts et le courage de dire non."
         ],
         personnagesEtLieux: [
             { nom: "Cassian Andor", role: "Survivant solitaire de Ferrix qui devient un révolutionnaire lucide et déterminé." },
             { nom: "Luthen Rael", role: "Stratège de l'ombre qui sacrifie sa paix intérieure pour allumer l'incendie rebelle." },
             { nom: "Mon Mothma", role: "Sénatrice de Chandrila menant un double jeu périlleux au cœur même de Coruscant." },
             { nom: "Dedra Meero & Syril Karn", role: "Enquêtrice impériale redoutable et ancien inspecteur obsessionnel." },
-            { nom: "Maarva Andor, Bix Caleen & Kino Loy", role: "Figures humaines bouleversantes de Ferrix et de la prison de Narkina 5." }
+            { nom: "Maarva Andor, Bix Caleen & Kino Loy", role: "Figures humaines bouleversantes de Ferrix et de la prison de Narkina 5." },
+            { nom: "Kleya Marki", role: "Assistante de Luthen et opératrice clandestine d'une efficacité redoutable, elle protège le réseau Axis, transmet les ordres les plus dangereux et assume les décisions que personne d'autre ne veut prendre." },
+            { nom: "Lonni Jung", role: "Officier du BSI devenu taupe de Luthen au cœur de l'appareil impérial, il risque sa vie et sa famille pour transmettre les secrets qui permettront de découvrir l'Étoile de la Mort." },
+            { nom: "Ghorman", role: "Monde riche et fier de tisserands, écrasé par l'Empire qui provoque un massacre pour exploiter son kalkite ; son martyre devient un symbole majeur du réveil galactique contre Palpatine." }
         ]
     },
     {
@@ -490,14 +545,19 @@ const archivesSW = [
         ],
         enjeuxForceEtLore: [
             "Rogue One met en lumière le courage des combattants ordinaires de la Rébellion qui agissent dans l'ombre sans jamais voir la victoire finale.",
-            "Le personnage de Chirrut Îmwe rappelle que la foi et l'écoute de la Force dépassent le seul cadre des Chevaliers Jedi."
+            "Le personnage de Chirrut Îmwe rappelle que la foi et l'écoute de la Force dépassent le seul cadre des Chevaliers Jedi.",
+            "Le film interroge aussi la frontière entre rébellion légitime et extrémisme : Saw Gerrera, les ordres d'assassinat donnés à Cassian et les compromis de l'Alliance montrent que combattre un empire peut pousser à lui ressembler. Jyn, elle, passe du refus de s'engager à un choix libre et total, non par destinée ou par sang, mais parce qu'elle décide que l'espoir vaut le sacrifice. Cette trajectoire donne à Rogue One une gravité rare : ici, l'héroïsme n'est ni récompensé ni même connu, il consiste à transmettre une chance à des inconnus.",
+            "Son impact sur la saga est de transformer un simple texte d'ouverture en tragédie fondatrice. La faille de l'Étoile de la Mort n'est plus un hasard d'ingénierie, mais l'acte de résistance d'un père, Galen Erso, prolongé par sa fille et par une équipe vouée à disparaître. L'apparition finale de Dark Vador, terrifiante, rappelle le prix de cette transmission, tandis que Leïa recevant les plans incarne l'espoir né du sacrifice. Rogue One relie ainsi les préquelles à la trilogie originale en donnant un visage humain à la Rébellion, durablement et profondément."
         ],
         personnagesEtLieux: [
             { nom: "Jyn Erso & Cassian Andor", role: "Fille de l'ingénieur Galen Erso et agent rebelle unis dans un sacrifice décisif." },
             { nom: "K-2SO & Bodhi Rook", role: "Droïde ex-impérial d'une franchise redoutable et pilote déserteur porteur du message de Galen." },
             { nom: "Chirrut Îmwe & Baze Malbus", role: "Guerrier aveugle dévoué à la Force et son compagnon pragmatique sur Jedha." },
             { nom: "Orson Krennic & Galen Erso", role: "Directeur ambitieux de l'armement impérial et scientifique contraint sabotant l'arme de l'intérieur." },
-            { nom: "Jedha, Eadu & Scarif", role: "La lune des cristaux kyber, la planète pluvieuse des laboratoires et l'archipel des archives impériales." }
+            { nom: "Jedha, Eadu & Scarif", role: "La lune des cristaux kyber, la planète pluvieuse des laboratoires et l'archipel des archives impériales." },
+            { nom: "Saw Gerrera", role: "Vétéran des guerres clones devenu chef des Partisans sur Jedha, extrémiste paranoïaque mais lucide sur l'Empire, il a élevé Jyn avant de l'abandonner pour la protéger à sa manière brutale." },
+            { nom: "Mon Mothma & Bail Organa", role: "Leaders politiques de l'Alliance rebelle sur Yavin 4, ils tentent de contenir les factions les plus radicales tout en préparant, dans l'ombre, le retour des Jedi et l'avenir de Leïa." },
+            { nom: "Yavin 4", role: "Lune jungle abritant le Grand Temple massassi devenu base secrète de l'Alliance, d'où partiront les chasseurs qui détruiront l'Étoile de la Mort grâce aux plans volés sur Scarif." }
         ]
     },
     {
@@ -531,14 +591,19 @@ const archivesSW = [
         ],
         enjeuxForceEtLore: [
             "Un nouvel espoir pose les fondations mythologiques de Star Wars : l'initiation du héros, la transmission entre générations et le triomphe de l'intuition spirituelle sur la machine de guerre.",
-            "La disparition physique d'Obi-Wan révèle pour la première fois la capacité d'un Jedi à ne faire qu'un avec la Force."
+            "La disparition physique d'Obi-Wan révèle pour la première fois la capacité d'un Jedi à ne faire qu'un avec la Force.",
+            "Le film oppose deux visions du pouvoir : d'un côté la doctrine Tarkin, qui croit gouverner par la peur d'une arme absolue ; de l'autre une Alliance fragile, diverse et presque désespérée, qui mise sur la confiance et le courage. La destruction d'Alderaan montre que la terreur impériale finit par retourner la galaxie contre elle, exactement comme Leïa l'avait prédit. Luke, en coupant son ordinateur de visée pour écouter la Force, choisit l'intuition et la foi contre la seule technologie, geste fondateur qui définit l'esprit même de Star Wars tout entier.",
+            "Son impact dépasse largement la saga : Un nouvel espoir a révolutionné le cinéma de divertissement, les effets spéciaux, le merchandising et la culture populaire mondiale. Dans l'univers, il marque le basculement de la guerre civile galactique : l'Empire perd son arme ultime, la Rébellion devient un espoir crédible et Luke commence le chemin qui le mènera à affronter son père. Le film pose aussi les thèmes qui traverseront toutes les générations suivantes : transmission, rédemption, famille choisie et lutte d'individus ordinaires contre une machine de domination immense et écrasante."
         ],
         personnagesEtLieux: [
             { nom: "Luke Skywalker & Obi-Wan Kenobi", role: "Jeune idéaliste de Tatooine et vieux maître Jedi qui ouvre la voie de la Force." },
             { nom: "Princesse Leïa Organa", role: "Figure de proue courageuse et déterminée de l'Alliance rebelle." },
             { nom: "Han Solo, Chewbacca, R2-D2 & C-3PO", role: "L'équipage improvisé qui devient le cœur humain de la Rébellion." },
             { nom: "Dark Vador & Grand Moff Tarkin", role: "Le bras armé mystique de l'Empereur et le gouverneur impérial froid et impitoyable." },
-            { nom: "Tatooine, L'Étoile de la Mort & Yavin 4", role: "Le point de départ désertique, la station-forteresse impériale et le temple jungle rebelle." }
+            { nom: "Tatooine, L'Étoile de la Mort & Yavin 4", role: "Le point de départ désertique, la station-forteresse impériale et le temple jungle rebelle." },
+            { nom: "Owen & Beru Lars", role: "Oncle et tante de Luke sur Tatooine, fermiers d'humidité qui l'ont élevé en le protégeant de son héritage, jusqu'à leur assassinat par les stormtroopers qui pousse Luke à quitter la planète." },
+            { nom: "Biggs Darklighter & Wedge Antilles", role: "Pilotes rebelles de l'escadron Rouge pendant la bataille de Yavin : l'ami d'enfance de Luke y perd la vie, tandis que Wedge survivra et deviendra l'un des as de l'Alliance." },
+            { nom: "Alderaan", role: "Monde pacifique et cultivé de Leïa et Bail Organa, sans armes, détruit d'un seul tir par l'Étoile de la Mort pour démontrer la puissance impériale et briser la résistance de la princesse." }
         ]
     },
     {
@@ -572,13 +637,18 @@ const archivesSW = [
         ],
         enjeuxForceEtLore: [
             "L'Empire contre-attaque élève la philosophie de la Force à un niveau spirituel exigeant, montrant que la véritable force d'un Jedi réside dans le calme intérieur et non dans l'agressivité.",
-            "La révélation de la filiation de Luke transforme le combat manichéen en tragédie intime où l'amour filial devient l'enjeu central de la saga."
+            "La révélation de la filiation de Luke transforme le combat manichéen en tragédie intime où l'amour filial devient l'enjeu central de la saga.",
+            "Le film approfondit aussi la question de l'échec : Luke part avant la fin de son entraînement, Han est capturé, la Rébellion fuit de base en base et les héros terminent blessés, séparés, sans victoire. Dagobah enseigne que la Force n'est pas un pouvoir à accumuler, mais une discipline de patience, de lâcher-prise et de connaissance de soi, symbolisée par la grotte où Luke affronte son propre visage sous le masque de Vador. C'est cette noirceur assumée, rare dans un film d'aventure, qui donne à L'Empire contre-attaque sa profondeur durable.",
+            "Son impact sur la saga est immense : la révélation « Je suis ton père » transforme rétroactivement Un nouvel espoir et prépare la rédemption d'Anakin dans Le Retour du Jedi. Le film installe aussi les éléments devenus centraux : Yoda et sa philosophie, Boba Fett, les chasseurs de primes, la carbonite, Lando et la Cité des Nuages. En refusant une fin heureuse, il prouve qu'un épisode du milieu peut assombrir les héros pour mieux faire grandir le récit, modèle repris par d'innombrables suites depuis, partout dans le monde entier."
         ],
         personnagesEtLieux: [
             { nom: "Yoda", role: "Grand Maître Jedi exilé sur Dagobah qui enseigne la sagesse de la Force à Luke." },
             { nom: "Boba Fett", role: "Chasseur de primes silencieux et méthodique qui traque le Faucon Millenium jusqu'à Bespin." },
             { nom: "Lando Calrissian", role: "Administrateur de la Cité des Nuages pris au piège par l'Empire qui finit par rejoindre les rebelles." },
-            { nom: "Hoth, Dagobah & Bespin", role: "Les plaines glacées de la bataille, les marais de l'entraînement et la cité flottante de la révélation." }
+            { nom: "Hoth, Dagobah & Bespin", role: "Les plaines glacées de la bataille, les marais de l'entraînement et la cité flottante de la révélation." },
+            { nom: "Luke Skywalker", role: "Jeune pilote rebelle devenu apprenti Jedi auprès de Yoda sur Dagobah, il affronte Vador à Bespin, perd une main et découvre la vérité sur son père, épreuve qui le fait mûrir brutalement." },
+            { nom: "Dark Vador", role: "Seigneur Sith obsédé par la capture de Luke, il déploie la flotte impériale, torture Han pour attirer son fils et lui révèle leur lien en lui proposant de renverser l'Empereur ensemble." },
+            { nom: "Han Solo & Princesse Leïa", role: "Contrebandier devenu héros rebelle et princesse en fuite, leur relation naît au cœur de la traque impériale avant que Han, livré à Boba Fett, ne soit congelé dans la carbonite à Bespin." }
         ]
     },
     {
@@ -612,13 +682,18 @@ const archivesSW = [
         ],
         enjeuxForceEtLore: [
             "Outlaws plonge au cœur de l'économie souterraine de Star Wars et montre comment les contrebandiers manœuvrent entre les syndicats criminels et la corruption impériale.",
-            "L'aventure croise des figures emblématiques de cette période comme Jabba le Hutt, Qi'ra et Lando Calrissian."
+            "L'aventure croise des figures emblématiques de cette période comme Jabba le Hutt, Qi'ra et Lando Calrissian.",
+            "Le jeu montre une galaxie où la guerre civile entre Empire et Rébellion n'est qu'un arrière-plan lointain : pour les habitants de la Bordure Extérieure, le vrai pouvoir appartient aux syndicats, aux gouverneurs corrompus et à ceux qui contrôlent les routes de contrebande. Kay ne cherche ni à sauver la galaxie ni à maîtriser la Force, mais à survivre, payer ses dettes et protéger Nix. Cette échelle intime, presque quotidienne, renouvelle Star Wars en racontant la vie de ceux que les grandes batailles écrasent ou ignorent complètement, jour après jour.",
+            "Son impact sur la saga est d'étoffer la période entre L'Empire contre-attaque et Le Retour du Jedi, un moment où l'Empire, malgré ses victoires, laisse les marges de la galaxie aux criminels. Zerek Besh, les Pykes, les Hutts, l'Aube Écarlate et le clan Ashiga dessinent une carte politique souterraine cohérente avec Solo et les séries. Le codex et la trahison de Jaylen rappellent enfin que, dans ce monde, l'information et la réputation valent autant que les crédits, et que la liberté se négocie toujours au prix fort, pour Kay comme pour les siens."
         ],
         personnagesEtLieux: [
             { nom: "Kay Vess & Nix", role: "Jeune hors-la-loi rusée et sa petite créature agile qui forment un duo inséparable." },
             { nom: "ND-5", role: "Droïde commando BX reconverti en partenaire fidèle de Kay." },
             { nom: "Sliro & Jaylen Vrax", role: "Dirigeant impitoyable de Zerek Besh et commanditaire énigmatique du grand casse." },
-            { nom: "Canto Bight, Toshara, Kijimi, Akiva & Tatooine", role: "Les terrains de jeu de la contrebande à travers la Bordure Extérieure." }
+            { nom: "Canto Bight, Toshara, Kijimi, Akiva & Tatooine", role: "Les terrains de jeu de la contrebande à travers la Bordure Extérieure." },
+            { nom: "Riko Vess", role: "Mère de Kay et voleuse expérimentée dont l'abandon a marqué sa fille ; ses leçons de survie et son retour inattendu éclairent les choix de Kay et son besoin de famille choisie." },
+            { nom: "Ank Parako", role: "Experte en explosifs de l'équipage du casse, ancienne connaissance de Kay à la langue bien pendue, elle apporte humour, imprudence et un savoir-faire indispensable pour ouvrir les coffres les mieux gardés." },
+            { nom: "Asara Deyn", role: "Pilote rebelle infiltrée dans l'équipage, elle cache ses liens avec l'Alliance et rappelle à Kay que même les hors-la-loi finissent par choisir un camp dans la guerre galactique." }
         ]
     },
     {
@@ -652,14 +727,19 @@ const archivesSW = [
         ],
         enjeuxForceEtLore: [
             "Le Retour du Jedi accomplit la prophétie de l'Élu : Anakin détruit les Sith non par la haine, mais par le sacrifice paternel déclenché par le refus de violence de Luke.",
-            "La célébration finale sur Endor réunit les esprits d'Obi-Wan, Yoda et Anakin Skywalker apaisé."
+            "La célébration finale sur Endor réunit les esprits d'Obi-Wan, Yoda et Anakin Skywalker apaisé.",
+            "Le film oppose deux visions de la victoire : l'Empereur croit que la colère de Luke scellera sa chute, tandis que Luke comprend que jeter son sabre est un acte de puissance, pas de faiblesse. Cette inversion du duel classique fait du refus de tuer le cœur de l'éthique Jedi : on ne vainc pas le Côté Obscur en devenant son miroir. La rédemption d'Anakin naît alors d'un amour désintéressé, celui d'un père qui choisit son fils plutôt que son maître, et brise la logique de domination des Sith de l'intérieur.",
+            "La bataille d'Endor donne aussi une portée politique à cette victoire spirituelle : ce ne sont pas seulement les héros qui renversent l'Empire, mais une alliance de peuples méprisés, Ewoks, pilotes rebelles et anciens contrebandiers. La chute de la seconde Étoile de la Mort annonce pourtant une paix fragile, car détruire un tyran ne reconstruit ni une République ni un Ordre Jedi. Le Retour du Jedi clôt la trilogie originale sur une promesse, tout en laissant ouvertes les questions qui nourriront la suite : que transmettre, et comment éviter de répéter les erreurs du passé ?"
         ],
         personnagesEtLieux: [
             { nom: "Luke Skywalker & Anakin Skywalker", role: "Le fils qui refuse la haine et le père qui retrouve la lumière dans un ultime sacrifice." },
             { nom: "L'Empereur Palpatine", role: "Seigneur Sith convaincu de son invincibilité qui périt par son propre orgueil." },
             { nom: "Han Solo, Leïa Organa & Lando Calrissian", role: "Les héros qui mènent l'assaut terrestre sur Endor et l'attaque spatiale contre le réacteur." },
             { nom: "Wicket & Les Ewoks", role: "Guerriers forestiers d'Endor dont la ruse renverse les légions impériales." },
-            { nom: "Palais de Jabba, Endor & Seconde Étoile de la Mort", role: "Le repaire criminel de Tatooine, la lune boisée et la salle du trône impériale." }
+            { nom: "Palais de Jabba, Endor & Seconde Étoile de la Mort", role: "Le repaire criminel de Tatooine, la lune boisée et la salle du trône impériale." },
+            { nom: "Chewbacca & les droïdes", role: "Copilote wookiee loyal de Han Solo, C-3PO et R2-D2 traversent le palais de Jabba et la bataille d'Endor, rappelant que la fidélité et l'humour tiennent l'équipe des héros ensemble." },
+            { nom: "Amiral Ackbar & Mon Mothma", role: "Commandant mon calamari de la flotte rebelle et cheffe politique de l'Alliance, ils incarnent la stratégie et la légitimité républicaine derrière l'assaut désespéré contre la seconde Étoile de la Mort." },
+            { nom: "Dagobah & la salle du trône", role: "Le marais où Yoda transmet ses derniers enseignements à Luke contraste avec la salle du trône impériale, lieu d'épreuve où le jeune Jedi affronte la tentation de la colère." }
         ]
     },
     {
@@ -693,14 +773,19 @@ const archivesSW = [
         ],
         enjeuxForceEtLore: [
             "The Mandalorian explore la reconstruction d'une culture brisée (Mandalore) et pose les jalons de l'ombre impériale (le Conseil de l'Ombre, le projet Nécromancien) menant au Premier Ordre.",
-            "La relation entre Din Djarin et Grogu réinvente le duo père-enfant au cœur de la mythologie Star Wars."
+            "La relation entre Din Djarin et Grogu réinvente le duo père-enfant au cœur de la mythologie Star Wars.",
+            "La série déplace le centre de gravité de la saga : loin des Skywalker, elle montre une galaxie où la Force n'est plus qu'un mythe raconté par quelques survivants. Din Djarin ignore presque tout des Jedi, et Grogu devient un enjeu convoité pour son sang plutôt que pour son âme. Ce regard extérieur rend la Force à nouveau mystérieuse et dangereuse, tout en questionnant ce que les institutions en font : les vestiges impériaux veulent l'industrialiser, les Jedi la protéger, et un père adoptif apprendre à la laisser partir librement, loin de lui.",
+            "Le credo mandalorien « Tel est le chemin » structure l'autre enjeu philosophique de la série : une identité peut-elle survivre quand son monde a été vitrifié et ses clans dispersés ? Din passe d'une obéissance rigide aux règles, ne jamais retirer son casque, à une compréhension plus vivante de la tradition, jusqu'à la reconquête de Mandalore avec Bo-Katan. La série oppose ainsi la fidélité aveugle à la transmission incarnée, thème central de Star Wars, et prépare en arrière-plan la naissance du Premier Ordre. C'est une renaissance lente, fragile, mais profondément collective et porteuse d'espoir."
         ],
         personnagesEtLieux: [
             { nom: "Din Djarin & Grogu", role: "Chasseur de primes mandalorien taciturne et enfant sensible à la Force liés par une affection profonde." },
             { nom: "Moff Gideon", role: "Chef d'un vestige impérial obsessionnel cherchant à exploiter le sang de Grogu et le beskar." },
             { nom: "Bo-Katan Kryze & L'Armurière", role: "Cheffe de guerre mandalorienne et gardienne des traditions qui unissent les clans." },
             { nom: "Greef Karga, Boba Fett & Fennec Shand", role: "Alliés précieux de Din Djarin à travers la Bordure Extérieure." },
-            { nom: "Nevarro, Tython & Mandalore", role: "Le comptoir de chasseurs de primes, l'ancien sanctuaire Jedi et le monde natal vitrifié des Mandaloriens." }
+            { nom: "Nevarro, Tython & Mandalore", role: "Le comptoir de chasseurs de primes, l'ancien sanctuaire Jedi et le monde natal vitrifié des Mandaloriens." },
+            { nom: "Cara Dune & IG-11", role: "Ancienne soldate de choc de la Rébellion devenue marshall de Nevarro, et droïde assassin reprogrammé en nourrice protectrice, ils montrent que même les instruments de guerre peuvent choisir de protéger." },
+            { nom: "Kuiil & Peli Motto", role: "Fermier ugnaught philosophe qui rééduque IG-11 et mécanicienne de Mos Eisley au franc-parler, ils offrent à Din des refuges et une sagesse simple loin des champs de bataille." },
+            { nom: "Sorgan, Trask & Morak", role: "Village de pêcheurs défendu par Din, port de contrebandiers où les Mandaloriens se révèlent, et base impériale de raffinage : trois mondes où son identité de père et de guerrier est éprouvée." }
         ]
     },
     {
@@ -734,14 +819,19 @@ const archivesSW = [
         ],
         enjeuxForceEtLore: [
             "Ahsoka élargit la carte de l'univers Star Wars à une autre galaxie et relie les mystères des Sœurs de la Nuit et des Dieux de Mortis au retour stratégique de Thrawn.",
-            "La rencontre spirituelle avec Anakin permet à Ahsoka de guérir ses doutes intérieurs et de reprendre son rôle de guide auprès de Sabine, qui commence enfin à percevoir la Force."
+            "La rencontre spirituelle avec Anakin permet à Ahsoka de guérir ses doutes intérieurs et de reprendre son rôle de guide auprès de Sabine, qui commence enfin à percevoir la Force.",
+            "La série prolonge la question de l'héritage Jedi sans Temple ni Conseil : Ahsoka, qui a quitté l'Ordre, transmet à Sabine un enseignement dépouillé des dogmes, centré sur l'écoute et la persévérance. Sabine, peu sensible à la Force, prouve que la voie Jedi peut aussi être un apprentissage de la patience plutôt qu'un don de naissance. Ce déplacement, déjà esquissé avec Luke, redéfinit ce que signifie être Jedi après la chute : moins une caste d'élus qu'une discipline ouverte à ceux qui s'y engagent sincèrement, pour les générations qui viendront après elles, dans la galaxie entière.",
+            "Le voyage vers Peridea rouvre aussi la mythologie profonde de la saga : les Sœurs de la Nuit, les purrgils et les statues des Dieux de Mortis suggèrent une Force plus ancienne que Jedi et Sith, indifférente à leurs querelles. Baylan Skoll incarne cette tentation de dépasser le cycle lumière-obscurité en cherchant un pouvoir primordial. En reliant ce mystère au retour de Thrawn, la série fait de la philosophie un enjeu stratégique : qui contrôlera les savoirs anciens décidera de l'avenir de la galaxie pour les années de guerre qui s'annoncent déjà à l'horizon galactique."
         ],
         personnagesEtLieux: [
             { nom: "Ahsoka Tano & Sabine Wren", role: "Ancienne Jedi aux sabres blancs et guerrière mandalorienne unies dans une quête au-delà de la galaxie." },
             { nom: "Baylan Skoll & Shin Hati", role: "Ancien Jedi solitaire en quête d'un pouvoir ancien et son apprentie redoutable." },
             { nom: "Ezra Bridger & Grand Amiral Thrawn", role: "Jedi retrouvé sur Peridea et stratège impérial de retour dans la galaxie connue." },
             { nom: "Morgan Elsbeth & Les Grandes Mères", role: "Alliées des Sœurs de la Nuit œuvrant au retour de Thrawn." },
-            { nom: "Lothal, Seatos & Peridea", role: "Le point de départ, l'anneau hyperspatial et la planète des anciens purrgils." }
+            { nom: "Lothal, Seatos & Peridea", role: "Le point de départ, l'anneau hyperspatial et la planète des anciens purrgils." },
+            { nom: "Hera Syndulla & Chopper", role: "Générale twi'lek de la Nouvelle République et droïde astromécano au caractère impossible, ils relient la quête d'Ahsoka aux batailles politiques et militaires qui se préparent contre les vestiges impériaux." },
+            { nom: "Huyang", role: "Droïde architecte millénaire qui a aidé des générations de jeunes Jedi à construire leur sabre laser, il devient le témoin vivant d'une tradition qu'Ahsoka et Sabine tentent de faire renaître." },
+            { nom: "Corellia & les anneaux de Peridea", role: "Chantiers navals où l'ombre impériale sabote la République de l'intérieur, et cimetière de purrgils autour de Peridea, seuil entre la galaxie connue et un inconnu chargé de menaces anciennes." }
         ]
     },
     {
@@ -775,14 +865,19 @@ const archivesSW = [
         ],
         enjeuxForceEtLore: [
             "Le « réveil » dans la Force manifeste l'émergence d'une sensibilité puissante et instinctive chez Rey, faisant écho à l'équilibre recherché face à la dérive sombre de Kylo Ren.",
-            "Le parricide commis par Kylo Ren sur Han Solo marque un point de non-retour tragique dans la famille Skywalker-Solo."
+            "Le parricide commis par Kylo Ren sur Han Solo marque un point de non-retour tragique dans la famille Skywalker-Solo.",
+            "Le Réveil de la Force raconte une galaxie qui a oublié ses propres leçons : la Nouvelle République laisse le Premier Ordre grandir, Luke s'est exilé, et la Force devient un conte que Rey croit inventé. Le film oppose deux héritages du passé, Kylo Ren qui vénère le masque de Vador comme une relique, et Rey qui découvre le sabre de Luke comme un appel. La question centrale n'est pas seulement qui possède la Force, mais comment chaque génération choisit de raconter, ou de déformer, l'histoire des précédentes et de leurs fautes passées, souvent douloureuses.",
+            "La destruction du système Hosnian par la base Starkiller montre aussi le retour du cycle de la super-arme, preuve que vaincre l'Empire n'a pas suffi à guérir la galaxie. Face à cette répétition, le film mise sur des personnages sans pedigree : une pilleuse d'épaves, un stormtrooper déserteur, un pilote rebelle. Leur émergence annonce le thème de la trilogie sequel : l'avenir ne viendra pas seulement des grandes lignées, mais de ceux que l'Histoire n'attendait pas et qui décident pourtant de se lever sans attendre un sauveur venu des anciennes légendes de la galaxie."
         ],
         personnagesEtLieux: [
             { nom: "Rey", role: "Jeune pilleuse d'épaves de Jakku dotée d'une affinité soudaine et profonde avec la Force." },
             { nom: "Kylo Ren (Ben Solo)", role: "Fils de Han et Leïa, ancien élève de Luke et guerrier tourmenté cherchant à imiter Dark Vador." },
             { nom: "Finn & Poe Dameron", role: "Ancien stormtrooper en quête de justice et pilote d'élite de la Résistance." },
             { nom: "Han Solo & Leïa Organa", role: "Héros de la Rébellion confrontés au drame de leur fils et à la menace du Premier Ordre." },
-            { nom: "Jakku, Base Starkiller & Ahch-To", role: "Le désert d'épaves, la super-arme glacée et le sanctuaire océanique de Luke." }
+            { nom: "Jakku, Base Starkiller & Ahch-To", role: "Le désert d'épaves, la super-arme glacée et le sanctuaire océanique de Luke." },
+            { nom: "BB-8 & Maz Kanata", role: "Droïde astromécano porteur de la carte de Luke et pirate millénaire gardienne du sabre des Skywalker, ils relient la quête de la Résistance aux mystères anciens de la Force." },
+            { nom: "Général Hux & Capitaine Phasma", role: "Officier fanatique du Premier Ordre obsédé par l'ordre et commandante chromée des stormtroopers, ils incarnent la machine militaire et idéologique qui a remplacé l'Empire sans rien apprendre de sa chute." },
+            { nom: "Takodana & le système Hosnian", role: "Monde verdoyant du château de Maz, carrefour de contrebandiers et de voyageurs, et capitale de la Nouvelle République anéantie par Starkiller, symbole d'une paix détruite en un instant." }
         ]
     },
     {
@@ -816,14 +911,19 @@ const archivesSW = [
         ],
         enjeuxForceEtLore: [
             "Les Derniers Jedi bouscule les codes établis en montrant les failles des légendes, la valeur de l'apprentissage par l'échec et l'idée que l'étincelle de la résistance peut surgir chez n'importe qui.",
-            "La mort pacifique de Luke après un acte de pure protection symbolise le retour du véritable esprit Jedi."
+            "La mort pacifique de Luke après un acte de pure protection symbolise le retour du véritable esprit Jedi.",
+            "Le film s'attaque frontalement au mythe Jedi : Luke révèle que l'Ordre, au sommet de sa gloire, a laissé naître Dark Sidious et formé Dark Vador. Sa tentation de laisser les Jedi s'éteindre pose une vraie question philosophique : faut-il transmettre une tradition qui a échoué, ou la réinventer ? La réponse de Yoda, qui brûle l'arbre sacré en riant, est claire : les textes comptent moins que les leçons, et l'échec est le plus grand des maîtres pour qui accepte de l'écouter, pour les générations de Jedi qui viendront après lui, un jour.",
+            "En parallèle, le lien entre Rey et Kylo Ren brouille la frontière entre lumière et obscurité : chacun cherche chez l'autre une réponse à sa solitude, et le trône de Snoke devient le lieu où Kylo choisit le pouvoir plutôt que la rédemption. Le film multiplie aussi les héros ordinaires, de Rose à l'enfant de Canto Bight qui attire son balai par la Force. Son impact sur la saga est durable : il déplace l'espérance des lignées illustres vers une étincelle que n'importe qui peut porter, dans les coins les plus reculés de la galaxie entière."
         ],
         personnagesEtLieux: [
             { nom: "Luke Skywalker", role: "Jedi confronté à ses propres erreurs qui retrouve sa grandeur en sauvant la Résistance sans verser le sang." },
             { nom: "Rey & Kylo Ren", role: "Deux jeunes êtres liés par la Force dont la rencontre bouscule leurs certitudes et leurs loyautés." },
             { nom: "Vice-Amirale Holdo & Rose Tico", role: "Officière au sacrifice décisif et combattante courageuse de la Résistance." },
             { nom: "Snoke", role: "Leader Suprême du Premier Ordre dont la chute redistribue le pouvoir." },
-            { nom: "Ahch-To, Canto Bight & Crait", role: "Le sanctuaire isolé, le monde du luxe et des inégalités et les plaines de sel rouge." }
+            { nom: "Ahch-To, Canto Bight & Crait", role: "Le sanctuaire isolé, le monde du luxe et des inégalités et les plaines de sel rouge." },
+            { nom: "Finn, Poe Dameron & Leia Organa", role: "Ancien stormtrooper apprenant le sacrifice, pilote tête brûlée apprenant le commandement, et générale qui tient la Résistance à bout de bras : trois visages d'une rébellion qui apprend en survivant." },
+            { nom: "DJ & les gardes prétoriens", role: "Pirate informatique cynique qui vend la Résistance au plus offrant, et gardes d'élite rouges de Snoke au combat chorégraphié, ils montrent la corruption et la violence au cœur du Premier Ordre." },
+            { nom: "D'Qar & le Supremacy", role: "Base évacuée de la Résistance sous le feu impérial et vaisseau amiral colossal de Snoke, théâtre du sacrifice d'Holdo, ces lieux mesurent le déséquilibre des forces entre les deux camps." }
         ]
     },
     {
@@ -857,14 +957,19 @@ const archivesSW = [
         ],
         enjeuxForceEtLore: [
             "L'Ascension de Skywalker conclut l'histoire des neuf épisodes en affirmant que les liens choisis, le pardon et la transmission comptent autant que le sang.",
-            "La dyade de Force entre Rey et Ben unit deux trajectoires opposées jusqu'à la rédemption de Ben et la victoire collective de la galaxie."
+            "La dyade de Force entre Rey et Ben unit deux trajectoires opposées jusqu'à la rédemption de Ben et la victoire collective de la galaxie.",
+            "Le retour de Palpatine transforme la conclusion de la saga en affrontement entre deux héritages de sang : Rey, petite-fille de l'Empereur, sommée de prendre le trône Sith, et Ben Solo, héritier des Skywalker tombé dans l'obscurité. Le film répond que le sang ne décide de rien : Rey refuse le rituel, Ben revient par le souvenir de son père, et la dyade de Force devient un lien de vie plutôt que de domination. La rédemption n'efface pas les fautes, mais elle rend un dernier acte juste possible au moment le plus décisif de sa vie entière.",
+            "La bataille d'Exegol élargit enfin la victoire à toute la galaxie : ce ne sont ni les Jedi seuls ni une armée qui brisent l'Ordre Final, mais des milliers de citoyens venus répondre à l'appel de Lando. Rey, soutenue par les voix des Jedi du passé, incarne alors une transmission choisie, jusqu'au nom Skywalker qu'elle adopte librement sur Tatooine. Le film referme neuf épisodes sur cette idée : l'identité est un engagement, pas une naissance, et la lumière se transmet comme une promesse pour tous ceux qui, demain, chercheront leur place dans la galaxie."
         ],
         personnagesEtLieux: [
             { nom: "Rey & Ben Solo", role: "Héritière convoitée par les Sith et fils des Skywalker revenu vers la lumière." },
             { nom: "Palpatine & L'Ordre Final", role: "Dernière tentative de domination absolue des Sith face à une galaxie unie." },
             { nom: "Poe Dameron, Finn & Lando Calrissian", role: "Chefs opérationnels de la Résistance et rassembleur de la flotte libre." },
             { nom: "Jannah & Zorii Bliss", role: "Alliés précieux rencontrés au cours de la quête de l'orientateur." },
-            { nom: "Pasaana, Kijimi, Kef Bir & Exegol", role: "Les étapes de la piste Sith menant jusqu'à la bataille finale." }
+            { nom: "Pasaana, Kijimi, Kef Bir & Exegol", role: "Les étapes de la piste Sith menant jusqu'à la bataille finale." },
+            { nom: "Leia Organa & Luke Skywalker", role: "Générale épuisée qui forme Rey et donne sa vie pour rappeler son fils, et esprit de Luke qui rend à Rey le sabre et le courage de retourner affronter Palpatine." },
+            { nom: "Chewbacca, C-3PO & R2-D2", role: "Compagnons de toujours des héros, capturés, effacés puis restaurés au fil de la quête de l'orientateur, ils portent la mémoire vivante de toute la saga Skywalker jusqu'à sa conclusion." },
+            { nom: "Tatooine & Ajan Kloss", role: "Planète désertique des origines, où Rey enterre les sabres de Luke et Leia, et jungle secrète de la Résistance, point de départ et de ralliement avant la bataille d'Exegol." }
         ]
     }
 ];
