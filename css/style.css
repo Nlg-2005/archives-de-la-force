@@ -2331,3 +2331,8 @@ body::before {
     .menu.menu-ouvert { display: flex; }
     .menu a { padding: 12px 4px; border-top: 1px solid #2e3138; }
 }
+
+/* Téléphone : la barre d'outils ne reste pas collée, elle bloquait la lecture */
+@media (max-width: 720px) {
+    .barre-outils, .barre-ancres { position: static; }
+}
