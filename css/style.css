@@ -1974,3 +1974,70 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     margin: 1rem 0;
     padding-left: 1rem;
 }
+
+/* ---------- Atelier sabre laser ---------- */
+
+.atelier-grille {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+@media (max-width: 800px) {
+    .atelier-grille { grid-template-columns: 1fr; }
+}
+
+.cadre-sabre {
+    min-height: 520px;
+    display: grid;
+    place-items: center;
+}
+
+.sabre {
+    display: grid;
+    justify-items: center;
+    transform: rotate(18deg);
+}
+
+.lame {
+    width: 14px;
+    height: 0;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 0 12px var(--couleur-lame), 0 0 34px var(--couleur-lame), 0 0 70px var(--couleur-lame);
+    transition: height 0.45s ease;
+}
+
+.sabre-allume .lame-haut { height: 300px; }
+.sabre-allume.type-double .lame-bas { height: 300px; }
+.lame-bas { height: 0; }
+
+.garde-croisee {
+    display: none;
+    width: 0;
+    height: 10px;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 0 12px var(--couleur-lame), 0 0 30px var(--couleur-lame);
+    transition: width 0.45s ease;
+}
+
+.sabre-allume.type-croisee .garde-croisee { display: block; width: 110px; }
+
+.manche-sabre {
+    width: 26px;
+    height: 92px;
+    background: linear-gradient(90deg, #00000055, var(--couleur-manche), #00000055);
+    border: 1px solid var(--bordure);
+}
+
+.type-courbee .manche-sabre { transform: rotate(14deg); transform-origin: top center; }
+.type-instable .lame { animation: lame-crepite 0.18s infinite alternate; }
+
+@keyframes lame-crepite {
+    from { width: 11px; filter: brightness(1); }
+    to { width: 17px; filter: brightness(1.5); }
+}
+
+.fiche-sabre { margin-top: 1.2rem; }

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Atelier sabre laser : crée ton sabre, couleur de lame, type, manche et cristal, avec aperçu lumineux en direct.">
+    <meta name="theme-color" content="#050505">
+    <title>Atelier sabre laser — Archives de la Force</title>
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="barre-haut">
+        <a class="marque" href="index.html">Archives de la Force</a>
+        <nav class="menu" aria-label="Navigation principale">
+            <a href="index.html">Archives</a>
+            <a href="personnages.html">Personnages</a>
+            <a href="factions.html">Factions</a>
+            <a href="carte.html">Carte galactique</a>
+            <a href="atelier.html" aria-current="page">Atelier sabre</a>
+        </nav>
+    </header>
+    <main class="conteneur page-atelier">
+        <h1 class="titre-planete">Atelier sabre laser</h1>
+        <p class="accroche-planete">Forge ton sabre : couleur de lame, type, manche et cristal. Il s'allume en direct, comme un hologramme d'atelier.</p>
+        <div class="atelier-grille">
+            <div class="atelier-choix">
+                <h2>1. Couleur de lame</h2>
+                <div id="choix-couleur" class="boutons-factions" role="group" aria-label="Couleur de lame"></div>
+                <h2>2. Type de lame</h2>
+                <div id="choix-type" class="boutons-factions" role="group" aria-label="Type de lame"></div>
+                <h2>3. Manche</h2>
+                <div id="choix-manche" class="boutons-factions" role="group" aria-label="Manche"></div>
+                <h2>4. Cristal</h2>
+                <div id="choix-cristal" class="boutons-factions" role="group" aria-label="Cristal"></div>
+            </div>
+            <div class="atelier-apercu">
+                <div class="cadre-image-faction cadre-sabre" id="cadre-sabre">
+                    <div class="sabre" id="sabre">
+                        <span class="lame lame-haut"></span>
+                        <span class="garde-croisee"></span>
+                        <span class="manche-sabre"></span>
+                        <span class="lame lame-bas"></span>
+                    </div>
+                    <span class="particules"></span>
+                </div>
+                <article id="fiche-sabre" class="fiche-sabre"></article>
+            </div>
+        </div>
+        <noscript><p>Active JavaScript pour forger ton sabre.</p></noscript>
+    </main>
+    <footer class="pied">
+        <div class="pied-codes">
+            <p class="code-jedi"><strong>Jedi :</strong> « Il n'y a pas d'émotion, il y a la paix. »</p>
+            <p class="code-sith"><strong>Sith :</strong> « La paix est un mensonge, il n'y a que la passion. »</p>
+        </div>
+        <p>Projet de fan, non affilié à Lucasfilm, Disney ou Star Wars.</p>
+    </footer>
+    <script src="../js/atelier.js"></script>
+</body>
+</html>
