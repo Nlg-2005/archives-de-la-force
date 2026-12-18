@@ -1584,3 +1584,61 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .anneaux-projection {
     animation-duration: 45s;
 }
+
+/* ---------- Traînées de vaisseaux et particules sur les images ---------- */
+
+.cadre-image-faction {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--couleur-faction, var(--bordure));
+    box-shadow: 0 0 30px var(--couleur-faction, transparent);
+    margin-bottom: 1rem;
+}
+
+.cadre-image-faction .image-faction {
+    border: none;
+    box-shadow: none;
+    margin-bottom: 0;
+}
+
+/* Une traînée lumineuse qui traverse le ciel, comme un vaisseau lointain */
+.trainee {
+    position: absolute;
+    width: 180px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--couleur-faction, #fff), #fff);
+    box-shadow: 0 0 8px var(--couleur-faction, #fff);
+    opacity: 0;
+    pointer-events: none;
+    transform: rotate(-12deg);
+}
+
+.trainee-1 { top: 14%; left: -200px; animation: trainee-vole 7s linear infinite; }
+.trainee-2 { top: 28%; left: -200px; animation: trainee-vole 11s linear infinite 3s; width: 120px; }
+.trainee-3 { top: 8%; left: -200px; animation: trainee-vole 9s linear infinite 5.5s; width: 240px; }
+
+@keyframes trainee-vole {
+    0% { transform: translateX(0) rotate(-12deg); opacity: 0; }
+    8% { opacity: 1; }
+    45% { transform: translateX(1400px) rotate(-12deg); opacity: 0; }
+    100% { transform: translateX(1400px) rotate(-12deg); opacity: 0; }
+}
+
+/* Poussière lumineuse qui monte doucement sur l'image */
+.particules {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,0.7) 1px, transparent 1.6px),
+        radial-gradient(circle, var(--couleur-faction, #fff) 1px, transparent 1.6px);
+    background-size: 140px 140px, 220px 220px;
+    background-position: 0 0, 60px 90px;
+    opacity: 0.35;
+    animation: particules-montent 18s linear infinite;
+}
+
+@keyframes particules-montent {
+    to { background-position: 0 -280px, 60px -350px; }
+}

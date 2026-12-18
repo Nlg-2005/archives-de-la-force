@@ -60,7 +60,7 @@ function afficherFaction(faction) {
     zoneFaction.innerHTML = `
         <p class="etiquette-planete">${faction.cote}</p>
         <h2 class="titre-faction">${faction.nom}</h2>
-        ${imagesFactions[faction.nom] ? `<img class="image-faction" src="${imagesFactions[faction.nom]}" alt="Illustration originale : ${faction.nom}">` : ""}
+        ${imagesFactions[faction.nom] ? `<div class="cadre-image-faction"><img class="image-faction" src="${imagesFactions[faction.nom]}" alt="Illustration originale : ${faction.nom}"><span class="trainee trainee-1"></span><span class="trainee trainee-2"></span><span class="trainee trainee-3"></span><span class="particules"></span></div>` : ""}
         <section class="section-planete"><h2>Présentation</h2><p>${faction.presentation}</p></section>
         <section class="section-planete"><h2>Histoire</h2><p>${faction.histoire}</p></section>
         <section class="section-planete"><h2>Organisation</h2><p>${faction.organisation}</p></section>
