@@ -110,6 +110,31 @@ function planeteVisible(planete) {
 // Le fond de la carte : grille, régions en anneaux, routes.
 function fondCarte() {
     let fond = "";
+    // La galaxie spirale en hologramme rouge : des centaines d'étoiles
+    // placées le long de bras spiraux autour du Noyau.
+    const [centreX, centreY] = coordonneesGrille("L-9");
+    let graine = 42;
+    const hasard = () => {
+        graine = (graine * 1103515245 + 12345) % 2147483648;
+        return graine / 2147483648;
+    };
+    fond += `<circle cx="${centreX}" cy="${centreY}" r="95" class="lueur-noyau"/>`;
+    fond += `<circle cx="${centreX}" cy="${centreY}" r="34" class="coeur-galaxie"/>`;
+    for (let bras = 0; bras < 4; bras++) {
+        for (let i = 0; i < 190; i++) {
+            const t = hasard();
+            const rayon = 35 + t * 430;
+            const angle = bras * (Math.PI / 2) + t * 2.6 + (hasard() - 0.5) * 0.55;
+            const x = centreX + Math.cos(angle) * rayon;
+            const y = centreY + Math.sin(angle) * rayon * 0.92;
+            if (x < 45 || x > 955 || y < 45 || y > 955) continue;
+            const taille = 0.7 + hasard() * 1.9;
+            const opacite = (0.16 + hasard() * 0.62) * (1 - t * 0.45);
+            fond += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${taille.toFixed(1)}" class="etoile-hologramme" opacity="${opacite.toFixed(2)}"/>`;
+        }
+    }
+    // Anneaux de projection qui tournent lentement, comme un vrai hologramme.
+    fond += `<g class="anneaux-projection"><circle cx="${centreX}" cy="${centreY}" r="468" class="anneau-projection"/><circle cx="${centreX}" cy="${centreY}" r="486" class="anneau-projection anneau-projection-2"/></g>`;
     // Anneaux des régions, centrés sur le Noyau (Coruscant, L-9).
     const [cx, cy] = coordonneesGrille("L-9");
     const anneaux = [
@@ -152,11 +177,25 @@ function afficherCarte() {
     const points = visibles.map((planete) => {
         const [x, y] = positionPlanete(planete);
         const choisie = planeteChoisie === planete.nom ? " planete-choisie" : "";
+        const etiquettes = {
+            "Coruscant": [12, -12, "start"], "Chandrila": [-12, 4, "end"],
+            "Alderaan": [12, 16, "start"], "Kuat": [14, -10, "start"],
+            "Tython": [-12, 16, "end"], "Dathomir": [-12, -10, "end"],
+            "Mandalore": [0, 24, "middle"], "Akiva": [12, 10, "start"],
+            "Ord Mantell": [-12, -12, "end"], "Yavin 4": [12, -12, "start"],
+            "Tatooine": [-12, 16, "end"], "Géonosis": [12, -12, "start"],
+            "Kamino": [12, 18, "start"], "Scarif": [12, -12, "start"],
+            "Mustafar": [-12, -10, "end"], "Dagobah": [0, 24, "middle"],
+            "Utapau": [12, -8, "start"], "Hoth": [-12, 16, "end"],
+            "Bespin": [12, -12, "start"], "Mimban": [-12, 4, "end"],
+            "Pasaana": [12, 4, "start"], "Lothal": [-12, -8, "end"]
+        };
+        const [ex, ey, ancre] = etiquettes[planete.nom] || [10, -8, "start"];
         return `
             <g class="point-planete${choisie}" data-planete="${planete.nom}" tabindex="0" role="button" aria-label="${planete.nom}, ${planete.region}, grille ${planete.grille}">
                 <circle cx="${x}" cy="${y}" r="13" class="halo-planete"/>
                 <circle cx="${x}" cy="${y}" r="5" class="coeur-planete"/>
-                <text x="${x + 10}" y="${y - 8}" class="nom-planete">${planete.nom}</text>
+                <text x="${x + ex}" y="${y + ey}" text-anchor="${ancre}" class="nom-planete">${planete.nom}</text>
             </g>`;
     }).join("");
     svg.innerHTML = fondCarte() + points;

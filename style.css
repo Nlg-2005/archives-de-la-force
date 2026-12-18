@@ -940,11 +940,69 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     height: auto;
     display: block;
     background:
-        radial-gradient(circle at 55% 42%, rgba(225, 6, 0, 0.10), transparent 55%),
-        #050505;
-    border: 1px solid var(--bordure);
+        radial-gradient(circle at 55% 42%, rgba(225, 6, 0, 0.16), transparent 58%),
+        radial-gradient(circle at 50% 50%, #140404 0%, #050505 72%);
+    border: 1px solid rgba(225, 6, 0, 0.45);
+    box-shadow: 0 0 34px rgba(225, 6, 0, 0.22), inset 0 0 60px rgba(225, 6, 0, 0.12);
     cursor: grab;
     touch-action: none;
+    animation: hologramme-scintille 4.5s ease-in-out infinite;
+}
+
+/* Lignes de balayage d'hologramme par-dessus la carte */
+.carte-gauche::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 42, 31, 0.05) 0,
+        rgba(255, 42, 31, 0.05) 1px,
+        transparent 1px,
+        transparent 4px
+    );
+    mix-blend-mode: screen;
+}
+
+@keyframes hologramme-scintille {
+    0%, 100% { filter: brightness(1); }
+    48% { filter: brightness(1.05); }
+    50% { filter: brightness(0.94); }
+    52% { filter: brightness(1.08); }
+}
+
+.lueur-noyau {
+    fill: rgba(255, 42, 31, 0.14);
+}
+
+.coeur-galaxie {
+    fill: rgba(255, 80, 60, 0.35);
+}
+
+.etoile-hologramme {
+    fill: #ff5040;
+}
+
+.anneaux-projection {
+    transform-origin: 546px 408px;
+    animation: hologramme-tourne 90s linear infinite;
+}
+
+.anneau-projection {
+    fill: none;
+    stroke: rgba(255, 42, 31, 0.4);
+    stroke-width: 1.6;
+    stroke-dasharray: 26 18;
+}
+
+.anneau-projection-2 {
+    stroke: rgba(255, 42, 31, 0.22);
+    stroke-dasharray: 4 14;
+}
+
+@keyframes hologramme-tourne {
+    to { transform: rotate(360deg); }
 }
 
 #carte-galaxie:active {
@@ -977,13 +1035,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 .anneau-region {
     fill: none;
-    stroke: rgba(199, 204, 212, 0.16);
+    stroke: rgba(255, 42, 31, 0.22);
     stroke-width: 1;
     stroke-dasharray: 5 6;
 }
 
 .nom-region {
-    fill: rgba(199, 204, 212, 0.55);
+    fill: rgba(255, 110, 95, 0.75);
     font-size: 15px;
     font-family: 'Orbitron', sans-serif;
     letter-spacing: 1px;
@@ -995,19 +1053,19 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .ligne-grille {
-    stroke: rgba(199, 204, 212, 0.07);
+    stroke: rgba(255, 42, 31, 0.09);
     stroke-width: 1;
 }
 
 .etiquette-grille {
-    fill: rgba(199, 204, 212, 0.45);
+    fill: rgba(255, 110, 95, 0.6);
     font-size: 13px;
     text-anchor: middle;
     font-family: 'Orbitron', sans-serif;
 }
 
 .route-hyperspatiale {
-    stroke: rgba(225, 6, 0, 0.35);
+    stroke: rgba(255, 42, 31, 0.55);
     stroke-width: 1.6;
     stroke-dasharray: 7 6;
 }
@@ -1023,19 +1081,19 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .halo-planete {
-    fill: rgba(225, 6, 0, 0.16);
+    fill: rgba(255, 42, 31, 0.22);
     stroke: none;
 }
 
 .coeur-planete {
-    fill: #f4f4f5;
-    stroke: var(--accent);
+    fill: #ffd9d4;
+    stroke: #ff2a1f;
     stroke-width: 2;
 }
 
 .nom-planete {
-    fill: var(--texte);
-    font-size: 15px;
+    fill: #ffb3ab;
+    font-size: 14px;
     font-weight: 600;
     paint-order: stroke;
     stroke: #050505;
