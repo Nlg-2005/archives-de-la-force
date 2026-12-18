@@ -2041,3 +2041,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .fiche-sabre { margin-top: 1.2rem; }
+
+/* Sabre noir : cœur noir, contour blanc lumineux */
+.lame-noire .lame,
+.lame-noire .garde-croisee {
+    background: #000;
+    border: 2px solid #f8fafc;
+    box-shadow: 0 0 10px #f8fafc, 0 0 28px #f8fafc, 0 0 55px #94a3b8;
+}

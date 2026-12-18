@@ -50,7 +50,7 @@ function allumerSabre() {
     const cadre = document.getElementById("cadre-sabre");
     const sabre = document.getElementById("sabre");
     cadre.style.setProperty("--couleur-faction", choix.couleur.couleur);
-    sabre.className = "sabre " + choix.type.classe;
+    sabre.className = "sabre " + choix.type.classe + (choix.couleur.nom === "Noir" ? " lame-noire" : "");
     sabre.style.setProperty("--couleur-lame", choix.couleur.couleur);
     sabre.style.setProperty("--couleur-manche", choix.manche.couleur);
     // Petit rallumage à chaque changement.
