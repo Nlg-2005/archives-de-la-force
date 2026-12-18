@@ -7,11 +7,11 @@ const couleursAffiliations = {
     "Indépendants": "#c7ccd4"
 };
 
-const champRecherche = document.getElementById("recherche-personnage");
+const champRecherchePerso = document.getElementById("recherche-personnage");
 const zoneFiltres = document.getElementById("filtres-affiliation");
-const grille = document.getElementById("grille-personnages");
+const grillePerso = document.getElementById("grille-personnages");
 const fiche = document.getElementById("fiche-personnage");
-const compteur = document.getElementById("compteur-personnages");
+const compteurPerso = document.getElementById("compteur-personnages");
 let affiliationChoisie = "Toutes";
 
 const affiliations = ["Toutes", ...Object.keys(couleursAffiliations).filter(
@@ -24,7 +24,7 @@ zoneFiltres.innerHTML = affiliations.map((a) => {
 }).join("");
 
 function personnagesVisibles() {
-    const recherche = nettoyerTexte(champRecherche.value);
+    const recherche = nettoyerTexte(champRecherchePerso.value);
     return personnagesGalaxie.filter((p) =>
         (affiliationChoisie === "Toutes" || p.affiliation === affiliationChoisie)
         && (!recherche || nettoyerTexte(p.nom + " " + p.titre + " " + p.affiliation).includes(recherche)));
@@ -32,14 +32,14 @@ function personnagesVisibles() {
 
 function afficherGrille() {
     const visibles = personnagesVisibles();
-    compteur.textContent = `${visibles.length} / ${personnagesGalaxie.length} personnages affichés`;
-    grille.innerHTML = visibles.map((p) => `
+    compteurPerso.textContent = `${visibles.length} / ${personnagesGalaxie.length} personnages affichés`;
+    grillePerso.innerHTML = visibles.map((p) => `
         <button type="button" class="carte-personnage" data-nom="${p.nom}" style="--couleur-faction:${couleursAffiliations[p.affiliation]}">
             <span class="etiquette-planete">${p.affiliation}</span>
             <strong>${p.nom}</strong>
             <span>${p.titre}</span>
         </button>`).join("") || "<p>Aucun personnage trouvé.</p>";
-    grille.querySelectorAll(".carte-personnage").forEach((carte) => {
+    grillePerso.querySelectorAll(".carte-personnage").forEach((carte) => {
         carte.addEventListener("click", () => afficherFiche(carte.dataset.nom));
     });
 }
@@ -70,5 +70,5 @@ zoneFiltres.querySelectorAll(".bouton-faction").forEach((bouton) => {
         afficherGrille();
     });
 });
-champRecherche.addEventListener("input", afficherGrille);
+champRecherchePerso.addEventListener("input", afficherGrille);
 afficherGrille();
