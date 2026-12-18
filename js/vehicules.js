@@ -24,6 +24,7 @@ function afficherGrilleVeh() {
         <button type="button" class="carte-personnage" data-nom="${v.nom}" style="--couleur-faction:${couleursCategories[v.categorie]}">
             <span class="etiquette-planete">${v.categorie} · ${v.affiliation}</span>
             <strong>${v.nom}</strong>
+            <span>${v.arme}</span>
         </button>`).join("") || "<p>Aucun véhicule trouvé.</p>";
     grilleVeh.querySelectorAll(".carte-personnage").forEach((carte) => {
         carte.addEventListener("click", () => afficherFicheVeh(carte.dataset.nom));
