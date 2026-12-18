@@ -2341,3 +2341,7 @@ body::before {
 #carte-galaxie { touch-action: none; cursor: grab; }
 #zoom-plus, #zoom-moins { min-width: 52px; min-height: 52px; font-size: 1.6rem; }
 #zoom-reset { min-height: 52px; padding: 0 1rem; }
+
+@media (max-width: 900px) {
+    .barre-outils, .barre-ancres { position: static !important; top: auto !important; }
+}
