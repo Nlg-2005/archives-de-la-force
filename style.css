@@ -1439,3 +1439,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     margin-bottom: 1rem;
 }
 
+
+.carte-image { width: 100%; height: auto; display: block; border: 1px solid var(--carte-accent, var(--bordure)); margin-bottom: 0.8rem; }
+.image-fiche { width: 100%; height: auto; display: block; border: 1px solid var(--bordure); margin: 1rem 0; }

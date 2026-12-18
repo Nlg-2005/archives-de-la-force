@@ -34,7 +34,8 @@ const imagesFactions = {
     "République galactique": illustrationsFactions.republique,
     "Empire galactique": illustrationsFactions.empire,
     "Crimson Dawn (Aube écarlate)": illustrationsFactions.crimson_dawn,
-    "Soleil Noir": illustrationsFactions.soleil_noir
+    "Soleil Noir": illustrationsFactions.soleil_noir,
+    "Guilde des chasseurs de primes": illustrationsFactions.guilde
 };
 
 
