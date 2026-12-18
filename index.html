@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOLOCRON // ARCHIVES GALACTIQUES — Star Wars</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">HOLOCRON <span>// ARCHIVES JEDI & SITH</span></div>
+        <nav class="nav-links">
+            <a href="#code">La Force</a>
+            <a href="#factions">Factions</a>
+            <a href="#archives-sw">Toutes les Archives</a>
+        </nav>
+    </header>
+
+    <section id="code" class="hero-galaxie">
+        <div class="hero-inner">
+            <p class="tag-holocron">TRANSMISSION IMPÉRIALE & RÉPUBLICAINE // BASE DE DONNÉES COMPLÈTE</p>
+            <h1>« QUE LA FORCE SOIT<br><span>AVEC TOI, TOUJOURS. »</span></h1>
+            <p class="hero-texte">
+                Des origines de la Haute République jusqu'à la chute du Premier Ordre, explorez l'encyclopédie complète des <strong>films, séries et jeux vidéo</strong> de l'univers <em>Star Wars</em> : contexte géopolitique, intrigue intégrale, mystères de la Force, planètes et personnages clés.
+            </p>
+            <div class="hero-actions">
+                <a href="#archives-sw" class="btn-principal">Explorer les Archives</a>
+                <a href="#factions" class="btn-contour">Comprendre la Galaxie</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="conteneur">
+        <section id="factions" class="section-bloc">
+            <h2>L'Équilibre de la Galaxie</h2>
+            <div class="grille-deux">
+                <article class="carte-lore">
+                    <h3>Le Côté Lumineux & L'Ordre Jedi</h3>
+                    <p>
+                        Gardiens de la paix et de la justice dans la République pendant plus de mille générations, les Jedi puisent leur force dans la sérénité, le détachement et l'harmonie avec la Force vivante.
+                    </p>
+                </article>
+                <article class="carte-lore">
+                    <h3>Le Côté Obscur & Les Sith</h3>
+                    <p>
+                        Guidés par la passion, la colère et la quête du pouvoir absolu, les Seigneurs Sith — régis par la Règle des Deux — manipulent les conflits galactiques dans l'ombre pour renverser l'ordre établi.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section id="archives-sw" class="section-bloc">
+            <div class="entete-archives">
+                <div>
+                    <h2>Toutes les Archives Star Wars</h2>
+                    <p class="texte-secondaire">
+                        Filtrez par format, recherchez une planète, un personnage ou une époque, ou lancez une archive au hasard.
+                    </p>
+                </div>
+
+                <div class="barre-outils">
+                    <input
+                        type="search"
+                        id="recherche-sw"
+                        class="champ-recherche"
+                        placeholder="Rechercher (ex. Anakin, Coruscant, Mandalore, Andor, KOTOR...)"
+                        aria-label="Rechercher une archive Star Wars"
+                    >
+                    <button type="button" id="btn-aleatoire-sw" class="btn-aleatoire">
+                        🎲 Archive aléatoire
+                    </button>
+                    <span id="compteur-sw" class="compteur-sw">Chargement...</span>
+                </div>
+
+                <div class="filtres-rapides" id="filtres-sw">
+                    <button class="filtre-btn actif" data-filtre="tous">Tout l'univers</button>
+                    <button class="filtre-btn" data-filtre="films">Films (Saga & Spin-offs)</button>
+                    <button class="filtre-btn" data-filtre="series">Séries (Live & Animation)</button>
+                    <button class="filtre-btn" data-filtre="jeux">Jeux Vidéo</button>
+                </div>
+            </div>
+
+            <div id="grille-sw" class="grille-cartes"></div>
+        </section>
+    </main>
+
+    <footer class="pied-page">
+        <p>Archives Holocron — Il n'y a pas d'émotion, il y a la paix. La paix est un mensonge, il n'y a que la passion.</p>
+    </footer>
+
+    <script src="archives-sw.js"></script>
+</body>
+</html>
