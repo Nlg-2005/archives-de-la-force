@@ -245,6 +245,16 @@ svg.addEventListener("pointermove", (evenement) => {
 });
 window.addEventListener("pointerup", () => { glissement = null; });
 
+// Pincement deux doigts sur téléphone et double-clic sur ordinateur.
+const doigts = new Map();
+let distanceDoigts = 0;
+svg.addEventListener("pointerdown", (e) => { doigts.set(e.pointerId, e); if (doigts.size === 2) { const [a,b]=[...doigts.values()]; distanceDoigts = Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY); glissement = null; }});
+svg.addEventListener("pointermove", (e) => { if (!doigts.has(e.pointerId)) return; doigts.set(e.pointerId, e); if (doigts.size === 2) { const [a,b]=[...doigts.values()]; const d = Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY); if (distanceDoigts > 0) zoomer(distanceDoigts / d); distanceDoigts = d; }});
+const oublierDoigt = (e) => { doigts.delete(e.pointerId); distanceDoigts = 0; };
+svg.addEventListener("pointerup", oublierDoigt);
+svg.addEventListener("pointercancel", oublierDoigt);
+svg.addEventListener("dblclick", () => zoomer(0.6));
+
 afficherCarte();
 choisirPlanete("Coruscant", false);
 
