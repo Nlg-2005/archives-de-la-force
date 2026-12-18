@@ -15,3 +15,18 @@ if (menuSite) {
         boutonMenu.setAttribute("aria-label", ouvert ? "Fermer le menu" : "Ouvrir le menu");
     });
 }
+
+// Petite flèche qui suit le défilement pour revenir en haut / à la barre d'outils.
+const flecheHaut = document.createElement("button");
+flecheHaut.type = "button";
+flecheHaut.className = "fleche-haut";
+flecheHaut.textContent = "↑";
+flecheHaut.setAttribute("aria-label", "Revenir en haut de la page");
+document.body.appendChild(flecheHaut);
+window.addEventListener("scroll", () => {
+    flecheHaut.classList.toggle("visible", window.scrollY > 600);
+}, { passive: true });
+flecheHaut.addEventListener("click", () => {
+    const cible = document.querySelector(".barre-outils") || document.body;
+    cible.scrollIntoView({ behavior: "smooth", block: "start" });
+});

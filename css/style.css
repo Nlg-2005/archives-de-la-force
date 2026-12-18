@@ -2345,3 +2345,14 @@ body::before {
 @media (max-width: 900px) {
     .barre-outils, .barre-ancres { position: static !important; top: auto !important; }
 }
+
+/* Flèche retour en haut, suit le défilement */
+.fleche-haut {
+    position: fixed; right: 1rem; bottom: 1rem; z-index: 80;
+    width: 52px; height: 52px; border-radius: 50%;
+    background: #e10600; color: #fff; border: none;
+    font-size: 1.5rem; cursor: pointer;
+    opacity: 0; pointer-events: none; transition: opacity .25s;
+    box-shadow: 0 4px 16px rgba(0,0,0,.5);
+}
+.fleche-haut.visible { opacity: 1; pointer-events: auto; }
