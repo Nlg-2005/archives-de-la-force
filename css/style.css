@@ -2295,3 +2295,12 @@ h1, h2, .marque, .titre-planete, .titre-faction {
 @media (prefers-reduced-motion: reduce) {
     body::before { animation: none; }
 }
+
+/* Hologramme sans bandeau : lecture nette */
+body::after { display: none; animation: none; }
+body::before {
+    background:
+        repeating-linear-gradient(to bottom, rgba(255,80,60,.055) 0 1px, transparent 1px 4px, rgba(120,200,255,.035) 4px 5px, transparent 5px 9px),
+        radial-gradient(ellipse at 50% 0%, rgba(225,6,0,.10), transparent 55%);
+    opacity: .75;
+}
