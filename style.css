@@ -931,6 +931,23 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     font-size: 0.88rem;
 }
 
+.pied-codes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem 2.5rem;
+}
+
+.code-jedi {
+    color: #38bdf8;
+    text-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+}
+
+.code-sith {
+    color: #ff2a1f;
+    text-shadow: 0 0 12px rgba(225, 6, 0, 0.55);
+}
+
 .pied-note {
     margin-top: 0.5rem;
     font-size: 0.8rem;
