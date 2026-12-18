@@ -87,7 +87,15 @@ function afficherFaction(faction) {
             <h2>Ses soldats et combattants</h2>
             <div class="boutons-soldats" role="group" aria-label="Choisir un soldat">${soldats}</div>
             <div id="detail-soldat" class="detail-soldat"></div>
-        </section>`;
+            <div class="nav-fiche">
+                <button type="button" class="bouton-faction" id="soldat-precedent">← Soldat précédent</button>
+                <button type="button" class="bouton-faction" id="soldat-suivant">Soldat suivant →</button>
+            </div>
+        </section>
+        <div class="nav-fiche">
+            <button type="button" class="bouton-faction" id="faction-precedente">← Faction précédente</button>
+            <button type="button" class="bouton-faction" id="faction-suivante">Faction suivante →</button>
+        </div>`;
     const detail = document.getElementById("detail-soldat");
     const afficherSoldat = (index) => {
         const soldat = faction.soldats[index];
@@ -100,6 +108,22 @@ function afficherFaction(faction) {
     };
     document.querySelectorAll(".bouton-soldat").forEach((bouton) => {
         bouton.addEventListener("click", () => afficherSoldat(Number(bouton.dataset.index)));
+    });
+    let soldatActuel = 0;
+    const montrerSoldat = (index) => {
+        soldatActuel = (index + faction.soldats.length) % faction.soldats.length;
+        afficherSoldat(soldatActuel);
+    };
+    document.getElementById("soldat-precedent").addEventListener("click", () => montrerSoldat(soldatActuel - 1));
+    document.getElementById("soldat-suivant").addEventListener("click", () => montrerSoldat(soldatActuel + 1));
+    const indexFaction = factionsGalaxie.findIndex((f) => f.nom === faction.nom);
+    document.getElementById("faction-precedente").addEventListener("click", () => {
+        afficherFaction(factionsGalaxie[(indexFaction - 1 + factionsGalaxie.length) % factionsGalaxie.length]);
+        zoneFaction.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    document.getElementById("faction-suivante").addEventListener("click", () => {
+        afficherFaction(factionsGalaxie[(indexFaction + 1) % factionsGalaxie.length]);
+        zoneFaction.scrollIntoView({ behavior: "smooth", block: "start" });
     });
     afficherSoldat(0);
 }

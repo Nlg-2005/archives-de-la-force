@@ -2160,3 +2160,12 @@ body {
 }
 
 main { flex: 1; }
+
+/* Boutons précédent / suivant dans les fiches */
+.nav-fiche {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.4rem;
+    flex-wrap: wrap;
+}

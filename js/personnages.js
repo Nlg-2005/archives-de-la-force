@@ -57,8 +57,18 @@ function afficherFiche(nom) {
             <section class="section-planete"><h2>Présentation</h2><p>${p.presentation}</p></section>
             <section class="section-planete"><h2>Histoire</h2><p>${p.histoire}</p></section>
             <section class="section-planete"><h2>Arme et style</h2><p>${p.arme}</p></section>
+            <div class="nav-fiche">
+                <button type="button" class="bouton-faction" id="perso-precedent">← Précédent</button>
+                <button type="button" class="bouton-faction" id="perso-suivant">Suivant →</button>
+            </div>
             <span class="particules"></span>
         </div>`;
+    const visibles = personnagesVisibles();
+    const index = visibles.findIndex((x) => x.nom === nom);
+    const precedent = visibles[(index - 1 + visibles.length) % visibles.length];
+    const suivant = visibles[(index + 1) % visibles.length];
+    document.getElementById("perso-precedent").addEventListener("click", () => afficherFiche(precedent.nom));
+    document.getElementById("perso-suivant").addEventListener("click", () => afficherFiche(suivant.nom));
     fiche.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 

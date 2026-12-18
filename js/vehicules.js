@@ -42,8 +42,18 @@ function afficherFicheVeh(nom) {
             <section class="section-planete"><h2>Présentation</h2><p>${v.presentation}</p></section>
             <section class="section-planete"><h2>Histoire</h2><p>${v.histoire}</p></section>
             <section class="section-planete"><h2>Armement et capacités</h2><p>${v.arme}</p></section>
+            <div class="nav-fiche">
+                <button type="button" class="bouton-faction" id="veh-precedent">← Précédent</button>
+                <button type="button" class="bouton-faction" id="veh-suivant">Suivant →</button>
+            </div>
             <span class="particules"></span>
         </div>`;
+    const visibles = vehiculesVisibles();
+    const index = visibles.findIndex((x) => x.nom === nom);
+    const precedent = visibles[(index - 1 + visibles.length) % visibles.length];
+    const suivant = visibles[(index + 1) % visibles.length];
+    document.getElementById("veh-precedent").addEventListener("click", () => afficherFicheVeh(precedent.nom));
+    document.getElementById("veh-suivant").addEventListener("click", () => afficherFicheVeh(suivant.nom));
     ficheVeh.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 zoneFiltresVeh.querySelectorAll(".bouton-faction").forEach((bouton) => {
