@@ -262,7 +262,7 @@ function evenementCarte() {
             const dx = (Math.random() - 0.5) * 70, dy = (Math.random() - 0.5) * 70;
             html += `<line x1="${x + dx}" y1="${y + dy}" x2="${x - dx}" y2="${y - dy}" class="tir-bataille ${i % 2 ? "tir-bleu" : "tir-rouge"}" style="animation-delay:${(i * 0.22).toFixed(2)}s"/>`;
         }
-        html += `<circle cx="${x}" cy="${y}" r="16" class="explosion-bataille"/><text x="${x}" y="${y - 26}" text-anchor="middle" class="texte-bataille">BATAILLE</text>`;
+        html += `<circle cx="${x}" cy="${y}" r="16" class="explosion-bataille"/><text x="${x}" y="${y - 26}" text-anchor="middle" class="texte-bataille">⚔ BATAILLE — ${planete.nom}</text>`;
     } else if (type < 0.75) {
         // Comète qui traverse la galaxie.
         const y = 120 + Math.random() * 700;
@@ -271,7 +271,7 @@ function evenementCarte() {
         // Signal de détresse qui clignote sur une planète.
         const planete = planetes[Math.floor(Math.random() * planetes.length)];
         const [x, y] = positionPlanete(planete);
-        html += `<circle cx="${x}" cy="${y}" r="10" class="signal-detresse"/><circle cx="${x}" cy="${y}" r="20" class="signal-detresse signal-2"/><text x="${x}" y="${y - 30}" text-anchor="middle" class="texte-signal">SOS</text>`;
+        html += `<circle cx="${x}" cy="${y}" r="10" class="signal-detresse"/><circle cx="${x}" cy="${y}" r="20" class="signal-detresse signal-2"/><text x="${x}" y="${y - 30}" text-anchor="middle" class="texte-signal">SOS — ${planete.nom}</text>`;
     }
     const groupe = document.createElementNS("http://www.w3.org/2000/svg", "g");
     groupe.innerHTML = html;
