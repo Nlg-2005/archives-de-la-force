@@ -1097,7 +1097,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 .nom-planete {
     fill: #ffd9d4;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     paint-order: stroke;
     stroke: #050505;
