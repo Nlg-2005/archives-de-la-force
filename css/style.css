@@ -2356,3 +2356,18 @@ body::before {
     box-shadow: 0 4px 16px rgba(0,0,0,.5);
 }
 .fleche-haut.visible { opacity: 1; pointer-events: auto; }
+
+/* Bande hologramme : seulement sur la carte, en douceur */
+.carte-gauche::before {
+    height: 60px;
+    top: -60px;
+    background: linear-gradient(180deg, transparent, rgba(255, 42, 31, 0.05), rgba(255, 42, 31, 0.12), transparent);
+    animation-duration: 9s;
+}
+.cadre-image-faction::before {
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,0.07) 0 1px, transparent 1px 4px);
+    background-size: 100% 100%;
+    background-position: 0 0;
+    animation: none;
+}
+body::after { display: none; animation: none; }
