@@ -23,9 +23,13 @@ flecheHaut.className = "fleche-haut";
 flecheHaut.textContent = "↑";
 flecheHaut.setAttribute("aria-label", "Revenir en haut de la page");
 document.body.appendChild(flecheHaut);
-window.addEventListener("scroll", () => {
-    flecheHaut.classList.toggle("visible", window.scrollY > 600);
-}, { passive: true });
+function majFleche() {
+    const sectionArchives = document.getElementById("archives");
+    const seuil = sectionArchives ? sectionArchives.offsetTop : 600;
+    flecheHaut.classList.toggle("visible", window.scrollY > seuil);
+}
+window.addEventListener("scroll", majFleche, { passive: true });
+majFleche();
 flecheHaut.addEventListener("click", () => {
     const cible = document.querySelector(".barre-outils") || document.body;
     cible.scrollIntoView({ behavior: "smooth", block: "start" });
