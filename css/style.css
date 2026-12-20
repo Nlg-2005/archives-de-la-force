@@ -2879,3 +2879,66 @@ body::after { display: none; animation: none; }
   .etape-guerre.etape-surlignee { animation: none;
     box-shadow: 0 0 0 2px rgba(250,204,21,.8); }
 }
+
+/* ===== Guerre v14 : planetes sans chevauchement, anti-debordement, molette libre ===== */
+html, body { overflow-x: clip; }
+@supports not (overflow: clip) { html, body { overflow-x: hidden; } }
+html { scrollbar-width: thin; scrollbar-color: #7f1d1d #0b0b0d; }
+.page-jeux { width: min(1540px, calc(100% - 2rem)); max-width: 100%; margin-inline: auto; min-width: 0; }
+.page-jeux *, .page-jeux *::before, .page-jeux *::after { box-sizing: border-box; }
+.page-jeux .guerre, .page-jeux .guerre-grille, .page-jeux .guerre-grille > *,
+.page-jeux .panneau-guerre, .page-jeux .carte-guerre-cadre { min-width: 0; max-width: 100%; }
+.page-jeux .guerre-grille { grid-template-columns: minmax(0, 2.35fr) minmax(min(330px, 100%), .85fr); }
+.page-jeux .jeux-cartes { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
+.page-jeux .grille-factions-guerre { grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); }
+.page-jeux .etape-guerre { margin-inline: 0; padding-inline: 10px; }
+.page-jeux .rangee-boutons { flex-wrap: wrap; max-width: 100%; }
+.page-jeux button { max-width: 100%; }
+.page-jeux .journal-guerre, .page-jeux .historique-guerre, .page-jeux .panneau-guerre {
+  overflow-x: hidden; overflow-wrap: anywhere;
+  scrollbar-width: thin; scrollbar-color: #991b1b #0b0b0d; }
+.page-jeux .journal-guerre::-webkit-scrollbar, .page-jeux .historique-guerre::-webkit-scrollbar,
+.page-jeux .panneau-guerre::-webkit-scrollbar { width: 8px; height: 8px; }
+.page-jeux .journal-guerre::-webkit-scrollbar-track, .page-jeux .historique-guerre::-webkit-scrollbar-track,
+.page-jeux .panneau-guerre::-webkit-scrollbar-track { background: #0b0b0d; }
+.page-jeux .journal-guerre::-webkit-scrollbar-thumb, .page-jeux .historique-guerre::-webkit-scrollbar-thumb,
+.page-jeux .panneau-guerre::-webkit-scrollbar-thumb {
+  background: #7f1d1d; border-radius: 999px; border: 2px solid #0b0b0d; }
+.page-jeux .journal-guerre::-webkit-scrollbar-thumb:hover,
+.page-jeux .historique-guerre::-webkit-scrollbar-thumb:hover,
+.page-jeux .panneau-guerre::-webkit-scrollbar-thumb:hover { background: #e10600; }
+
+/* Bouton = zone tactile invisible 44px centree sur la vraie position ;
+   sphere plafonnee en zone dense, etiquette decalee avec ligne de rappel. */
+.planete-guerre { --echelle-etiquette: 1; width: 44px; height: 44px; min-width: 44px;
+  padding: 0; display: block; overflow: visible; z-index: 3; }
+.planete-guerre.ciblee { z-index: 25; }
+.planete-guerre.assiegee { z-index: 24; }
+.planete-guerre:hover, .planete-guerre:focus-visible { z-index: 30; }
+.sphere-planete { position: absolute; left: 50%; top: 50%;
+  width: calc(var(--taille-planete, 24px) + 8px); height: calc(var(--taille-planete, 24px) + 8px);
+  transform: translate(-50%, -50%); }
+.point-planete { width: var(--taille-planete, 24px); height: var(--taille-planete, 24px); }
+.rappel-etiquette { position: absolute; left: 50%; top: 50%; height: 1px;
+  width: calc(var(--rappel-longueur, 0px) * var(--echelle-etiquette));
+  background: linear-gradient(90deg, var(--couleur-planete, #71717a), rgba(255,255,255,.35));
+  opacity: .55; transform-origin: 0 50%;
+  transform: rotate(var(--rappel-angle, 0deg)); pointer-events: none; }
+.etiquette-planete { position: absolute; left: 50%; top: 50%; z-index: 4;
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  transform: translate(calc(-50% + var(--etiquette-x, 0px) * var(--echelle-etiquette)),
+                       calc(-50% + var(--etiquette-y, 34px) * var(--echelle-etiquette)));
+  pointer-events: none; }
+.planete-guerre .nom-planete, .planete-guerre .garnison-planete { transform: none; }
+@media (max-width: 820px) {
+  .page-jeux { width: calc(100% - 1rem); }
+  .page-jeux .guerre-grille { grid-template-columns: minmax(0, 1fr); }
+  .planete-guerre { --echelle-etiquette: .58; }
+  .sphere-planete { width: calc(var(--taille-planete, 24px) * .5 + 6px);
+    height: calc(var(--taille-planete, 24px) * .5 + 6px); }
+  .point-planete { width: calc(var(--taille-planete, 24px) * .5);
+    height: calc(var(--taille-planete, 24px) * .5); }
+  .planete-guerre .nom-planete { font-size: .58rem; padding: 0 3px; }
+  .planete-guerre .garnison-planete { font-size: .54rem; padding: 0 4px; }
+  .badge-heros { right: -13px; top: -8px; }
+}

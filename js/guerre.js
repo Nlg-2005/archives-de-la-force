@@ -216,29 +216,30 @@ FACTIONS.forEach(f => f.heros.forEach(h => { h.pouvoir = POUVOIRS[h.nom] || null
 // Positions = vraies coordonnees de l'onglet Carte galactique (planetes-data.js) :
 // grille A-U / 1-21, x = 6,2 + colonne x 4,38, y = 6,2 + ligne x 4,38 (en %),
 // decalages des planetes de meme case repris de la carte (Bespin, Kamino, Geonosis).
-// etiquette = decalage px du nom/garnison quand les planetes sont proches.
+// etiquette = decalage px (bureau) du centre de l'etiquette nom+garnison, directions
+// differentes dans les zones denses ; plafond = diametre max de la sphere (zones denses).
 const PLANETES = [
-  { nom:"Ahch-To", grille:"F-13", x:28.1, y:58.76, etiquette:[0,0], valeur:5, garnison:26, defense:1.1, terrain:"Îles océaniques", couleurs:["#bfe3ff","#2e7fb8","#0b2a4a"], desc:"Île du premier temple Jedi, au bout de la galaxie." },
-  { nom:"Alderaan", grille:"M-10", x:58.76, y:45.62, etiquette:[36,-20], valeur:13, garnison:52, defense:0.95, terrain:"Plaines et montagnes", couleurs:["#d9f7c4","#4caf6d","#123d24"], desc:"Monde de paix et de culture, cœur politique." },
-  { nom:"Exegol", grille:"F-7", x:28.1, y:32.48, etiquette:[0,0], valeur:10, garnison:68, defense:1.2, terrain:"Monde sombre des Sith", couleurs:["#8a7f9e","#3b3350","#070510"], desc:"Monde caché des Sith, dans les Régions Inconnues." },
-  { nom:"Jakku", grille:"I-13", x:41.24, y:58.76, etiquette:[0,-6], valeur:6, garnison:30, defense:0.9, terrain:"Désert d'épaves", couleurs:["#fff3cf","#d9b878","#6e5226"], desc:"Cimetière de vaisseaux dans le désert." },
-  { nom:"Mandalore", grille:"O-7", x:67.52, y:32.48, etiquette:[0,0], valeur:12, garnison:64, defense:1.15, terrain:"Dômes et déserts de verre", couleurs:["#e8eef4","#8fa3b8","#2c3a48"], desc:"Monde des guerriers au beskar." },
-  { nom:"Coruscant", grille:"L-9", x:54.38, y:41.24, etiquette:[-40,-8], valeur:18, garnison:88, defense:1.1, terrain:"Ville-planète", couleurs:["#ffe9b8","#c98f3d","#4a2c10"], desc:"Capitale galactique, ville-planète." },
-  { nom:"Corellia", grille:"M-11", x:58.76, y:50.0, etiquette:[38,16], valeur:14, garnison:55, defense:1.0, terrain:"Chantiers navals", couleurs:["#cfe8ff","#5b8fc9","#1c3550"], desc:"Chantiers navals légendaires, patrie des contrebandiers." },
-  { nom:"Felucia", grille:"R-6", x:80.66, y:28.1, etiquette:[0,0], valeur:8, garnison:44, defense:1.15, terrain:"Jungle fongique", couleurs:["#ffd7f2","#7c4dbd","#241040"], desc:"Jungle fongique où les armées se perdent." },
-  { nom:"Takodana", grille:"J-16", x:45.62, y:71.9, etiquette:[30,20], valeur:8, garnison:40, defense:1.05, terrain:"Forêts et lac de Maz Kanata", couleurs:["#e4ffd2","#5da85c","#173d1c"], desc:"Château de Maz Kanata, carrefour de contrebandiers et de voyageurs." },
-  { nom:"Bespin", grille:"K-18", x:52.4, y:78.46, etiquette:[34,-22], valeur:12, garnison:46, defense:0.95, terrain:"Cité des nuages", couleurs:["#ffe3c2","#e08a4c","#5c2f12"], desc:"Cité des nuages et gaz tibanna." },
-  { nom:"Endor", grille:"H-16", x:36.86, y:71.9, etiquette:[-32,12], valeur:7, garnison:36, defense:1.1, terrain:"Forêt géante", couleurs:["#d8ffc8","#3f9e4d","#0f3318"], desc:"Lune forestière des Ewoks." },
-  { nom:"Kamino", grille:"S-15", x:88.04, y:70.12, etiquette:[26,24], valeur:13, garnison:58, defense:1.0, terrain:"Océan et tempêtes", couleurs:["#c9f2ff","#2f7fd0","#0a2c52"], desc:"Usines de clones sur l'océan." },
-  { nom:"Kashyyyk", grille:"P-9", x:71.9, y:41.24, etiquette:[0,6], valeur:11, garnison:54, defense:1.12, terrain:"Forêts d'arbres géants", couleurs:["#e6ffd0","#57a639","#173d0e"], desc:"Forêts géantes des Wookiees." },
-  { nom:"Scarif", grille:"S-15", x:85.04, y:67.52, etiquette:[-38,-20], valeur:11, garnison:50, defense:1.05, terrain:"Archipel tropical fortifié", couleurs:["#d2fff4","#2bb3a3","#0b3d3a"], desc:"Archives impériales sur un monde tropical fortifié." },
-  { nom:"Utapau", grille:"N-19", x:63.14, y:85.04, etiquette:[36,18], valeur:9, garnison:47, defense:1.08, terrain:"Gouffres-cités", couleurs:["#ffe8c9","#c98a52","#4d2c12"], desc:"Cités creusées dans des gouffres géants." },
-  { nom:"Geonosis", grille:"R-16", x:83.46, y:69.9, etiquette:[38,-18], valeur:12, garnison:60, defense:1.05, terrain:"Désert rocheux et catacombes", couleurs:["#ffd9b0","#c96a35","#4a1e08"], desc:"Usines de droïdes dans les catacombes." },
-  { nom:"Naboo", grille:"O-17", x:67.52, y:76.28, etiquette:[-8,-26], valeur:10, garnison:44, defense:0.95, terrain:"Lacs et prairies", couleurs:["#d6ffe0","#43b581","#0e3d2c"], desc:"Monde verdoyant des Gungans et de Theed." },
-  { nom:"Hoth", grille:"K-18", x:50.0, y:80.66, etiquette:[-34,18], valeur:6, garnison:38, defense:1.18, terrain:"Glace et blizzards", couleurs:["#ffffff","#bcd9ea","#5b7d94"], desc:"Monde de glace, base cachée parfaite." },
-  { nom:"Tatooine", grille:"R-16", x:80.66, y:71.9, etiquette:[-36,20], valeur:7, garnison:34, defense:0.9, terrain:"Désert aux deux soleils", couleurs:["#ffedb8","#e0aa54","#6b4214"], desc:"Désert de la Bordure Extérieure, repère de contrebandiers." },
-  { nom:"Mustafar", grille:"L-19", x:54.38, y:85.04, etiquette:[-36,20], valeur:9, garnison:49, defense:1.12, terrain:"Lave et cendres", couleurs:["#ffd2a1","#d63c14","#2b0500"], desc:"Planète de lave, forteresse sombre." },
-  { nom:"Dagobah", grille:"M-19", x:58.76, y:85.04, etiquette:[2,28], valeur:5, garnison:27, defense:1.15, terrain:"Marais brumeux", couleurs:["#e2f7c8","#6d9e4f","#1e3312"], desc:"Marais brumeux, fort dans la Force." }
+  { nom:"Ahch-To", grille:"F-13", x:28.1, y:58.76, etiquette:[33,6], plafond:38, valeur:5, garnison:26, defense:1.1, terrain:"Îles océaniques", couleurs:["#bfe3ff","#2e7fb8","#0b2a4a"], desc:"Île du premier temple Jedi, au bout de la galaxie." },
+  { nom:"Alderaan", grille:"M-10", x:58.76, y:45.62, etiquette:[33,6], plafond:27, valeur:13, garnison:52, defense:0.95, terrain:"Plaines et montagnes", couleurs:["#d9f7c4","#4caf6d","#123d24"], desc:"Monde de paix et de culture, cœur politique." },
+  { nom:"Exegol", grille:"F-7", x:28.1, y:32.48, etiquette:[33,6], plafond:42, valeur:10, garnison:68, defense:1.2, terrain:"Monde sombre des Sith", couleurs:["#8a7f9e","#3b3350","#070510"], desc:"Monde caché des Sith, dans les Régions Inconnues." },
+  { nom:"Jakku", grille:"I-13", x:41.24, y:58.76, etiquette:[33,6], plafond:34, valeur:6, garnison:30, defense:0.9, terrain:"Désert d'épaves", couleurs:["#fff3cf","#d9b878","#6e5226"], desc:"Cimetière de vaisseaux dans le désert." },
+  { nom:"Mandalore", grille:"O-7", x:67.52, y:32.48, etiquette:[33,6], plafond:40, valeur:12, garnison:64, defense:1.15, terrain:"Dômes et déserts de verre", couleurs:["#e8eef4","#8fa3b8","#2c3a48"], desc:"Monde des guerriers au beskar." },
+  { nom:"Coruscant", grille:"L-9", x:54.38, y:41.24, etiquette:[-33,6], plafond:27, valeur:18, garnison:88, defense:1.1, terrain:"Ville-planète", couleurs:["#ffe9b8","#c98f3d","#4a2c10"], desc:"Capitale galactique, ville-planète." },
+  { nom:"Corellia", grille:"M-11", x:58.76, y:50.0, etiquette:[0,34], plafond:27, valeur:14, garnison:55, defense:1.0, terrain:"Chantiers navals", couleurs:["#cfe8ff","#5b8fc9","#1c3550"], desc:"Chantiers navals légendaires, patrie des contrebandiers." },
+  { nom:"Felucia", grille:"R-6", x:80.66, y:28.1, etiquette:[33,6], plafond:38, valeur:8, garnison:44, defense:1.15, terrain:"Jungle fongique", couleurs:["#ffd7f2","#7c4dbd","#241040"], desc:"Jungle fongique où les armées se perdent." },
+  { nom:"Takodana", grille:"J-16", x:45.62, y:71.9, etiquette:[33,6], plafond:29, valeur:8, garnison:40, defense:1.05, terrain:"Forêts et lac de Maz Kanata", couleurs:["#e4ffd2","#5da85c","#173d1c"], desc:"Château de Maz Kanata, carrefour de contrebandiers et de voyageurs." },
+  { nom:"Bespin", grille:"K-18", x:52.4, y:78.46, etiquette:[6,33], plafond:24, valeur:12, garnison:46, defense:0.95, terrain:"Cité des nuages", couleurs:["#ffe3c2","#e08a4c","#5c2f12"], desc:"Cité des nuages et gaz tibanna." },
+  { nom:"Endor", grille:"H-16", x:36.86, y:71.9, etiquette:[-33,6], plafond:34, valeur:7, garnison:36, defense:1.1, terrain:"Forêt géante", couleurs:["#d8ffc8","#3f9e4d","#0f3318"], desc:"Lune forestière des Ewoks." },
+  { nom:"Kamino", grille:"S-15", x:88.04, y:70.12, etiquette:[33,6], plafond:22, valeur:13, garnison:58, defense:1.0, terrain:"Océan et tempêtes", couleurs:["#c9f2ff","#2f7fd0","#0a2c52"], desc:"Usines de clones sur l'océan." },
+  { nom:"Kashyyyk", grille:"P-9", x:71.9, y:41.24, etiquette:[33,6], plafond:36, valeur:11, garnison:54, defense:1.12, terrain:"Forêts d'arbres géants", couleurs:["#e6ffd0","#57a639","#173d0e"], desc:"Forêts géantes des Wookiees." },
+  { nom:"Scarif", grille:"S-15", x:85.04, y:67.52, etiquette:[0,-34], plafond:22, valeur:11, garnison:50, defense:1.05, terrain:"Archipel tropical fortifié", couleurs:["#d2fff4","#2bb3a3","#0b3d3a"], desc:"Archives impériales sur un monde tropical fortifié." },
+  { nom:"Utapau", grille:"N-19", x:63.14, y:85.04, etiquette:[13,48], plafond:29, valeur:9, garnison:47, defense:1.08, terrain:"Gouffres-cités", couleurs:["#ffe8c9","#c98a52","#4d2c12"], desc:"Cités creusées dans des gouffres géants." },
+  { nom:"Geonosis", grille:"R-16", x:83.46, y:69.9, etiquette:[-29,17], plafond:22, valeur:12, garnison:60, defense:1.05, terrain:"Désert rocheux et catacombes", couleurs:["#ffd9b0","#c96a35","#4a1e08"], desc:"Usines de droïdes dans les catacombes." },
+  { nom:"Naboo", grille:"O-17", x:67.52, y:76.28, etiquette:[-6,-33], plafond:32, valeur:10, garnison:44, defense:0.95, terrain:"Lacs et prairies", couleurs:["#d6ffe0","#43b581","#0e3d2c"], desc:"Monde verdoyant des Gungans et de Theed." },
+  { nom:"Hoth", grille:"K-18", x:50.0, y:80.66, etiquette:[-57,10], plafond:24, valeur:6, garnison:38, defense:1.18, terrain:"Glace et blizzards", couleurs:["#ffffff","#bcd9ea","#5b7d94"], desc:"Monde de glace, base cachée parfaite." },
+  { nom:"Tatooine", grille:"R-16", x:80.66, y:71.9, etiquette:[11,65], plafond:25, valeur:7, garnison:34, defense:0.9, terrain:"Désert aux deux soleils", couleurs:["#ffedb8","#e0aa54","#6b4214"], desc:"Désert de la Bordure Extérieure, repère de contrebandiers." },
+  { nom:"Mustafar", grille:"L-19", x:54.38, y:85.04, etiquette:[-13,48], plafond:29, valeur:9, garnison:49, defense:1.12, terrain:"Lave et cendres", couleurs:["#ffd2a1","#d63c14","#2b0500"], desc:"Planète de lave, forteresse sombre." },
+  { nom:"Dagobah", grille:"M-19", x:58.76, y:85.04, etiquette:[41,-11], plafond:29, valeur:5, garnison:27, defense:1.15, terrain:"Marais brumeux", couleurs:["#e2f7c8","#6d9e4f","#1e3312"], desc:"Marais brumeux, fort dans la Force." }
 ];
 const OBJECTIF_PLANETES = 16;
 
@@ -969,6 +970,7 @@ function brancherZoomGuerre() {
   if (moins) moins.addEventListener("click", () => zoomerGuerre(1 / 1.35));
   if (reset) reset.addEventListener("click", recentrerGuerre);
   carte.addEventListener("wheel", e => {
+    if (!e.ctrlKey) return; // molette normale = defilement libre de la page
     e.preventDefault();
     const rect = carte.getBoundingClientRect();
     zoomerGuerre(e.deltaY < 0 ? 1.16 : 1 / 1.16, e.clientX - rect.left, e.clientY - rect.top);
@@ -1092,7 +1094,7 @@ function fondGuerreSVG() {
     const menace = menacePlanete(p);
     const herosDef = herosDefenseurDe(p);
     const capitale = p.capitaleJoueur || p.capitaleEnnemi;
-    const taille = Math.round(Math.min(52, Math.max(28, 24 + p.garnisonActuelle / 4.5 + (capitale ? 7 : 0))));
+    const taille = Math.round(Math.min(p.plafond || 44, Math.max(26, 22 + p.garnisonActuelle / 4.5 + (capitale ? 5 : 0))));
     b.className = "planete-guerre proprietaire-" + p.proprietaire + (cible === p ? " ciblee" : "")
       + (capitale ? " capitale" : "") + (p.assiegee ? " assiegee" : "");
     b.style.left = p.x + "%"; b.style.top = p.y + "%";
@@ -1101,17 +1103,20 @@ function fondGuerreSVG() {
     b.style.setProperty("--planete-base", p.couleurs[1]);
     b.style.setProperty("--planete-sombre", p.couleurs[2]);
     b.style.setProperty("--taille-planete", taille + "px");
-    const [ex, ey] = p.etiquette || [0, 0];
+    const [ex, ey] = p.etiquette || [0, 34];
     b.style.setProperty("--etiquette-x", ex + "px");
     b.style.setProperty("--etiquette-y", ey + "px");
+    b.style.setProperty("--rappel-longueur", Math.max(0, Math.hypot(ex, ey) - taille / 2 - 4) + "px");
+    b.style.setProperty("--rappel-angle", (Math.atan2(ey, ex) * 180 / Math.PI) + "deg");
     const pointsMenace = "●".repeat(menace.niveau) + "○".repeat(4 - menace.niveau);
     b.innerHTML =
       `<span class="sphere-planete"><span class="anneau-camp"></span><span class="point-planete"></span>` +
       (capitale ? `<span class="couronne-capitale" aria-hidden="true">★</span>` : "") +
       (herosDef ? `<span class="badge-heros" title="${herosDef.nom} défend ${p.nom}">⚔${initiales(herosDef.nom)}</span>` : "") +
       (p.assiegee ? `<span class="badge-siege">ASSIÉGÉE</span>` : "") +
-      `</span><span class="nom-planete">${p.nom}</span>` +
-      `<span class="garnison-planete">${entier(p.garnisonActuelle)} <span class="menace menace-${menace.niveau}" title="Menace ${menace.nom}">${pointsMenace}</span></span>` +
+      `</span><span class="rappel-etiquette" aria-hidden="true"></span>` +
+      `<span class="etiquette-planete"><span class="nom-planete">${p.nom}</span>` +
+      `<span class="garnison-planete">${entier(p.garnisonActuelle)} <span class="menace menace-${menace.niveau}" title="Menace ${menace.nom}">${pointsMenace}</span></span></span>` +
       `<span class="infobulle-planete${p.y < 26 ? " infobulle-bas" : ""}${p.x < 20 ? " infobulle-gauche" : ""}${p.x > 80 ? " infobulle-droite" : ""}">` +
       `<strong>${p.nom}</strong>${capitale ? " ★ capitale" : ""} · grille ${p.grille}<br>${campNom}<br>` +
       `Garnison ${entier(p.garnisonActuelle)} · menace ${menace.nom}<br>` +
