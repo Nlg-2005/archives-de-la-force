@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css?v=16">
+    <link rel="stylesheet" href="../css/style.css?v=17">
 </head>
 <body>
     <header class="barre-haut">
@@ -44,18 +44,30 @@
         <section id="guerre" class="guerre">
             <h2 class="titre-guerre">Guerre Galactique</h2>
             <div id="ecran-choix">
-                <div id="reprise-partie" class="reprise-partie" hidden></div>
-                <p class="intro-choix-guerre">Commandant, la galaxie est à prendre. Choisis le mode, ta faction et celle d'en face : aucun duel n'est imposé, et le briefing te racontera l'histoire alternative de ton duel.</p>
-                <h3>1. Mode de jeu</h3>
-                <div id="choix-mode" class="rangee-boutons" role="group" aria-label="Mode de jeu"></div>
-                <h3>2. Faction du Joueur 1</h3>
-                <div id="grille-factions" class="grille-factions-guerre"></div>
-                <h3 id="titre-faction-ennemie">3. Choisis la faction ennemie (aucun duel imposé)</h3>
-                <p id="note-miroir" class="note-miroir"></p>
-                <div id="grille-factions-ennemie" class="grille-factions-guerre"></div>
-                <h3>4. Difficulté (solo contre l'IA)</h3>
-                <div id="choix-difficulte" class="rangee-boutons" role="group" aria-label="Difficulté"></div>
-                <button type="button" id="bouton-commencer" class="bouton-guerre bouton-grand" disabled>Commencer la guerre</button>
+                <div id="menu-modes" class="menu-modes-guerre">
+                    <p class="menu-modes-kicker">Nouvelle campagne</p>
+                    <h3>Comment veux-tu jouer ?</h3>
+                    <p class="intro-choix-guerre">Commandant, la galaxie est à prendre. Choisis d'abord ton mode de jeu : seul contre l'ordinateur, ou à deux sur le même écran. Tu choisiras ensuite les deux factions, sans duel imposé.</p>
+                    <div id="reprise-partie" class="reprise-partie" hidden></div>
+                    <div id="choix-mode" class="grille-modes-guerre" role="group" aria-label="Choisir le mode de jeu"></div>
+                    <p class="menu-modes-note">Dans les deux modes : 9 factions, tous les duels possibles, héros des films, flottes qui mettent 1 à 3 tours à arriver et briefing « Et si… ? » avant la guerre.</p>
+                </div>
+                <div id="etape-factions" hidden>
+                    <div class="barre-etape-guerre">
+                        <button type="button" id="bouton-retour-modes" class="bouton-guerre bouton-secondaire">← Retour au menu des modes</button>
+                        <p id="resume-mode" class="resume-mode-guerre" aria-live="polite"></p>
+                    </div>
+                    <h3>1. Faction du Joueur 1</h3>
+                    <div id="grille-factions" class="grille-factions-guerre"></div>
+                    <h3 id="titre-faction-ennemie">2. Choisis la faction ennemie (aucun duel imposé)</h3>
+                    <p id="note-miroir" class="note-miroir"></p>
+                    <div id="grille-factions-ennemie" class="grille-factions-guerre"></div>
+                    <div id="etape-difficulte">
+                        <h3>3. Difficulté</h3>
+                        <div id="choix-difficulte" class="rangee-boutons" role="group" aria-label="Difficulté"></div>
+                    </div>
+                    <button type="button" id="bouton-commencer" class="bouton-guerre bouton-grand" disabled>Commencer la guerre</button>
+                </div>
             </div>
 
             <div id="ecran-regles" class="ecran-regles" hidden>
@@ -139,6 +151,7 @@
                 </div>
                 <button type="button" id="bouton-a-la-guerre" class="bouton-guerre bouton-grand">À la guerre</button>
                 <button type="button" id="bouton-retour-choix" class="bouton-guerre bouton-secondaire">Retour au choix de faction</button>
+                <button type="button" id="bouton-retour-modes-regles" class="bouton-guerre bouton-secondaire">Retour au menu des modes</button>
             </div>
             <div id="ecran-guerre" hidden>
                 <div class="barre-actions-guerre">
@@ -200,7 +213,7 @@
         </div>
         <p>Projet de fan, non affilié à Lucasfilm, Disney ou Star Wars.</p>
     </footer>
-    <script src="../js/guerre.js?v=9"></script>
+    <script src="../js/guerre.js?v=10"></script>
     <script src="../js/menu.js?v=7"></script>
 </body>
 </html>

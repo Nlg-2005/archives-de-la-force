@@ -318,6 +318,7 @@ let etat = null;
 let factionChoisie = null;
 let factionEnnemieChoisie = null;
 let modeChoisi = "solo";
+let etapeChoix = "modes";
 let difficulteChoisie = DIFFICULTES[1];
 let cible = null, tactiqueChoisie = TACTIQUES[0], deploiementChoisi = DEPLOIEMENTS[1];
 let herosChoisi = null;
@@ -375,23 +376,51 @@ function carteFactionHTML(f) {
       <span class="forces">Tactique spéciale : ${f.speciale.nom} — ${f.speciale.desc} (${f.speciale.cout} crédits)</span>
       <span class="stats-faction"><span>◈ ${f.credits} crédits</span><span>Flotte ${f.flotte}</span><span>Moral ${f.moral}%</span></span>`;
 }
+function afficherMenuModes(defiler) {
+  etapeChoix = "modes";
+  const menu = $("menu-modes"), etape = $("etape-factions");
+  if (menu) menu.hidden = false;
+  if (etape) etape.hidden = true;
+  afficherFactions();
+  afficherReprise();
+  if (defiler && menu) menu.scrollIntoView({ behavior:"smooth", block:"start" });
+}
+function afficherChoixFactions(defiler) {
+  etapeChoix = "factions";
+  const menu = $("menu-modes"), etape = $("etape-factions");
+  if (menu) menu.hidden = true;
+  if (etape) etape.hidden = false;
+  afficherFactions();
+  if (defiler && etape) etape.scrollIntoView({ behavior:"smooth", block:"start" });
+}
 function afficherFactions() {
   const modeZone = $("choix-mode");
   if (modeZone) {
     modeZone.innerHTML = "";
-    [["solo","Solo","Contre l'IA : choisis ta faction, celle d'en face et la difficulté."],
-     ["duo","À deux joueurs","Même écran, chacun son tour, sans IA. Un écran de passage sépare vos tours."]].forEach(([id,nom,desc]) => {
+    [["solo","👤","Solo — contre l'IA","Tu commandes ton camp, l'ordinateur commande l'autre.",
+      "Choisis ta faction, celle d'en face et la difficulté (Facile, Normal ou Difficile). L'IA contre-attaque entre tes tours et lance ses flottes, qui mettent elles aussi 1 à 3 tours à arriver.",
+      "Jouer en solo →"],
+     ["duo","👥","À deux joueurs — même écran","Deux commandants, un seul écran, chacun son tour.",
+      "Le Joueur 1 et le Joueur 2 choisissent chacun leur faction, avec leurs propres crédits, flotte, moral et héros. Aucune IA, aucune difficulté : un écran de passage cache la carte entre vos tours.",
+      "Jouer à deux →"]].forEach(([id,icone,nom,accroche,desc,action]) => {
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "bouton-choix bouton-difficulte" + (modeChoisi === id ? " choisi" : "");
-      b.innerHTML = `<strong>${nom}</strong><span>${desc}</span>`;
-      b.addEventListener("click", () => { modeChoisi = id; afficherFactions(); });
+      b.className = "carte-mode-guerre carte-mode-" + id + (modeChoisi === id ? " choisi" : "");
+      b.setAttribute("aria-pressed", modeChoisi === id ? "true" : "false");
+      b.innerHTML = `<span class="icone-mode-guerre" aria-hidden="true">${icone}</span><strong>${nom}</strong><span class="accroche-mode-guerre">${accroche}</span><span>${desc}</span><span class="action-mode-guerre">${action}</span>`;
+      b.addEventListener("click", () => { modeChoisi = id; afficherChoixFactions(true); });
       modeZone.appendChild(b);
     });
   }
   const titreEnnemi = $("titre-faction-ennemie");
   if (titreEnnemi) titreEnnemi.textContent = modeChoisi === "duo"
-    ? "3. Faction du Joueur 2" : "3. Choisis la faction ennemie (aucun duel imposé)";
+    ? "2. Faction du Joueur 2" : "2. Choisis la faction ennemie (aucun duel imposé)";
+  const resume = $("resume-mode");
+  if (resume) resume.innerHTML = modeChoisi === "duo"
+    ? "<strong>Mode choisi : À deux joueurs</strong> — même écran, chacun son tour, sans IA."
+    : "<strong>Mode choisi : Solo</strong> — contre l'IA, avec choix de la difficulté.";
+  const etapeDiff = $("etape-difficulte");
+  if (etapeDiff) etapeDiff.hidden = modeChoisi === "duo";
   const remplir = (idGrille, choisie, choisir) => {
     const grille = $(idGrille);
     if (!grille) return;
@@ -1662,7 +1691,16 @@ if (typeof document !== "undefined") {
     $("ecran-regles").hidden = true;
     $("ecran-guerre").hidden = true;
     $("ecran-choix").hidden = false;
-    afficherFactions(); afficherReprise();
+    afficherChoixFactions(true);
+  });
+  const boutonRetourModes = $("bouton-retour-modes");
+  if (boutonRetourModes) boutonRetourModes.addEventListener("click", () => afficherMenuModes(true));
+  const boutonRetourModesRegles = $("bouton-retour-modes-regles");
+  if (boutonRetourModesRegles) boutonRetourModesRegles.addEventListener("click", () => {
+    $("ecran-regles").hidden = true;
+    $("ecran-guerre").hidden = true;
+    $("ecran-choix").hidden = false;
+    afficherMenuModes(true);
   });
   $("bouton-regles").addEventListener("click", () => { if (!enBataille) afficherRegles(true); });
   $("bouton-nouvelle-guerre").addEventListener("click", () => {
@@ -1673,8 +1711,7 @@ if (typeof document !== "undefined") {
     $("ecran-fin").hidden = true;
     const passage = $("ecran-passage"); if (passage) passage.hidden = true;
     $("ecran-choix").hidden = false;
-    afficherFactions(); afficherReprise();
-    $("ecran-choix").scrollIntoView({ behavior:"smooth", block:"start" });
+    afficherMenuModes(true);
   });
   $("bouton-attaquer").addEventListener("click", async () => {
     if (!cible || enBataille) return;
@@ -1715,10 +1752,9 @@ if (typeof document !== "undefined") {
     $("ecran-regles").hidden = true;
     $("ecran-fin").hidden = true;
     $("ecran-choix").hidden = false;
-    afficherFactions(); afficherReprise();
+    afficherMenuModes(true);
   });
-  afficherFactions();
-  afficherReprise();
+  afficherMenuModes(false);
 }
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { FACTIONS, PLANETES, TACTIQUES, DEPLOIEMENTS, DIFFICULTES,
