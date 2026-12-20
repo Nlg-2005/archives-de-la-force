@@ -971,9 +971,20 @@ function brancherZoomGuerre() {
   const carte = $("carte-guerre"); if (!carte || carte.dataset.zoomBranche) return;
   carte.dataset.zoomBranche = "1";
   const plus = $("zoom-guerre-plus"), moins = $("zoom-guerre-moins"), reset = $("zoom-guerre-reset");
+  const plein = $("zoom-guerre-plein");
   if (plus) plus.addEventListener("click", () => zoomerGuerre(1.35));
   if (moins) moins.addEventListener("click", () => zoomerGuerre(1 / 1.35));
   if (reset) reset.addEventListener("click", recentrerGuerre);
+  if (plein) plein.addEventListener("click", () => {
+    const cadre = carte.closest(".carte-guerre-cadre") || carte;
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else if (cadre.requestFullscreen) cadre.requestFullscreen().catch(() => {});
+  });
+  document.addEventListener("fullscreenchange", () => {
+    if (plein) plein.textContent = document.fullscreenElement ? "⛶ Quitter" : "⛶ Plein écran";
+    // La taille change : on replace etiquettes/badges a la nouvelle echelle.
+    requestAnimationFrame(() => { try { if (etat && !etat.fini) afficherTout(); } catch (e) {} appliquerVueGuerre(); });
+  });
   carte.addEventListener("wheel", e => {
     if (!e.ctrlKey) return; // molette normale = defilement libre de la page
     e.preventDefault();
