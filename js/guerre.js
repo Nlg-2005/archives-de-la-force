@@ -1,7 +1,7 @@
 // Guerre Galactique : campagne militaire tour par tour.
 // Couleurs par camp, heros, trajets de flotte visibles, batailles probabilistes.
 const FACTIONS = [
-  { id:"republique", nom:"République galactique", couleur:"#38bdf8", capitale:"Coruscant", base:"Coruscant", depart:["Coruscant","Alderaan","Corellia"], reserves:["Naboo","Kamino","Bespin","Takodana"], rival:"separatistes",
+  { id:"republique", nom:"République galactique", couleur:"#38bdf8", capitale:"Coruscant", base:"Coruscant", depart:["Coruscant","Alderaan","Corellia"], reserves:["Naboo","Kamino","Kashyyyk","Utapau"], rival:"separatistes",
     desc:"La grande armée clone, menée par les Jedi. Équilibrée, disciplinée, immense.",
     unites:["croiseurs Venator","chasseurs ARC-170","soldats clones de la 501e","canonnières LAAT","généraux Jedi"],
     heros:[
@@ -14,7 +14,7 @@ const FACTIONS = [
     ],
     puissance:1.0, nombre:1.1, moral:75, credits:70, flotte:105,
     speciale:{ nom:"Charge Jedi", desc:"Les Jedi mènent l'assaut au sol : gros bonus au débarquement.", bonus:1.32, cout:10 } },
-  { id:"separatistes", nom:"Séparatistes", couleur:"#a78bfa", capitale:"Geonosis", base:"Geonosis", depart:["Geonosis","Mustafar","Utapau"], reserves:["Kamino","Felucia","Bespin","Tatooine"], rival:"republique",
+  { id:"separatistes", nom:"Séparatistes", couleur:"#a78bfa", capitale:"Geonosis", base:"Geonosis", depart:["Geonosis","Mustafar","Utapau"], reserves:["Felucia","Naboo","Kashyyyk","Tatooine"], rival:"republique",
     desc:"Des milliards de droïdes de combat. Faibles un par un, écrasants en masse.",
     unites:["frégates Munificent","chasseurs vautours","droïdes B1 en vagues","super droïdes B2","chars AAT"],
     heros:[
@@ -40,7 +40,7 @@ const FACTIONS = [
     ],
     puissance:1.18, nombre:1.05, moral:80, credits:75, flotte:118,
     speciale:{ nom:"Bombardement orbital", desc:"Les destroyers rasent les défenses depuis l'orbite.", bonus:1.38, cout:15 } },
-  { id:"rebelles", nom:"Alliance rebelle", couleur:"#fb923c", capitale:"Hoth", base:"Hoth", depart:["Hoth","Endor","Dagobah"], reserves:["Bespin","Tatooine","Takodana","Scarif"], rival:"empire",
+  { id:"rebelles", nom:"Alliance rebelle", couleur:"#fb923c", capitale:"Hoth", base:"Hoth", depart:["Hoth","Endor","Alderaan"], reserves:["Dagobah","Bespin","Tatooine","Kashyyyk"], rival:"empire",
     desc:"Petite, mobile, insaisissable. Des X-wing, des héros, et l'espoir comme arme.",
     unites:["croiseurs Mon Calamari","X-wing","commandos rebelles","Y-wing","snowspeeders"],
     heros:[
@@ -57,7 +57,7 @@ const FACTIONS = [
     ],
     puissance:1.02, nombre:0.9, moral:90, credits:55, flotte:80,
     speciale:{ nom:"Frappe éclair", desc:"Attaque surprise puis repli : très efficace, peu de pertes.", bonus:1.3, cout:5 } },
-  { id:"nouvelle-republique", nom:"Nouvelle République", couleur:"#4ade80", capitale:"Coruscant", base:"Coruscant", depart:["Coruscant","Alderaan","Naboo"], reserves:["Corellia","Bespin","Takodana","Kashyyyk"], rival:"premier-ordre",
+  { id:"nouvelle-republique", nom:"Nouvelle République", couleur:"#4ade80", capitale:"Coruscant", base:"Coruscant", depart:["Coruscant","Naboo","Corellia"], reserves:["Kashyyyk","Jakku","Endor","Bespin"], rival:"premier-ordre",
     desc:"L'héritière de la Rébellion, devenue un État : flotte régulière et pilotes d'élite.",
     unites:["croiseurs de la Nouvelle République","X-wing T-70","soldats de la République","frégates Nebulon","escadrons de chasse"],
     heros:[
@@ -72,7 +72,7 @@ const FACTIONS = [
     ],
     puissance:1.05, nombre:1.0, moral:78, credits:70, flotte:98,
     speciale:{ nom:"Escadron d'élite", desc:"Les meilleurs pilotes de la galaxie ouvrent la voie.", bonus:1.3, cout:10 } },
-  { id:"premier-ordre", nom:"Premier Ordre", couleur:"#ff2d78", capitale:"Exegol", base:"Exegol", depart:["Exegol","Jakku","Kamino"], reserves:["Felucia","Mandalore","Bespin","Geonosis"], rival:"resistance",
+  { id:"premier-ordre", nom:"Premier Ordre", couleur:"#ff2d78", capitale:"Exegol", base:"Exegol", depart:["Exegol","Jakku","Takodana"], reserves:["Mustafar","Endor","Scarif","Bespin"], rival:"resistance",
     desc:"L'héritier fanatique de l'Empire : stormtroopers conditionnés dès l'enfance.",
     unites:["destroyers de classe Resurgent","chasseurs TIE/fo","stormtroopers du Premier Ordre","marcheurs AT-M6","dreadnoughts"],
     heros:[
@@ -84,7 +84,7 @@ const FACTIONS = [
     ],
     puissance:1.2, nombre:1.0, moral:85, credits:65, flotte:103,
     speciale:{ nom:"Terreur absolue", desc:"La peur brise le moral ennemi avant le premier tir.", bonus:1.33, cout:10 } },
-  { id:"resistance", nom:"Résistance", couleur:"#facc15", capitale:"Ahch-To", base:"Ahch-To", depart:["Ahch-To","Jakku","Takodana"], reserves:["Bespin","Dagobah","Endor","Scarif"], rival:"premier-ordre",
+  { id:"resistance", nom:"Résistance", couleur:"#facc15", capitale:"Ahch-To", base:"Ahch-To", depart:["Ahch-To","Takodana","Bespin"], reserves:["Jakku","Endor","Dagobah","Scarif"], rival:"premier-ordre",
     desc:"Une poignée de pilotes et de héros face à une armée. Chaque victoire compte double.",
     unites:["croiseur Raddus","X-wing de la Résistance","combattants de la Résistance","bombardiers lourds","A-wing"],
     heros:[
@@ -101,7 +101,7 @@ const FACTIONS = [
     ],
     puissance:0.98, nombre:0.82, moral:95, credits:50, flotte:70,
     speciale:{ nom:"Dernier espoir", desc:"Quand tout semble perdu, la Résistance se bat deux fois plus fort.", bonus:1.42, cout:5 } },
-  { id:"mandaloriens", nom:"Mandaloriens", couleur:"#c7d2e0", capitale:"Mandalore", base:"Mandalore", depart:["Mandalore","Tatooine","Geonosis"], reserves:["Utapau","Felucia","Bespin","Takodana"], rival:"empire",
+  { id:"mandaloriens", nom:"Mandaloriens", couleur:"#c7d2e0", capitale:"Mandalore", base:"Mandalore", depart:["Mandalore","Tatooine","Kamino"], reserves:["Takodana","Bespin","Utapau","Felucia"], rival:"empire",
     desc:"Le peuple guerrier au beskar. Peu nombreux, mais chacun vaut dix soldats.",
     unites:["vaisseaux de guerre mandaloriens","guerriers en beskar","jetpacks et lance-flammes","chasseurs de primes","commandos mandaloriens"],
     heros:[
@@ -114,7 +114,7 @@ const FACTIONS = [
     ],
     puissance:1.42, nombre:0.65, moral:88, credits:60, flotte:75,
     speciale:{ nom:"Assaut en jetpack", desc:"Les guerriers tombent du ciel au cœur des lignes ennemies.", bonus:1.38, cout:10 } },
-  { id:"hutts", nom:"Cartel des Hutts", couleur:"#2dd4bf", capitale:"Tatooine", base:"Tatooine", depart:["Tatooine","Takodana","Bespin"], reserves:["Corellia","Jakku","Scarif","Naboo"], rival:"aube-ecarlate",
+  { id:"hutts", nom:"Cartel des Hutts", couleur:"#2dd4bf", capitale:"Tatooine", base:"Tatooine", depart:["Tatooine","Geonosis","Corellia"], reserves:["Jakku","Takodana","Bespin","Naboo"], rival:"aube-ecarlate",
     desc:"Le cartel de Jabba : palais, gardes gamorréens et primes. L'argent achète tout, même la victoire.",
     unites:["barges et vaisseaux de contrebandiers","gardes gamorréens","chasseurs de primes","droïdes de sécurité des Hutts","tueurs à gages"],
     heros:[
@@ -125,7 +125,7 @@ const FACTIONS = [
     ],
     puissance:0.9, nombre:1.05, moral:65, credits:95, flotte:78,
     speciale:{ nom:"Prime sur la tête", desc:"Une prime énorme attire chasseurs de primes et traîtres dans le camp adverse.", bonus:1.3, cout:5 } },
-  { id:"aube-ecarlate", nom:"Aube écarlate", couleur:"#c1123f", capitale:"Corellia", base:"Corellia", depart:["Corellia","Jakku","Takodana"], reserves:["Bespin","Naboo","Scarif","Tatooine"], rival:"hutts",
+  { id:"aube-ecarlate", nom:"Aube écarlate", couleur:"#c1123f", capitale:"Corellia", base:"Corellia", depart:["Corellia","Mandalore","Takodana"], reserves:["Tatooine","Bespin","Naboo","Jakku"], rival:"hutts",
     desc:"Crimson Dawn : le syndicat fantôme de Maul, élégant en surface, impitoyable en dessous.",
     unites:["yachts de guerre de Crimson Dawn","tueurs en armure écarlate","contrebandiers de coaxium","espions et infiltrés","gardes de Dryden Vos"],
     heros:[
@@ -135,7 +135,7 @@ const FACTIONS = [
     ],
     puissance:1.0, nombre:0.9, moral:72, credits:85, flotte:80,
     speciale:{ nom:"Ombre de l'Aube", desc:"Assassinats et trahisons préparés de longue date : l'ennemi s'effondre de l'intérieur.", bonus:1.32, cout:5 } },
-  { id:"pyke", nom:"Syndicat Pyke", couleur:"#b45309", capitale:"Bespin", base:"Bespin", depart:["Bespin","Felucia","Dagobah"], reserves:["Takodana","Endor","Naboo","Utapau"], rival:"hutts",
+  { id:"pyke", nom:"Syndicat Pyke", couleur:"#b45309", capitale:"Bespin", base:"Bespin", depart:["Bespin","Tatooine","Corellia"], reserves:["Felucia","Takodana","Naboo","Utapau"], rival:"hutts",
     desc:"Les maîtres de l'épice de Kessel : des routes secrètes, des convois armés et aucun scrupule.",
     unites:["convois d'épice blindés","soldats pykes masqués","chasseurs d'escorte","mercenaires des routes","droïdes de manutention armés"],
     heros:[
@@ -144,7 +144,7 @@ const FACTIONS = [
     ],
     puissance:0.88, nombre:1.1, moral:60, credits:90, flotte:72,
     speciale:{ nom:"Convoi d'épice armé", desc:"Les convois arrivent en force, escortés jusqu'aux dents : renforts et crédits au front.", bonus:1.26, cout:5 } },
-  { id:"soleil-noir", nom:"Soleil Noir", couleur:"#7c3aed", capitale:"Coruscant", base:"Coruscant", depart:["Coruscant","Mustafar","Scarif"], reserves:["Alderaan","Corellia","Naboo","Bespin"], rival:"empire",
+  { id:"soleil-noir", nom:"Soleil Noir", couleur:"#7c3aed", capitale:"Coruscant", base:"Coruscant", depart:["Coruscant","Corellia","Bespin"], reserves:["Naboo","Takodana","Tatooine","Jakku"], rival:"empire",
     desc:"Black Sun : le syndicat le plus ancien et le plus tentaculaire, infiltré jusque dans le Sénat.",
     unites:["vaisseaux du Soleil Noir","tueurs professionnels","gardes du Prince Xizor","réseaux d'espions","mercenaires Vigo"],
     heros:[
