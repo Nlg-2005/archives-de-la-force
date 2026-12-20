@@ -3123,3 +3123,19 @@ html { scrollbar-width: thin; scrollbar-color: #7f1d1d #0b0b0d; }
 .bloc-nouveau-site-jeux p { max-width: 72ch; line-height: 1.65; }
 .bloc-jeux-etiquette { color: #f87171; font-weight: 800; letter-spacing: .14em; font-size: .82rem; margin: 0; }
 .bloc-jeux-bientot { display: inline-block; border: 1px solid #facc15; color: #fde68a; font-weight: 900; padding: 10px 16px; margin-top: 10px; }
+
+/* ===== Onglet Jeu : les jeux demenagent (v25) ===== */
+.page-jeux-demenagent { padding-top: clamp(28px, 5vw, 64px); padding-bottom: clamp(36px, 6vw, 72px); }
+.jeux-demenagent-badge { display: flex; align-items: center; gap: 14px; color: #ff2a1f; font-family: Orbitron, sans-serif; font-weight: 800; letter-spacing: .32em; font-size: clamp(.72rem, 1.6vw, .9rem); text-transform: uppercase; margin: 0 0 18px; text-shadow: 0 0 14px rgba(225,6,0,.65); }
+.jeux-demenagent-badge span { display: inline-block; width: 42px; height: 2px; background: linear-gradient(90deg, transparent, #e10600); box-shadow: 0 0 10px rgba(225,6,0,.8); }
+.jeux-demenagent h1 { font-family: Cinzel, Orbitron, serif; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; font-size: clamp(2rem, 6vw, 4.2rem); line-height: 1.05; color: #f5f0e6; margin: 0 0 clamp(26px, 4vw, 44px); text-shadow: 0 2px 24px rgba(0,0,0,.8); }
+.jeux-demenagent-carte { position: relative; border: 1px solid rgba(212,175,55,.45); border-radius: 14px; background: radial-gradient(ellipse at 50% 0%, rgba(225,6,0,.14), transparent 55%), linear-gradient(165deg, rgba(255,255,255,.045), rgba(5,5,5,.96) 60%); padding: clamp(34px, 6vw, 72px) clamp(22px, 6vw, 80px); text-align: center; box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 24px 60px rgba(0,0,0,.65), inset 0 0 60px rgba(0,0,0,.55); overflow: hidden; }
+.jeux-demenagent-carte::before { content: ""; position: absolute; left: clamp(14px, 3vw, 30px); top: 12%; bottom: 34%; width: 4px; background: linear-gradient(180deg, #ff2a1f, #7f1d1d); box-shadow: 0 0 16px rgba(225,6,0,.85); }
+.jeux-demenagent-bientot { font-family: Cinzel, Orbitron, serif; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; font-size: clamp(1.7rem, 5.2vw, 3.6rem); line-height: 1.35; color: #e8c877; margin: 0 auto clamp(24px, 4vw, 40px); text-shadow: 0 0 22px rgba(250,204,21,.35), 0 2px 10px rgba(0,0,0,.8); }
+.jeux-demenagent-texte { border-top: 1px solid rgba(225,6,0,.55); padding-top: clamp(20px, 3vw, 30px); max-width: 78ch; margin: 0 auto; color: #e7e5e4; font-size: clamp(1rem, 1.8vw, 1.14rem); line-height: 1.75; }
+.jeux-demenagent-retour { text-align: center; margin-top: clamp(24px, 4vw, 38px); }
+@media (max-width: 640px) {
+  .jeux-demenagent-badge { letter-spacing: .18em; }
+  .jeux-demenagent-carte::before { left: 10px; }
+  .jeux-demenagent-texte { text-align: left; }
+}
