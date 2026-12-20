@@ -945,7 +945,12 @@ function appliquerVueGuerre() {
   vueGuerre.x = Math.min(0, Math.max(w - w * vueGuerre.echelle, vueGuerre.x));
   vueGuerre.y = Math.min(0, Math.max(h - h * vueGuerre.echelle, vueGuerre.y));
   monde.style.transform = `translate(${vueGuerre.x}px, ${vueGuerre.y}px) scale(${vueGuerre.echelle})`;
+  // Contre-echelle partielle : les etiquettes grandissent a peine quand on zoome
+  // (taille ecran x zoom^0.28, soit x1,36 a zoom 3 au lieu de x3).
+  carte.style.setProperty("--contre-zoom", (1 / Math.pow(vueGuerre.echelle, 0.72)).toFixed(4));
   carte.classList.toggle("carte-zoomee", vueGuerre.echelle > 1.01);
+  carte.classList.toggle("zoom-fort", vueGuerre.echelle >= 1.8);
+  carte.classList.toggle("zoom-tres-fort", vueGuerre.echelle >= 2.6);
 }
 function zoomerGuerre(facteur, centreX, centreY) {
   const carte = $("carte-guerre"); if (!carte) return;
@@ -1023,6 +1028,77 @@ function brancherZoomGuerre() {
     if (clicSupprimeCarte) { e.stopPropagation(); e.preventDefault(); }
   }, true);
 }
+
+// Placement anti-chevauchement des etiquettes : repulsion iterative des boites
+// nom+garnison (modele conservateur), puis badge heros place du cote oppose
+// a l'etiquette, angle choisi pour ne couvrir aucun nom.
+function placerEtiquettesCarte(items, carte) {
+  const W = carte.clientWidth || 1200, H = carte.clientHeight || W;
+  const telephone = W <= 820;
+  const facteurOffset = telephone ? 0.72 : 1;
+  const echelleTexte = telephone ? 0.82 : 1;
+  items.forEach(it => {
+    it.px = it.p.x / 100 * W; it.py = it.p.y / 100 * H;
+    it.cx = it.px + it.ex * facteurOffset; it.cy = it.py + it.ey * facteurOffset;
+    it.w = (it.p.nom.length * 6.3 + 46) * echelleTexte;
+    it.h = 20 * echelleTexte;
+  });
+  const borner = it => {
+    it.cx = Math.min(W - it.w / 2 - 2, Math.max(it.w / 2 + 2, it.cx));
+    it.cy = Math.min(H - it.h / 2 - 2, Math.max(it.h / 2 + 2, it.cy));
+  };
+  items.forEach(borner);
+  for (let tour = 0; tour < 160; tour++) {
+    let bouge = false;
+    for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+      const a = items[i], b = items[j];
+      const dx = b.cx - a.cx, dy = b.cy - a.cy;
+      const ox = (a.w + b.w) / 2 + 4 - Math.abs(dx);
+      const oy = (a.h + b.h) / 2 + 3 - Math.abs(dy);
+      if (ox <= 0 || oy <= 0) continue;
+      bouge = true;
+      if (ox < oy) { const pas = ox / 2 * (dx >= 0 ? 1 : -1); a.cx -= pas; b.cx += pas; }
+      else { const pas = oy / 2 * (dy >= 0 ? 1 : -1); a.cy -= pas; b.cy += pas; }
+      borner(a); borner(b);
+    }
+    if (!bouge) break;
+  }
+  items.forEach(it => {
+    const ox = (it.cx - it.px) / facteurOffset, oy = (it.cy - it.py) / facteurOffset;
+    it.b.style.setProperty("--etiquette-x", ox.toFixed(1) + "px");
+    it.b.style.setProperty("--etiquette-y", oy.toFixed(1) + "px");
+    it.b.style.setProperty("--rappel-longueur",
+      Math.max(0, Math.hypot(it.cx - it.px, it.cy - it.py) - it.taille / 2 - 4) / facteurOffset + "px");
+    it.b.style.setProperty("--rappel-angle", (Math.atan2(it.cy - it.py, it.cx - it.px) * 180 / Math.PI) + "deg");
+    const badge = it.b.querySelector(".badge-heros");
+    if (!badge) return;
+    const rayonBase = (telephone ? it.taille * 0.45 : it.taille) / 2;
+    const base = Math.atan2(it.cy - it.py, it.cx - it.px) + Math.PI;
+    let meilleur = null;
+    for (const rayon of [rayonBase + 10, rayonBase + 17, rayonBase + 25])
+    for (let k = 0; k < 24; k++) {
+      const ang = base + k * Math.PI / 12 * (k % 2 ? 1 : -1) * Math.ceil(k / 2);
+      const bx = it.px + Math.cos(ang) * rayon, by = it.py + Math.sin(ang) * rayon;
+      const bw = 36 * echelleTexte, bh = 16 * echelleTexte;
+      let score = Math.abs(k) * 0.5 + (rayon - rayonBase - 10) * 0.4;
+      if (bx < bw / 2 || bx > W - bw / 2 || by < bh / 2 || by > H - bh / 2) score += 4000;
+      items.forEach(o => {
+        const ox2 = (bw + o.w) / 2 + 2 - Math.abs(bx - o.cx);
+        const oy2 = (bh + o.h) / 2 + 2 - Math.abs(by - o.cy);
+        if (ox2 > 0 && oy2 > 0) score += ox2 * oy2;
+        if (o.badgeX != null) {
+          const ox3 = bw + 2 - Math.abs(bx - o.badgeX);
+          const oy3 = bh + 2 - Math.abs(by - o.badgeY);
+          if (ox3 > 0 && oy3 > 0) score += ox3 * oy3;
+        }
+      });
+      if (!meilleur || score < meilleur.score) meilleur = { score, bx, by };
+    }
+    it.badgeX = meilleur.bx; it.badgeY = meilleur.by;
+    badge.style.setProperty("--badge-x", (meilleur.bx - it.px).toFixed(1) + "px");
+    badge.style.setProperty("--badge-y", (meilleur.by - it.py).toFixed(1) + "px");
+  });
+}
 // Fond hologramme rouge coherent avec l'onglet Carte galactique :
 // grille A-U / 1-21, anneaux de regions autour du Noyau (Coruscant L-9), etoiles.
 function fondGuerreSVG() {
@@ -1086,6 +1162,7 @@ function fondGuerreSVG() {
     });
   });
   monde.appendChild(svg);
+  const etiquettesCarte = [];
   etat.planetes.forEach(p => {
     const b = document.createElement("button");
     b.type = "button";
@@ -1126,7 +1203,9 @@ function fondGuerreSVG() {
     b.setAttribute("aria-label", `${p.nom}, grille galactique ${p.grille}, ${campNom}, garnison ${entier(p.garnisonActuelle)}, menace ${menace.nom}`);
     b.addEventListener("click", () => { if (!enBataille && !etat.fini) { cible = p; afficherTout(); } });
     monde.appendChild(b);
+    etiquettesCarte.push({ p, b, ex, ey, taille });
   });
+  placerEtiquettesCarte(etiquettesCarte, carte);
   // Flottes en transit : route pointillee + escadrille qui avance d'etape en etape.
   (etat.flottesTransit || []).forEach(fl => {
     const pos = positionTransit(fl, etat.planetes);
