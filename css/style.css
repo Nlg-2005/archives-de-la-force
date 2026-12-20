@@ -2600,3 +2600,129 @@ body::after { display: none; animation: none; }
   .domination-titre span:nth-child(2) { display: none; }
   .historique-guerre { max-height: 180px; padding: 12px 14px; }
 }
+
+/* ===== Guerre Galactique v4 : grande carte, choix immersif, regles, credits ===== */
+.page-jeux { width: min(1540px, calc(100% - 2rem)); }
+.page-jeux .guerre { width: 100%; }
+.intro-choix-guerre { max-width: 900px; color: #d4d4d8; font-size: 1.08rem; line-height: 1.65; }
+#ecran-choix h3, .titre-guerre { font-family: Orbitron, sans-serif; letter-spacing: .04em; }
+#ecran-choix h3 { font-size: clamp(1.25rem, 2.4vw, 1.8rem); margin: 30px 0 6px; }
+.grille-factions-guerre { grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 18px; }
+.carte-faction-guerre { min-height: 238px; padding: 22px; gap: 10px; font-size: 1rem; border-radius: 10px;
+  background:
+    radial-gradient(circle at 88% 8%, color-mix(in srgb, var(--couleur-faction) 38%, transparent), transparent 42%),
+    linear-gradient(155deg, #111116 20%, color-mix(in srgb, var(--couleur-faction) 16%, #08080a)); }
+.carte-faction-guerre strong { font-size: 1.35rem; line-height: 1.2; }
+.carte-faction-guerre:hover, .carte-faction-guerre:focus-visible { transform: translateY(-3px); }
+.carte-faction-guerre { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.stats-faction { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
+.stats-faction span { border: 1px solid color-mix(in srgb, var(--couleur-faction) 55%, transparent);
+  background: rgba(0,0,0,.45); border-radius: 999px; padding: 4px 10px; font-size: .82rem; font-weight: 700; }
+#choix-difficulte { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 14px; }
+.bouton-difficulte { border-radius: 10px; padding: 18px; min-height: 92px; text-align: left;
+  display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.bouton-difficulte strong { font-family: Orbitron, sans-serif; font-size: 1.15rem; }
+.bouton-difficulte span { color: inherit; opacity: .82; font-weight: 500; line-height: 1.45; }
+#bouton-commencer { min-height: 64px; font-size: 1.25rem; font-family: Orbitron, sans-serif; letter-spacing: .04em; }
+.reprise-partie { display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--couleur-faction, #facc15);
+  border-left: 6px solid var(--couleur-faction, #facc15); border-radius: 10px; padding: 18px 20px; margin: 18px 0;
+  background: linear-gradient(120deg, rgba(250,204,21,.1), #0b0b0d 55%); }
+.reprise-partie strong { font-family: Orbitron, sans-serif; font-size: 1.1rem; }
+.reprise-partie .rangee-boutons { margin-bottom: 0; }
+
+/* Regles + briefing */
+.ecran-regles { border: 1px solid color-mix(in srgb, var(--couleur-joueur) 65%, #2e3138); border-radius: 12px;
+  padding: clamp(18px, 3vw, 38px); margin: 24px 0; background:
+    radial-gradient(ellipse 55% 32% at 18% 0%, color-mix(in srgb, var(--couleur-joueur) 20%, transparent), transparent 70%),
+    radial-gradient(ellipse 45% 30% at 88% 8%, color-mix(in srgb, var(--couleur-ennemi) 16%, transparent), transparent 70%), #07070a;
+  box-shadow: 0 0 38px color-mix(in srgb, var(--couleur-joueur) 22%, transparent); }
+.regles-kicker { color: #facc15; font-family: Orbitron, sans-serif; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 6px; }
+.ecran-regles h3 { font-family: Orbitron, sans-serif; font-size: clamp(1.7rem, 4vw, 2.7rem); margin: 0 0 18px; }
+.briefing-campagne { border-left: 5px solid var(--couleur-joueur); background: rgba(0,0,0,.5);
+  border-radius: 6px; padding: 16px 20px; line-height: 1.65; font-size: 1.04rem; margin-bottom: 22px; }
+.briefing-campagne p { margin: 0 0 10px; }
+.briefing-campagne p:last-child { margin-bottom: 0; }
+.regles-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 16px; }
+.regle-carte { border: 1px solid #2e3138; border-radius: 10px; padding: 20px; background: rgba(11,11,13,.88); line-height: 1.62; }
+.regle-carte h4 { font-family: Orbitron, sans-serif; margin: 0 0 12px; font-size: 1.08rem; }
+.regle-carte p, .regle-carte li { color: #e4e4e7; }
+.regle-carte ol, .regle-carte ul { padding-left: 1.35rem; margin: 0; }
+.regle-carte li + li { margin-top: 7px; }
+.regle-objectif { border-color: #facc15; box-shadow: inset 0 0 28px rgba(250,204,21,.08); }
+.regle-credits { border-color: #facc15; background: linear-gradient(150deg, rgba(250,204,21,.13), rgba(11,11,13,.92) 55%); }
+#bouton-a-la-guerre { min-height: 66px; font-family: Orbitron, sans-serif; font-size: 1.3rem; letter-spacing: .05em;
+  background: var(--couleur-joueur); border-color: var(--couleur-joueur); color: #050505; }
+
+/* Grande carte dominante */
+.barre-actions-guerre { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.barre-actions-guerre .bouton-guerre { margin: 0; }
+.conseil-stratege { border-left: 5px solid var(--couleur-joueur); background: #101014; border-radius: 6px;
+  padding: 13px 17px; margin: 14px 0 0; line-height: 1.55; color: #f4f4f5; }
+.guerre-grille { grid-template-columns: minmax(0, 2.35fr) minmax(330px, .85fr); gap: 22px; margin-top: 18px; }
+.carte-guerre { height: clamp(720px, 82vh, 920px); border-radius: 12px; border-width: 2px; }
+.planete-guerre { min-width: 82px; padding: 7px; }
+.nom-planete { font-size: .98rem; padding: 1px 8px; }
+.garnison-planete { font-size: .84rem; padding: 1px 9px; }
+.menace { font-size: .68rem; }
+.badge-heros { font-size: .7rem; right: -20px; }
+.couronne-capitale { font-size: 21px; top: -16px; }
+.legende-guerre { font-size: 1rem; line-height: 1.6; }
+.panneau-guerre { position: sticky; top: 14px; max-height: calc(100vh - 28px); overflow-y: auto; border-radius: 12px; padding: 20px; }
+.journal-guerre { height: 360px; }
+@media (max-width: 1120px) {
+  .guerre-grille { grid-template-columns: 1fr; }
+  .panneau-guerre { position: static; max-height: none; overflow: visible; }
+  .carte-guerre { height: clamp(640px, 78vh, 820px); }
+}
+@media (max-width: 820px) {
+  .page-jeux { width: calc(100% - 1rem); }
+  .carte-guerre { height: min(760px, 112vw + 300px); min-height: 620px; }
+  .planete-guerre { min-width: 58px; padding: 3px; }
+  .sphere-planete { width: calc(var(--taille-planete, 24px) * .78 + 12px); height: calc(var(--taille-planete, 24px) * .78 + 12px); }
+  .point-planete { width: calc(var(--taille-planete, 24px) * .78); height: calc(var(--taille-planete, 24px) * .78); }
+  .nom-planete { font-size: .72rem; padding: 0 4px; }
+  .garnison-planete { font-size: .68rem; padding: 0 6px; }
+  .menace { display: inline; font-size: .55rem; }
+  .badge-heros { right: -13px; font-size: .58rem; }
+  .couronne-capitale { font-size: 16px; top: -12px; }
+  .carte-faction-guerre { min-height: 0; padding: 19px; }
+  .regles-grille { grid-template-columns: 1fr; }
+  .journal-guerre { height: 300px; }
+}
+
+/* ===== Guerre Galactique v4 final : rapport, retour carte, harmonisation ===== */
+.rapport-guerre { scroll-margin-top: 18px; margin-top: 30px; border: 1px solid #2e3138; border-radius: 12px;
+  padding: clamp(16px, 2.4vw, 28px); background: linear-gradient(160deg, #0d0d11, #070708 60%);
+  box-shadow: 0 0 34px rgba(225,6,0,.10), inset 0 0 0 1px rgba(255,255,255,.03); }
+.rapport-guerre h3 { font-family: Orbitron, sans-serif; letter-spacing: .04em; margin: 0 0 14px; }
+.rapport-guerre h3:not(:first-child) { margin-top: 24px; }
+.journal-guerre { border-radius: 10px; padding: 18px 20px; line-height: 1.7; font-size: 1.02rem;
+  background: rgba(0,0,0,.55); scrollbar-width: thin; }
+.journal-guerre p { margin: 0 0 10px; }
+.historique-guerre { border-radius: 10px; line-height: 1.6; }
+.bouton-remonter-carte { position: fixed; right: 18px; bottom: 88px; z-index: 10000;
+  min-height: 52px; padding: 12px 22px; border-radius: 999px; cursor: pointer;
+  font-family: Orbitron, sans-serif; font-weight: 800; font-size: 1rem; color: #050505;
+  background: var(--couleur-joueur, #facc15); border: 2px solid rgba(255,255,255,.65);
+  box-shadow: 0 10px 30px rgba(0,0,0,.65), 0 0 24px var(--couleur-joueur, #facc15);
+  transition: transform .2s ease, box-shadow .2s ease; }
+.bouton-remonter-carte:hover, .bouton-remonter-carte:focus-visible { transform: translateY(-3px); outline: 3px solid #fff; outline-offset: 2px; }
+.bouton-remonter-carte[hidden] { display: none; }
+.carte-guerre { scroll-margin-top: 14px; }
+.page-jeux .bouton-guerre { transition: transform .18s ease, box-shadow .18s ease, filter .18s ease; }
+.page-jeux .bouton-guerre:hover:not(:disabled), .page-jeux .bouton-guerre:focus-visible:not(:disabled) {
+  transform: translateY(-2px); filter: brightness(1.1); }
+.page-jeux .bouton-guerre:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.page-jeux .jeu-carte, .panneau-guerre, .jauges-guerre > *, .domination-guerre {
+  border-radius: 12px; }
+.panneau-guerre h3 { font-family: Orbitron, sans-serif; letter-spacing: .03em; }
+.cible-info { line-height: 1.65; border-radius: 10px; }
+.grille-heros button, .rangee-boutons button { min-height: 48px; }
+@media (max-width: 820px) {
+  .bouton-remonter-carte { right: 12px; bottom: 84px; min-height: 56px; padding: 12px 24px; font-size: 1.05rem; }
+  .rapport-guerre { padding: 16px 14px; }
+  .journal-guerre { padding: 14px; font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bouton-remonter-carte, .page-jeux .bouton-guerre { transition: none; }
+}

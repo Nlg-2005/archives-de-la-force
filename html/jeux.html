@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css?v=10">
+    <link rel="stylesheet" href="../css/style.css?v=11">
 </head>
 <body>
     <header class="barre-haut">
@@ -44,14 +44,86 @@
         <section id="guerre" class="guerre">
             <h2 class="titre-guerre">Guerre Galactique</h2>
             <div id="ecran-choix">
+                <div id="reprise-partie" class="reprise-partie" hidden></div>
+                <p class="intro-choix-guerre">Commandant, la galaxie est à prendre. Choisis ton camp, ses héros et le niveau de résistance ennemie : la carte de guerre occupera ensuite tout l'écran.</p>
                 <h3>1. Choisis ta faction</h3>
                 <div id="grille-factions" class="grille-factions-guerre"></div>
                 <h3>2. Difficulté</h3>
                 <div id="choix-difficulte" class="rangee-boutons" role="group" aria-label="Difficulté"></div>
-                <button type="button" id="bouton-commencer" class="bouton-guerre bouton-grand" disabled>Déclarer la guerre</button>
+                <button type="button" id="bouton-commencer" class="bouton-guerre bouton-grand" disabled>Commencer la guerre</button>
+            </div>
+
+            <div id="ecran-regles" class="ecran-regles" hidden>
+                <div class="regles-entete">
+                    <p class="regles-kicker">Briefing de campagne</p>
+                    <h3>Règles de la Guerre Galactique</h3>
+                    <div id="briefing-campagne" class="briefing-campagne"></div>
+                </div>
+                <div class="regles-grille">
+                    <article class="regle-carte regle-objectif">
+                        <h4>🏆 Objectif</h4>
+                        <p>Conquiers <strong>16 planètes sur 21</strong>, dont la <strong>capitale ennemie ★</strong>. Tu perds si ta capitale tombe, si ta flotte est détruite ou si le moral de tes troupes tombe à zéro.</p>
+                    </article>
+                    <article class="regle-carte">
+                        <h4>🗺️ Un tour de guerre</h4>
+                        <ol>
+                            <li>Clique une planète sur la grande carte.</li>
+                            <li>Choisis le héros qui mène la bataille.</li>
+                            <li>Choisis une tactique et la taille de la flotte.</li>
+                            <li>Lance l'offensive, renforce une de tes planètes, ou tiens tes positions.</li>
+                            <li>À la fin du tour, tu reçois tes crédits, tes garnisons se renforcent, un événement peut arriver, puis l'ennemi contre-attaque.</li>
+                        </ol>
+                    </article>
+                    <article class="regle-carte">
+                        <h4>⚔️ Bataille et trajet</h4>
+                        <p>Ta flotte part de ta planète la plus proche et <strong>voyage visiblement</strong> jusqu'à la cible : plus elle est loin, plus le trajet dure. Ensuite viennent l'arrivée en orbite, le combat spatial, le débarquement et le combat au sol.</p>
+                        <p>L'estimation de victoire tient compte de la garnison, du terrain, des héros, de la tactique, de la flotte, du moral et de la difficulté. Rien n'est automatique.</p>
+                    </article>
+                    <article class="regle-carte">
+                        <h4>🏳️ Retraite et héros</h4>
+                        <p>Pendant le combat au sol, le bouton <strong>Ordonner la retraite</strong> peut sauver une partie de ta flotte, mais tu ne prends pas la planète et le moral baisse.</p>
+                        <p>Un héros peut être blessé, surtout après une bataille serrée ou perdue. Il reste alors indisponible <strong>2 à 3 tours</strong>.</p>
+                    </article>
+                    <article class="regle-carte regle-credits">
+                        <h4>◈ Crédits : comment se ravitailler</h4>
+                        <p>Chaque planète que tu tiens rapporte des crédits <strong>à la fin de chaque tour</strong>. Le total est affiché dans la jauge « Crédits (+X/tour) ».</p>
+                        <ul>
+                            <li><strong>Conquérir</strong> est le meilleur ravitaillement : chaque nouvelle planète augmente ton revenu tous les tours suivants.</li>
+                            <li>Les planètes riches rapportent le plus : Coruscant 18, Corellia 14, Alderaan et Kamino 13, Mandalore, Geonosis et Bespin 12 crédits/tour.</li>
+                            <li><strong>Tenir ses positions</strong> rapporte aussi le revenu du tour, répare un peu la flotte et renforce les garnisons, mais l'ennemi peut contre-attaquer.</li>
+                            <li>Des événements peuvent aider ou nuire : des marchands peuvent apporter +20 crédits, un convoi intercepté peut en faire perdre 15.</li>
+                        </ul>
+                    </article>
+                    <article class="regle-carte">
+                        <h4>◈ Dépenser et tenir si tu es à sec</h4>
+                        <ul>
+                            <li>Petite flotte : 10 crédits · Flotte moyenne : 20 · Grande armada : 35.</li>
+                            <li>Tactique spéciale de faction : 5 à 15 crédits selon le camp. Les autres tactiques sont gratuites.</li>
+                            <li>Renforcer une garnison : 15 crédits.</li>
+                            <li>Si tu n'as plus assez de crédits, tiens tes positions un tour pour encaisser le revenu, vise une planète riche mais faible, ou pars avec une petite flotte et une tactique économe comme l'embuscade ou le blocus.</li>
+                        </ul>
+                    </article>
+                    <article class="regle-carte">
+                        <h4>♥ Moral et flotte</h4>
+                        <p>Les victoires et certains héros remontent le moral ; les défaites, retraites et pertes de planètes le font chuter. Un moral élevé rend tes armées plus efficaces.</p>
+                        <p>Ta flotte perd des vaisseaux au combat et se répare un peu à chaque fin de tour. Évite les grandes armadas inutiles : une victoire trop coûteuse peut préparer la défaite suivante.</p>
+                    </article>
+                    <article class="regle-carte">
+                        <h4>⚠ Contre-offensive ennemie</h4>
+                        <p>Après ton action, l'ennemi peut attaquer tes planètes les plus faibles, ou ta capitale si elle est affaiblie. Regarde les garnisons, les héros défenseurs et les niveaux de menace avant de partir trop loin.</p>
+                        <p>Ta partie est sauvegardée automatiquement dans ce navigateur : tu pourras la reprendre après un rechargement.</p>
+                    </article>
+                </div>
+                <button type="button" id="bouton-a-la-guerre" class="bouton-guerre bouton-grand">À la guerre</button>
+                <button type="button" id="bouton-retour-choix" class="bouton-guerre bouton-secondaire">Retour au choix de faction</button>
             </div>
             <div id="ecran-guerre" hidden>
+                <div class="barre-actions-guerre">
+                    <button type="button" id="bouton-regles" class="bouton-guerre bouton-secondaire">📜 Règles</button>
+                    <button type="button" id="bouton-nouvelle-guerre" class="bouton-guerre bouton-secondaire">Nouvelle guerre</button>
+                </div>
                 <div id="domination" class="domination-guerre"></div>
+                <div id="conseil-stratege" class="conseil-stratege" aria-live="polite"></div>
                 <div id="jauges" class="jauges-guerre"></div>
                 <div class="guerre-grille">
                     <div>
@@ -68,14 +140,17 @@
                         <div id="choix-deploiement" class="rangee-boutons"></div>
                         <button type="button" id="bouton-attaquer" class="bouton-guerre bouton-grand" disabled>Lancer l'offensive</button>
                         <button type="button" id="bouton-retraite" class="bouton-guerre bouton-retraite" hidden>⚠ Ordonner la retraite</button>
-                        <button type="button" id="bouton-defendre" class="bouton-guerre bouton-secondaire" hidden>Renforcer la garnison (15 ressources)</button>
+                        <button type="button" id="bouton-defendre" class="bouton-guerre bouton-secondaire" hidden>Renforcer la garnison (15 crédits)</button>
                         <button type="button" id="bouton-passer" class="bouton-guerre bouton-secondaire">Tenir les positions (fin du tour)</button>
                     </div>
                 </div>
-                <h3>Journal de guerre</h3>
-                <div id="journal" class="journal-guerre" aria-live="polite"></div>
-                <h3>Historique des batailles</h3>
-                <div id="historique" class="historique-guerre"></div>
+                <section id="rapport-guerre" class="rapport-guerre" aria-label="Rapport de guerre">
+                    <h3>📜 Rapport de guerre — journal de bataille</h3>
+                    <div id="journal" class="journal-guerre" aria-live="polite"></div>
+                    <h3>Historique des batailles</h3>
+                    <div id="historique" class="historique-guerre"></div>
+                </section>
+                <button type="button" id="bouton-remonter-carte" class="bouton-remonter-carte" hidden>↑ Carte</button>
                 <div class="rangee-boutons">
                     <button type="button" id="bouton-recommencer" class="bouton-guerre bouton-secondaire">Recommencer la campagne</button>
                     <button type="button" id="bouton-changer" class="bouton-guerre bouton-secondaire">Changer de faction</button>
@@ -93,7 +168,7 @@
         </div>
         <p>Projet de fan, non affilié à Lucasfilm, Disney ou Star Wars.</p>
     </footer>
-    <script src="../js/guerre.js?v=3"></script>
+    <script src="../js/guerre.js?v=4"></script>
     <script src="../js/menu.js?v=7"></script>
 </body>
 </html>
