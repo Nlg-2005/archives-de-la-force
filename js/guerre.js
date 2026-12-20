@@ -360,6 +360,7 @@ let difficulteChoisie = DIFFICULTES[1];
 let cible = null, tactiqueChoisie = TACTIQUES[0], deploiementChoisi = DEPLOIEMENTS[1];
 let herosChoisi = null;
 let enBataille = false;
+let renfortFaitCeTour = false; // un renforcement par tour, puis Fin du tour pour valider
 let retraiteDemandee = false;
 
 const $ = id => document.getElementById(id);
@@ -578,7 +579,7 @@ function nouvelleCampagne(options) {
     batailles:0, historique:[], flottesTransit:[], prochainIdFlotte:1 };
   etat.herosJoueur = etat.camps[0].heros;
   etat.herosEnnemi = etat.camps[1].heros;
-  cible = null; enBataille = false; retraiteDemandee = false;
+  cible = null; enBataille = false; retraiteDemandee = false; renfortFaitCeTour = false;
   herosChoisi = etat.camps[0].heros[0];
   tactiqueChoisie = TACTIQUES[0]; deploiementChoisi = DEPLOIEMENTS[1];
   document.documentElement.style.setProperty("--couleur-joueur", f.couleur);
@@ -822,7 +823,7 @@ function restaurerPartie(data) {
     $("ecran-guerre").scrollIntoView({ behavior:"smooth", block:"start" });
     if ((etat.flottesTransit || []).some(fl => fl.campIndex === 0 && fl.tourArrivee <= etat.tour)) {
       enBataille = true; afficherTout();
-      resoudreArrivees(0).then(() => { enBataille = false; afficherTout(); });
+      resoudreArrivees(0).catch(() => {}).finally(() => { enBataille = false; afficherTout(); });
     }
   }
 }
@@ -1325,7 +1326,8 @@ function fondGuerreSVG() {
     : cible && cible.proprietaire !== propActif
       ? `Lancer la flotte sur ${cible.nom} (${coutTotal} crédits, arrivée tour ${estBouton ? estBouton.tourArrivee : "?"})` : "Lancer l'offensive";
   $("bouton-defendre").hidden = !(cible && cible.proprietaire === propActif);
-  $("bouton-defendre").disabled = actif.credits < 15 || enBataille || etat.fini;
+  $("bouton-defendre").disabled = actif.credits < 15 || enBataille || etat.fini || renfortFaitCeTour;
+  $("bouton-defendre").textContent = renfortFaitCeTour ? "Garnison renforcée ✓ — clique Fin du tour" : "Renforcer la garnison (15 crédits)";
   $("bouton-passer").disabled = enBataille || etat.fini;
   const boutonFinHaut = $("bouton-fin-tour-haut");
   if (boutonFinHaut) boutonFinHaut.disabled = enBataille || etat.fini;
@@ -1367,6 +1369,9 @@ async function trajetFlotte(de, vers, faction, nombreVaisseaux, dureeForcee) {
   }
   const debut = performance.now();
   await new Promise(resolve => {
+    let termine = false;
+    const finir = () => { if (!termine) { termine = true; resolve(); } };
+    setTimeout(finir, duree + 1500); // filet : onglet en arriere-plan, rAF gele
     function etape(maintenant) {
       const t = Math.min(1, (maintenant - debut) / duree);
       const avance = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; // acceleration puis freinage
@@ -1374,7 +1379,7 @@ async function trajetFlotte(de, vers, faction, nombreVaisseaux, dureeForcee) {
         el.style.left = (de.x + dx * avance + decalageX * (1 - avance * 0.5)) + "%";
         el.style.top = (de.y + dy * avance + decalageY * (1 - avance * 0.5)) + "%";
       });
-      if (t < 1) requestAnimationFrame(etape); else resolve();
+      if (t < 1 && !termine) requestAnimationFrame(etape); else finir();
     }
     requestAnimationFrame(etape);
   });
@@ -1701,14 +1706,15 @@ function afficherPassage() {
     $("ecran-guerre").scrollIntoView({ behavior:"smooth", block:"start" });
     if ((etat.flottesTransit || []).some(fl => fl.campIndex === indexActif() && fl.tourArrivee <= etat.tour)) {
       enBataille = true; afficherTout();
-      await resoudreArrivees(indexActif());
-      enBataille = false; afficherTout();
+      try { await resoudreArrivees(indexActif()); }
+      finally { enBataille = false; afficherTout(); }
     }
   });
   passage.scrollIntoView({ behavior:"smooth", block:"center" });
 }
 
 async function finDeTour() {
+  renfortFaitCeTour = false;
   const index = indexActif(), camp = campActif(), prop = propCamp(index);
   camp.credits += revenuCamp(index);
   camp.flotte = Math.min(camp.faction.flotte + 45, camp.flotte + 8);
@@ -1891,9 +1897,11 @@ if (typeof document !== "undefined") {
   $("bouton-attaquer").addEventListener("click", async () => {
     if (!cible || enBataille) return;
     enBataille = true; afficherTout(); descendreAuRapport();
-    await lancerFlotte(indexActif(), true, { cible });
-    if (!verifierFin()) await finDeTour();
-    enBataille = false; afficherTout();
+    try {
+      await lancerFlotte(indexActif(), true, { cible });
+      if (!verifierFin()) await finDeTour();
+    } catch (e) { journal("⚠ Interruption pendant la manoeuvre, le front est stabilisé : à toi de jouer.", "journal-evenement"); }
+    finally { enBataille = false; afficherTout(); }
   });
   const boutonRetraite = $("bouton-retraite");
   if (boutonRetraite) boutonRetraite.addEventListener("click", () => {
@@ -1901,26 +1909,26 @@ if (typeof document !== "undefined") {
     boutonRetraite.hidden = true;
     journal("Ordre de retraite transmis à la flotte !", "journal-evenement");
   });
-  $("bouton-defendre").addEventListener("click", async () => {
+  $("bouton-defendre").addEventListener("click", () => {
     const camp = campActif();
-    if (!cible || enBataille || camp.credits < 15 || cible.proprietaire !== propCamp(indexActif())) return;
+    if (!cible || enBataille || renfortFaitCeTour || camp.credits < 15 || cible.proprietaire !== propCamp(indexActif())) return;
     camp.credits -= 15;
     cible.garnisonActuelle += 32;
-    journal(`Renforts envoyés par ${etiquetteCamp(indexActif())} sur ${cible.nom} : garnison portée à ${entier(cible.garnisonActuelle)}. Les défenseurs creusent, posent des batteries, et attendent.`);
+    renfortFaitCeTour = true;
+    journal(`Renforts envoyés par ${etiquetteCamp(indexActif())} sur ${cible.nom} : garnison portée à ${entier(cible.garnisonActuelle)}. ✅ Renforcement fait pour ce tour : clique maintenant « ⏭ Fin du tour » pour valider et passer la main.`);
     noterHistorique(`${etiquetteCamp(indexActif())} renforce ${cible.nom} (garnison ${entier(cible.garnisonActuelle)}).`, "journal-evenement");
-    enBataille = true; afficherTout(); descendreAuRapport();
     renfortsVisuels([{ planete:cible, gain:32, couleur:camp.faction.couleur }]);
     ondeConquete(cible, camp.faction.couleur);
-    await finDeTour();
-    enBataille = false; afficherTout();
+    afficherTout();
   });
   async function terminerTourSansAttaquer() {
     if (enBataille || etat.fini) return;
     journal(`⏭ Fin du tour ${etat.tour} pour ${etiquetteCamp(indexActif())} : les positions sont tenues, les vaisseaux réparés, le revenu des planètes encaissé et les flottes en transit avancent.`, "journal-evenement");
     noterHistorique(`⏭ ${etiquetteCamp(indexActif())} termine le tour ${etat.tour} sans attaquer.`, "journal-evenement");
     enBataille = true; afficherTout(); descendreAuRapport();
-    await finDeTour();
-    enBataille = false; afficherTout();
+    try { await finDeTour(); }
+    catch (e) { journal("⚠ Interruption en fin de tour, le front est stabilisé : à toi de jouer.", "journal-evenement"); }
+    finally { enBataille = false; afficherTout(); }
   }
   $("bouton-passer").addEventListener("click", terminerTourSansAttaquer);
   const boutonFinTourHaut = $("bouton-fin-tour-haut");
