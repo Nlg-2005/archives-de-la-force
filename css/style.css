@@ -3148,3 +3148,83 @@ html { scrollbar-width: thin; scrollbar-color: #7f1d1d #0b0b0d; }
 .bloc-jeux-liste { list-style: none; margin: 18px 0; padding: 0; display: grid; gap: 10px; }
 .bloc-jeux-liste li { border-left: 4px solid #e10600; background: rgba(255,255,255,.035); border-radius: 8px; padding: 12px 16px; line-height: 1.65; }
 .bloc-jeux-liste strong { color: #e8c877; font-family: Cinzel, Orbitron, serif; letter-spacing: .02em; }
+
+/* ===== v27 : petites animations du bloc « Les jeux déménagent » =====
+   Même langage que les cartes/boutons du site : soulèvement au survol,
+   halo rouge/doré, reflet qui passe, apparition douce. */
+@keyframes jeux-demenagent-entre { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes jeux-badge-pulse { from { text-shadow: 0 0 8px rgba(225,6,0,.45); } to { text-shadow: 0 0 18px rgba(225,6,0,.95); } }
+@keyframes jeux-titre-dore-respire { from { text-shadow: 0 0 14px rgba(250,204,21,.22), 0 2px 10px rgba(0,0,0,.8); } to { text-shadow: 0 0 30px rgba(250,204,21,.5), 0 2px 10px rgba(0,0,0,.8); } }
+.jeux-demenagent-badge { animation: jeux-demenagent-entre .55s ease both, jeux-badge-pulse 2.2s ease-in-out infinite alternate; }
+.jeux-demenagent h1 { animation: jeux-demenagent-entre .6s ease .08s both; }
+.jeux-demenagent-carte { animation: jeux-demenagent-entre .65s ease .16s both; transition: border-color .3s ease, box-shadow .3s ease; }
+.jeux-demenagent-carte:hover { border-color: rgba(232,200,119,.85); box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 28px 64px rgba(0,0,0,.7), 0 0 34px rgba(212,175,55,.22), inset 0 0 60px rgba(0,0,0,.55); }
+.jeux-demenagent-carte::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 42%, rgba(255,236,190,.10) 50%, transparent 58%);
+  transform: translateX(-120%); transition: transform .9s ease; }
+.jeux-demenagent-carte:hover::after { transform: translateX(120%); }
+.jeux-demenagent-bientot { animation: jeux-titre-dore-respire 2.6s ease-in-out infinite alternate; }
+.jeux-demenagent-liste li, .bloc-jeux-liste li { position: relative; overflow: hidden;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease, background-color .25s ease; }
+.jeux-demenagent-liste li { animation: jeux-demenagent-entre .55s ease both; }
+.jeux-demenagent-liste li:nth-child(1) { animation-delay: .28s; }
+.jeux-demenagent-liste li:nth-child(2) { animation-delay: .4s; }
+.jeux-demenagent-liste li:hover, .bloc-jeux-liste li:hover { transform: translateY(-4px);
+  border-color: rgba(232,200,119,.9); background-color: rgba(255,255,255,.06);
+  box-shadow: 0 12px 28px rgba(0,0,0,.6), 0 0 22px rgba(225,6,0,.28); }
+.jeux-demenagent-liste li::after, .bloc-jeux-liste li::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 42%, rgba(255,236,190,.14) 50%, transparent 58%);
+  transform: translateX(-120%); transition: transform .7s ease; }
+.jeux-demenagent-liste li:hover::after, .bloc-jeux-liste li:hover::after { transform: translateX(120%); }
+.jeux-demenagent-liste li:active, .bloc-jeux-liste li:active { transform: translateY(-1px) scale(.995); }
+.bloc-nouveau-site-jeux { transition: border-color .3s ease, box-shadow .3s ease; }
+.bloc-nouveau-site-jeux:hover { box-shadow: 0 0 40px rgba(225,6,0,.42); }
+.bloc-jeux-bientot { transition: transform .25s ease, box-shadow .25s ease, filter .25s ease; }
+.bloc-jeux-bientot:hover { transform: translateY(-2px); filter: brightness(1.12); box-shadow: 0 0 20px rgba(250,204,21,.4); }
+.bloc-nouveau-site-jeux .bouton-contour, .jeux-demenagent-retour .bouton-principal { position: relative; overflow: hidden; }
+.bloc-nouveau-site-jeux .bouton-contour::after, .jeux-demenagent-retour .bouton-principal::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.28) 50%, transparent 58%);
+  transform: translateX(-120%); transition: transform .6s ease; }
+.bloc-nouveau-site-jeux .bouton-contour:hover::after, .bloc-nouveau-site-jeux .bouton-contour:focus-visible::after,
+.jeux-demenagent-retour .bouton-principal:hover::after, .jeux-demenagent-retour .bouton-principal:focus-visible::after { transform: translateX(120%); }
+.bloc-nouveau-site-jeux .bouton-contour:hover, .bloc-nouveau-site-jeux .bouton-contour:focus-visible { box-shadow: 0 0 20px rgba(225,6,0,.45); }
+.jeux-demenagent-retour .bouton-principal:hover, .jeux-demenagent-retour .bouton-principal:focus-visible { box-shadow: 0 0 22px rgba(225,6,0,.55); }
+.bloc-nouveau-site-jeux .bouton-contour:active, .jeux-demenagent-retour .bouton-principal:active { transform: translateY(0) scale(.97); }
+@media (hover: none) {
+  .jeux-demenagent-liste li:active, .bloc-jeux-liste li:active { border-color: rgba(232,200,119,.9); box-shadow: 0 0 20px rgba(225,6,0,.35); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jeux-demenagent-badge, .jeux-demenagent h1, .jeux-demenagent-carte,
+  .jeux-demenagent-bientot, .jeux-demenagent-liste li { animation: none; }
+  .jeux-demenagent-carte, .jeux-demenagent-liste li, .bloc-jeux-liste li,
+  .bloc-nouveau-site-jeux, .bloc-jeux-bientot { transition: none; }
+  .jeux-demenagent-carte::after, .jeux-demenagent-liste li::after, .bloc-jeux-liste li::after,
+  .bloc-nouveau-site-jeux .bouton-contour::after, .jeux-demenagent-retour .bouton-principal::after { display: none; }
+  .jeux-demenagent-liste li:hover, .bloc-jeux-liste li:hover, .bloc-jeux-bientot:hover { transform: none; }
+}
+
+/* ===== v28 : onglet Jeu, annonces des prochaines idées ===== */
+.jeux-a-venir { margin: clamp(30px,5vw,48px) auto 0; max-width: 860px; border-top: 1px solid rgba(212,175,55,.35); padding-top: clamp(24px,4vw,36px); text-align: center; }
+.jeux-a-venir h2 { font-family: Cinzel, Orbitron, serif; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; font-size: clamp(1.3rem,3.4vw,2rem); color: #e8c877; margin: 0 0 12px; text-shadow: 0 0 18px rgba(250,204,21,.32); animation: jeux-titre-dore-respire 2.6s ease-in-out infinite alternate; }
+.jeux-a-venir-texte { max-width: 68ch; margin: 0 auto; color: #e7e5e4; line-height: 1.7; }
+.jeux-a-venir-liste { list-style: none; margin: clamp(20px,3vw,30px) auto 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px,100%),1fr)); gap: 16px; text-align: left; }
+.jeux-a-venir-liste li { position: relative; overflow: hidden; border: 1px dashed rgba(212,175,55,.5); border-left: 4px solid #e10600; border-radius: 10px; background: rgba(255,255,255,.03); padding: 18px 22px; animation: jeux-demenagent-entre .55s ease both; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease, background-color .25s ease; }
+.jeux-a-venir-liste li:nth-child(1) { animation-delay: .52s; }
+.jeux-a-venir-liste li:nth-child(2) { animation-delay: .64s; }
+.jeux-a-venir-liste li:nth-child(3) { animation-delay: .76s; }
+.jeux-a-venir-liste strong { display: flex; align-items: center; gap: 12px; font-family: Cinzel, Orbitron, serif; color: #e8c877; font-size: clamp(1.1rem,2.4vw,1.35rem); letter-spacing: .03em; text-shadow: 0 0 16px rgba(250,204,21,.3); margin-bottom: 6px; }
+.jeux-a-venir-liste span { color: #d6d3d1; line-height: 1.65; }
+.jeux-mystere { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; flex: 0 0 34px; border: 1px solid rgba(250,204,21,.7); border-radius: 50%; color: #fde68a; font-family: Orbitron, sans-serif; font-size: 1.05rem; box-shadow: 0 0 14px rgba(250,204,21,.3), inset 0 0 10px rgba(225,6,0,.25); }
+.jeux-a-venir-liste li:hover { transform: translateY(-4px); border-color: rgba(232,200,119,.9); background-color: rgba(255,255,255,.06); box-shadow: 0 12px 28px rgba(0,0,0,.6), 0 0 22px rgba(225,6,0,.28); }
+.jeux-a-venir-liste li::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 42%, rgba(255,236,190,.14) 50%, transparent 58%); transform: translateX(-120%); transition: transform .7s ease; }
+.jeux-a-venir-liste li:hover::after { transform: translateX(120%); }
+.jeux-a-venir-liste li:active { transform: translateY(-1px) scale(.995); }
+@media (hover: none) {
+  .jeux-a-venir-liste li:active { border-color: rgba(232,200,119,.9); box-shadow: 0 0 20px rgba(225,6,0,.35); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jeux-a-venir h2, .jeux-a-venir-liste li { animation: none; }
+  .jeux-a-venir-liste li { transition: none; }
+  .jeux-a-venir-liste li::after { display: none; }
+  .jeux-a-venir-liste li:hover { transform: none; }
+}
