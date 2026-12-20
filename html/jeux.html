@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css?v=15">
+    <link rel="stylesheet" href="../css/style.css?v=16">
 </head>
 <body>
     <header class="barre-haut">
@@ -81,14 +81,16 @@
                             <li>Clique une planète sur la grande carte : ce sont les vraies positions de la grille galactique, comme dans l'onglet Carte galactique (Coruscant L-9, Mandalore O-7, Naboo O-17, Tatooine R-16, Hoth K-18, Endor H-16, Kashyyyk P-9). Zoome à la molette, au pincement ou avec les boutons + / − / Recentrer, puis glisse la carte pour te déplacer.</li>
                             <li>Choisis le héros qui mène la bataille.</li>
                             <li>Choisis une tactique et la taille de la flotte.</li>
-                            <li>Lance l'offensive, renforce une de tes planètes, ou tiens tes positions.</li>
+                            <li>Lance ta flotte, renforce une de tes planètes, ou tiens tes positions. La bataille n'aura lieu qu'à l'arrivée de la flotte, 1 à 3 tours plus tard selon la distance.</li>
                             <li>À la fin de ton tour, tu reçois tes crédits, tes garnisons se renforcent et un événement peut arriver. En solo, l'IA contre-attaque ensuite ; à deux, l'écran de passage donne la main à l'autre joueur.</li>
                         </ol>
                     </article>
                     <article class="regle-carte">
-                        <h4>⚔️ Bataille et trajet</h4>
-                        <p>Ta flotte part de ta planète la plus proche et <strong>voyage visiblement</strong> jusqu'à la cible : plus elle est loin, plus le trajet dure. Ensuite viennent l'arrivée en orbite, le combat spatial, le débarquement et le combat au sol.</p>
-                        <p>L'estimation de victoire tient compte de la garnison, du terrain, des héros, de la tactique, de la flotte, du moral et de la difficulté. Rien n'est automatique.</p>
+                        <h4>▲ Trajet : 1, 2 ou 3 tours d'attente</h4>
+                        <p>Ta flotte part de ta planète la plus proche, et le <strong>temps d'attente dépend de la distance réelle sur la grille galactique</strong> : <strong>1 tour</strong> pour une voisine (Coruscant → Alderaan), <strong>2 tours</strong> à distance moyenne (Naboo → Tatooine), <strong>3 tours</strong> pour traverser la galaxie (Coruscant → Exegol ou Coruscant → Tatooine). Le panneau de la cible affiche la distance en cases, les tours d'attente et le tour d'arrivée avant de lancer.</p>
+                        <p>Les <strong>crédits sont payés au départ</strong>, le héros embarqué est <strong>indisponible pendant le voyage</strong>, et la flotte engagée ne peut pas repartir ailleurs. Elle reste <strong>visible sur la carte</strong> (▲ avec sa destination et son tour d'arrivée) et avance d'étape en étape à chaque tour. Tu peux lancer jusqu'à <strong>3 flottes en transit</strong> en même temps, et agir à tes tours suivants : renforcer, tenir, ou lancer une autre flotte.</p>
+                        <p><strong>Le risque des longs trajets</strong> : pendant l'attente, la garnison visée se renforce à chaque tour et l'adversaire peut réagir (renforcer, contre-attaquer, prendre des planètes). L'estimation affiche donc tes chances aujourd'hui <em>et</em> à l'arrivée. La bataille est résolue avec les forces du moment de l'arrivée, pas celles du départ. Même règle pour l'IA en solo et pour le Joueur 2 en duo.</p>
+                        <p>À l'arrivée viennent l'orbite, le combat spatial, le débarquement et le combat au sol. L'estimation de victoire tient compte de la garnison, du terrain, des héros, de la tactique, de la flotte, du moral et de la difficulté. Rien n'est automatique.</p>
                     </article>
                     <article class="regle-carte">
                         <h4>🏳️ Retraite</h4>
@@ -131,7 +133,7 @@
                     </article>
                     <article class="regle-carte">
                         <h4>⚠ Contre-offensive et passage de tour</h4>
-                        <p>En solo, après ton action, l'IA peut attaquer tes planètes les plus faibles, ou ta capitale si elle est affaiblie. À deux joueurs, c'est l'autre humain qui décidera de sa riposte à son tour : regarde les garnisons, les héros défenseurs et les niveaux de menace avant de partir trop loin.</p>
+                        <p>En solo, après ton action, l'IA peut lancer une flotte contre tes planètes les plus faibles, ou ta capitale si elle est affaiblie : elle mettra elle aussi 1 à 3 tours à arriver, ce qui te laisse le temps de renforcer la planète visée (le journal et la carte ▲ te préviennent). À deux joueurs, c'est l'autre humain qui décidera de sa riposte à son tour : regarde les garnisons, les héros défenseurs et les niveaux de menace avant de partir trop loin.</p>
                         <p>Ta partie est sauvegardée automatiquement dans ce navigateur : tu pourras la reprendre après un rechargement.</p>
                     </article>
                 </div>
@@ -198,7 +200,7 @@
         </div>
         <p>Projet de fan, non affilié à Lucasfilm, Disney ou Star Wars.</p>
     </footer>
-    <script src="../js/guerre.js?v=8"></script>
+    <script src="../js/guerre.js?v=9"></script>
     <script src="../js/menu.js?v=7"></script>
 </body>
 </html>
