@@ -2742,3 +2742,60 @@ body::after { display: none; animation: none; }
 .carte-heros.mort strong { text-decoration: line-through; color: #f87171; }
 .journal-guerre .journal-pouvoir { color: #facc15; font-weight: 700; }
 .journal-guerre .journal-mort, .historique-guerre .journal-mort { color: #f87171; font-weight: 700; }
+
+/* Guerre v7 : mode solo/duo, duels libres, syndicats, ecran de passage */
+.note-miroir { color: #d4d4d8; margin: 4px 0 10px; }
+.histoire-alternative { border-left: 4px solid #facc15; background: rgba(250,204,21,.08); padding: 12px 14px; border-radius: 6px; }
+.ecran-passage { position: fixed; inset: 0; z-index: 1200; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(3,3,5,.96); }
+.ecran-passage[hidden] { display: none; }
+.passage-carte { max-width: 560px; width: 100%; text-align: center; background: #0b0b0d; border: 2px solid #e10600; border-radius: 14px; padding: 34px 28px; box-shadow: 0 0 44px rgba(0,0,0,.8); }
+.passage-carte h3 { font-family: Orbitron, sans-serif; font-size: 1.8rem; margin: 8px 0 14px; }
+.passage-carte p { color: #d4d4d8; line-height: 1.6; }
+#choix-mode .bouton-difficulte { min-width: min(320px, 100%); }
+@media (max-width: 620px) { .passage-carte { padding: 26px 18px; } .passage-carte h3 { font-size: 1.45rem; } }
+
+/* ===== Guerre v8 : carte galactique reelle, tres grande, hologramme rouge, zoom ===== */
+.carte-guerre-cadre { position: relative; }
+.carte-guerre { width: 100%; height: auto; aspect-ratio: 1 / 1; min-height: 0; max-height: none;
+  background:
+    radial-gradient(circle at 54% 41%, rgba(225,6,0,.20), transparent 42%),
+    radial-gradient(ellipse 70% 55% at 30% 20%, rgba(120,20,60,.16), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 82% 78%, rgba(225,6,0,.12), transparent 70%),
+    linear-gradient(160deg, #120303, #050505 55%, #0d0202);
+  box-shadow: 0 0 44px rgba(225,6,0,.22), inset 0 0 90px rgba(225,6,0,.10);
+  touch-action: pan-y; cursor: grab; }
+.carte-guerre.carte-zoomee { touch-action: none; cursor: grabbing; }
+.carte-guerre-monde { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform; }
+.fond-guerre { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.ligne-grille-guerre { stroke: rgba(255,70,50,.13); stroke-width: .12; }
+.etiquette-grille-guerre { fill: rgba(255,140,120,.75); font-size: 1.7px; font-family: Orbitron, sans-serif;
+  text-anchor: middle; }
+.anneau-region-guerre { fill: none; stroke: rgba(255,70,50,.20); stroke-width: .14; stroke-dasharray: 1.2 1; }
+.lueur-noyau-guerre { fill: rgba(255,42,31,.13); }
+.coeur-noyau-guerre { fill: rgba(255,90,70,.30); }
+.etoile-guerre { fill: #ff5040; }
+.nom-region-guerre { fill: rgba(255,150,130,.55); font-size: 2.1px; font-family: Orbitron, sans-serif;
+  letter-spacing: .18em; text-transform: uppercase; }
+.routes-guerre { z-index: 1; }
+.route-guerre { stroke: rgba(255,90,70,.30); }
+.planete-guerre .nom-planete, .planete-guerre .garnison-planete {
+  transform: translate(var(--etiquette-x, 0px), var(--etiquette-y, 0px)); white-space: nowrap; }
+.controles-zoom-guerre { position: absolute; top: 12px; right: 12px; z-index: 20; display: flex; gap: 6px; }
+.controles-zoom-guerre button { min-width: 48px; min-height: 48px; padding: 8px 14px; cursor: pointer;
+  font-family: Orbitron, sans-serif; font-weight: 800; font-size: 1.05rem; color: #ffd9d2;
+  background: rgba(20,4,4,.88); border: 1px solid rgba(255,90,70,.65); border-radius: 8px;
+  box-shadow: 0 4px 18px rgba(0,0,0,.6), 0 0 14px rgba(225,6,0,.25); }
+.controles-zoom-guerre button:hover, .controles-zoom-guerre button:focus-visible {
+  background: rgba(90,10,6,.92); outline: 2px solid #fff; outline-offset: 2px; }
+.aide-carte-guerre { color: #c9c9cf; line-height: 1.55; margin: 4px 0 0; }
+@media (max-width: 1120px) {
+  .carte-guerre { height: auto; min-height: 0; }
+}
+@media (max-width: 820px) {
+  .carte-guerre { height: auto; min-height: 0; }
+  .planete-guerre { min-width: 44px; }
+  .planete-guerre .nom-planete { font-size: .62rem; }
+  .planete-guerre .garnison-planete { font-size: .58rem; }
+  .controles-zoom-guerre { top: 8px; right: 8px; }
+  .controles-zoom-guerre button { min-width: 44px; min-height: 44px; padding: 6px 10px; }
+}
