@@ -382,6 +382,22 @@ function remonterALaCarte() {
   const carte = $("carte-guerre");
   if (carte) carte.scrollIntoView({ behavior:"smooth", block:"start" });
 }
+const mouvementReduit = () =>
+  window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let minuteurHaloEtape = null;
+function defilerVersEtape(id) {
+  const section = $(id);
+  if (!section) return;
+  // Apres le re-rendu des grilles : la section existe dans sa forme finale.
+  requestAnimationFrame(() => {
+    section.scrollIntoView({ behavior: mouvementReduit() ? "auto" : "smooth", block:"start" });
+    section.classList.remove("etape-surlignee");
+    void section.offsetWidth; // relance l'animation du halo
+    section.classList.add("etape-surlignee");
+    clearTimeout(minuteurHaloEtape);
+    minuteurHaloEtape = setTimeout(() => section.classList.remove("etape-surlignee"), 2000);
+  });
+}
 
 function couleurVariante(hex) {
   const n = parseInt(hex.slice(1), 16);
@@ -457,22 +473,36 @@ function afficherFactions() {
     : "<strong>Mode choisi : Solo</strong> — contre l'IA, avec choix de la difficulté.";
   const etapeDiff = $("etape-difficulte");
   if (etapeDiff) etapeDiff.hidden = modeChoisi === "duo";
-  const remplir = (idGrille, choisie, choisir) => {
+  const remplir = (idGrille, choisie, choisir, options) => {
     const grille = $(idGrille);
     if (!grille) return;
     grille.innerHTML = "";
-    FACTIONS.forEach(f => {
+    const opts = options || {};
+    (opts.liste || FACTIONS).forEach(f => {
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "carte-faction-guerre" + (choisie === f ? " choisie" : "");
+      const miroir = opts.miroirDe && f === opts.miroirDe;
+      b.className = "carte-faction-guerre" + (choisie === f ? " choisie" : "") + (miroir ? " carte-miroir" : "");
       b.style.setProperty("--couleur-faction", f.couleur);
-      b.innerHTML = carteFactionHTML(f);
-      b.addEventListener("click", () => { choisir(f); afficherFactions(); });
+      b.innerHTML = carteFactionHTML(f) + (miroir
+        ? `<span class="mention-guerre-civile">⚔ Même faction que le Joueur 1 — guerre civile (duel miroir)</span>` : "");
+      b.addEventListener("click", () => {
+        choisir(f);
+        afficherFactions();
+        if (opts.defilerVers) defilerVersEtape(opts.defilerVers);
+      });
       grille.appendChild(b);
     });
   };
-  remplir("grille-factions", factionChoisie, f => { factionChoisie = f; });
-  remplir("grille-factions-ennemie", factionEnnemieChoisie, f => { factionEnnemieChoisie = f; });
+  remplir("grille-factions", factionChoisie, f => { factionChoisie = f; },
+    { defilerVers:"section-faction-ennemie" });
+  // Ennemis : toutes les autres factions d'abord, la meme que le Joueur 1 en
+  // dernier (duel miroir / guerre civile toujours possible).
+  const ennemiesTriees = factionChoisie
+    ? [...FACTIONS.filter(f => f !== factionChoisie), factionChoisie]
+    : FACTIONS;
+  remplir("grille-factions-ennemie", factionEnnemieChoisie, f => { factionEnnemieChoisie = f; },
+    { liste:ennemiesTriees, miroirDe:factionChoisie, defilerVers:"section-etape-finale" });
   const miroir = $("note-miroir");
   if (miroir) miroir.textContent = factionChoisie && factionChoisie === factionEnnemieChoisie
     ? "Duel miroir autorisé : le second camp aura une teinte plus claire de la même couleur et prendra ses planètes de réserve lore."
@@ -485,7 +515,11 @@ function afficherFactions() {
     b.className = "bouton-choix bouton-difficulte" + (difficulteChoisie === d ? " choisi" : "");
     b.disabled = modeChoisi === "duo";
     b.innerHTML = `<strong>${d.nom}</strong><span>${modeChoisi === "duo" ? "Sans IA : la difficulté ne s'applique pas." : d.desc}</span>`;
-    b.addEventListener("click", () => { difficulteChoisie = d; afficherFactions(); });
+    b.addEventListener("click", () => {
+      difficulteChoisie = d;
+      afficherFactions();
+      defilerVersEtape("section-etape-finale");
+    });
     diff.appendChild(b);
   });
   const bouton = $("bouton-commencer");

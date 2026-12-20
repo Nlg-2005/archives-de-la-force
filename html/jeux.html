@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css?v=17">
+    <link rel="stylesheet" href="../css/style.css?v=18">
 </head>
 <body>
     <header class="barre-haut">
@@ -50,7 +50,7 @@
                     <p class="intro-choix-guerre">Commandant, la galaxie est à prendre. Choisis d'abord ton mode de jeu : seul contre l'ordinateur, ou à deux sur le même écran. Tu choisiras ensuite les deux factions, sans duel imposé.</p>
                     <div id="reprise-partie" class="reprise-partie" hidden></div>
                     <div id="choix-mode" class="grille-modes-guerre" role="group" aria-label="Choisir le mode de jeu"></div>
-                    <p class="menu-modes-note">Dans les deux modes : 9 factions, tous les duels possibles, héros des films, flottes qui mettent 1 à 3 tours à arriver et briefing « Et si… ? » avant la guerre.</p>
+                    <p class="menu-modes-note">Dans les deux modes : 12 factions, tous les duels possibles, héros des films, flottes qui mettent 1 à 3 tours à arriver et briefing « Et si… ? » avant la guerre.</p>
                 </div>
                 <div id="etape-factions" hidden>
                     <div class="barre-etape-guerre">
@@ -59,14 +59,18 @@
                     </div>
                     <h3>1. Faction du Joueur 1</h3>
                     <div id="grille-factions" class="grille-factions-guerre"></div>
-                    <h3 id="titre-faction-ennemie">2. Choisis la faction ennemie (aucun duel imposé)</h3>
-                    <p id="note-miroir" class="note-miroir"></p>
-                    <div id="grille-factions-ennemie" class="grille-factions-guerre"></div>
-                    <div id="etape-difficulte">
-                        <h3>3. Difficulté</h3>
-                        <div id="choix-difficulte" class="rangee-boutons" role="group" aria-label="Difficulté"></div>
-                    </div>
-                    <button type="button" id="bouton-commencer" class="bouton-guerre bouton-grand" disabled>Commencer la guerre</button>
+                    <section id="section-faction-ennemie" class="etape-guerre" aria-labelledby="titre-faction-ennemie">
+                        <h3 id="titre-faction-ennemie">2. Choisis la faction ennemie (aucun duel imposé)</h3>
+                        <p id="note-miroir" class="note-miroir"></p>
+                        <div id="grille-factions-ennemie" class="grille-factions-guerre"></div>
+                    </section>
+                    <section id="section-etape-finale" class="etape-guerre" aria-label="Difficulté et lancement de la guerre">
+                        <div id="etape-difficulte">
+                            <h3>3. Difficulté</h3>
+                            <div id="choix-difficulte" class="rangee-boutons" role="group" aria-label="Difficulté"></div>
+                        </div>
+                        <button type="button" id="bouton-commencer" class="bouton-guerre bouton-grand" disabled>Commencer la guerre</button>
+                    </section>
                 </div>
             </div>
 
@@ -213,7 +217,7 @@
         </div>
         <p>Projet de fan, non affilié à Lucasfilm, Disney ou Star Wars.</p>
     </footer>
-    <script src="../js/guerre.js?v=11"></script>
+    <script src="../js/guerre.js?v=12"></script>
     <script src="../js/menu.js?v=7"></script>
 </body>
 </html>

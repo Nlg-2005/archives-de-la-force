@@ -2865,3 +2865,17 @@ body::after { display: none; animation: none; }
   .carte-mode-guerre { transition: none; }
   .carte-mode-guerre:hover { transform: none; }
 }
+
+/* ===== Guerre v12 : defilement auto vers l'etape suivante, halo, duel miroir ===== */
+.etape-guerre { scroll-margin-top: 18px; border-radius: 14px; padding: 6px 14px 2px; margin: 0 -14px; }
+.etape-guerre.etape-surlignee { animation: halo-etape-guerre 2s ease-out; }
+@keyframes halo-etape-guerre {
+  0% { box-shadow: 0 0 0 2px rgba(250,204,21,.95), 0 0 42px rgba(250,204,21,.55); }
+  100% { box-shadow: 0 0 0 2px rgba(250,204,21,0), 0 0 42px rgba(250,204,21,0); }
+}
+.carte-faction-guerre.carte-miroir { border-style: dashed; }
+.mention-guerre-civile { color: #facc15; font-weight: 800; font-size: .9rem; }
+@media (prefers-reduced-motion: reduce) {
+  .etape-guerre.etape-surlignee { animation: none;
+    box-shadow: 0 0 0 2px rgba(250,204,21,.8); }
+}
