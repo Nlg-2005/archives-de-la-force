@@ -114,19 +114,46 @@ const FACTIONS = [
     ],
     puissance:1.42, nombre:0.65, moral:88, credits:60, flotte:75,
     speciale:{ nom:"Assaut en jetpack", desc:"Les guerriers tombent du ciel au cœur des lignes ennemies.", bonus:1.38, cout:10 } },
-  { id:"syndicats", nom:"Syndicats du crime", couleur:"#2dd4bf", capitale:"Tatooine", base:"Tatooine", depart:["Tatooine","Takodana","Bespin"], reserves:["Corellia","Jakku","Scarif","Naboo"], rival:"empire",
-    desc:"Cartel des Hutts, Syndicat Pyke, Crimson Dawn et Soleil Noir réunis : l'argent, la peur et les primes font la loi.",
-    unites:["vaisseaux de contrebandiers","chasseurs de primes","gardes gamorréens","tueurs du Soleil Noir","droïdes de sécurité des Hutts"],
+  { id:"hutts", nom:"Cartel des Hutts", couleur:"#2dd4bf", capitale:"Tatooine", base:"Tatooine", depart:["Tatooine","Takodana","Bespin"], reserves:["Corellia","Jakku","Scarif","Naboo"], rival:"aube-ecarlate",
+    desc:"Le cartel de Jabba : palais, gardes gamorréens et primes. L'argent achète tout, même la victoire.",
+    unites:["barges et vaisseaux de contrebandiers","gardes gamorréens","chasseurs de primes","droïdes de sécurité des Hutts","tueurs à gages"],
     heros:[
       { nom:"Jabba le Hutt", titre:"Seigneur du crime de Tatooine", desc:"Il ne se bat pas : il paie, menace et fait disparaître les problèmes.", puissance:1.08, pertes:0.9, moral:6 },
-      { nom:"Dark Maul", titre:"Chef secret de Crimson Dawn", desc:"Derrière les syndicats, sa haine tire les ficelles.", puissance:1.26, pertes:1.08, moral:1 },
-      { nom:"Qi'ra", titre:"Lieutenante de Crimson Dawn", desc:"Élégante, froide, toujours un coup d'avance dans les négociations.", puissance:1.16, pertes:0.72, moral:4 },
+      { nom:"Bib Fortuna", titre:"Majordome de Jabba", desc:"Il connaît tous les secrets du palais et tous les prix.", puissance:1.1, pertes:0.78, moral:3 },
       { nom:"Cad Bane", titre:"Chasseur de primes duane", desc:"Le meilleur de la galaxie : aucune prime ne lui échappe.", puissance:1.22, pertes:0.7, moral:2 },
-      { nom:"Boba Fett", titre:"Héritier du trône de Jabba", desc:"Respect par la peur : il tient Mos Espa d'une main de fer.", puissance:1.2, pertes:0.76, moral:4 },
+      { nom:"Boba Fett", titre:"Héritier du trône de Jabba", desc:"Respect par la peur : il tient Mos Espa d'une main de fer.", puissance:1.2, pertes:0.76, moral:4 }
+    ],
+    puissance:0.9, nombre:1.05, moral:65, credits:95, flotte:78,
+    speciale:{ nom:"Prime sur la tête", desc:"Une prime énorme attire chasseurs de primes et traîtres dans le camp adverse.", bonus:1.3, cout:5 } },
+  { id:"aube-ecarlate", nom:"Aube écarlate", couleur:"#c1123f", capitale:"Corellia", base:"Corellia", depart:["Corellia","Jakku","Takodana"], reserves:["Bespin","Naboo","Scarif","Tatooine"], rival:"hutts",
+    desc:"Crimson Dawn : le syndicat fantôme de Maul, élégant en surface, impitoyable en dessous.",
+    unites:["yachts de guerre de Crimson Dawn","tueurs en armure écarlate","contrebandiers de coaxium","espions et infiltrés","gardes de Dryden Vos"],
+    heros:[
+      { nom:"Dark Maul", titre:"Chef secret de l'Aube écarlate", desc:"Derrière le syndicat, sa haine tire les ficelles.", puissance:1.26, pertes:1.08, moral:1 },
+      { nom:"Qi'ra", titre:"Lieutenante de Crimson Dawn", desc:"Élégante, froide, toujours un coup d'avance dans les négociations.", puissance:1.16, pertes:0.72, moral:4 },
       { nom:"Dryden Vos", titre:"Visage public de Crimson Dawn", desc:"Charme de cour et cruauté de prédateur, yacht de guerre à l'appui.", puissance:1.13, pertes:0.85, moral:3 }
     ],
-    puissance:0.92, nombre:1.05, moral:68, credits:95, flotte:82,
-    speciale:{ nom:"Prime sur la tête", desc:"Une prime énorme attire chasseurs de primes et traîtres dans le camp adverse.", bonus:1.3, cout:5 } }
+    puissance:1.0, nombre:0.9, moral:72, credits:85, flotte:80,
+    speciale:{ nom:"Ombre de l'Aube", desc:"Assassinats et trahisons préparés de longue date : l'ennemi s'effondre de l'intérieur.", bonus:1.32, cout:5 } },
+  { id:"pyke", nom:"Syndicat Pyke", couleur:"#b45309", capitale:"Bespin", base:"Bespin", depart:["Bespin","Felucia","Dagobah"], reserves:["Takodana","Endor","Naboo","Utapau"], rival:"hutts",
+    desc:"Les maîtres de l'épice de Kessel : des routes secrètes, des convois armés et aucun scrupule.",
+    unites:["convois d'épice blindés","soldats pykes masqués","chasseurs d'escorte","mercenaires des routes","droïdes de manutention armés"],
+    heros:[
+      { nom:"Lom Pyke", titre:"Chef du Syndicat Pyke", desc:"Il contrôle l'épice, donc il contrôle les routes et les prix.", puissance:1.12, pertes:0.82, moral:5 },
+      { nom:"Marg Krim", titre:"Baron de l'épice", desc:"Négociateur impitoyable : chaque convoi arrive, quoi qu'il en coûte.", puissance:1.14, pertes:0.78, moral:3 }
+    ],
+    puissance:0.88, nombre:1.1, moral:60, credits:90, flotte:72,
+    speciale:{ nom:"Convoi d'épice armé", desc:"Les convois arrivent en force, escortés jusqu'aux dents : renforts et crédits au front.", bonus:1.26, cout:5 } },
+  { id:"soleil-noir", nom:"Soleil Noir", couleur:"#7c3aed", capitale:"Coruscant", base:"Coruscant", depart:["Coruscant","Mustafar","Scarif"], reserves:["Alderaan","Corellia","Naboo","Bespin"], rival:"empire",
+    desc:"Black Sun : le syndicat le plus ancien et le plus tentaculaire, infiltré jusque dans le Sénat.",
+    unites:["vaisseaux du Soleil Noir","tueurs professionnels","gardes du Prince Xizor","réseaux d'espions","mercenaires Vigo"],
+    heros:[
+      { nom:"Prince Xizor", titre:"Chef du Soleil Noir", desc:"Presque aussi puissant que l'Empereur, et il le sait.", puissance:1.16, pertes:0.8, moral:6 },
+      { nom:"Guri", titre:"Droïde assassin humanoïde", desc:"Parfaite, froide, mortelle : la garde du corps de Xizor.", puissance:1.2, pertes:0.7, moral:2 },
+      { nom:"Ziton Moj", titre:"Vigo du Soleil Noir", desc:"Il tient les bas-fonds et fait taire les témoins.", puissance:1.12, pertes:0.8, moral:3 }
+    ],
+    puissance:0.98, nombre:0.95, moral:70, credits:88, flotte:84,
+    speciale:{ nom:"Réseau du Soleil Noir", desc:"Espions, pots-de-vin et tueurs partout : les défenses ennemies sont vendues d'avance.", bonus:1.3, cout:10 } }
 ];
 
 
@@ -176,6 +203,12 @@ const POUVOIRS = {
   "Qi'ra":{ nom:"Négociation mortelle", desc:"Elle retourne un officier ennemi au moment décisif", chance:0.65, puissance:1.08, pertes:0.72, moral:2 },
   "Cad Bane":{ nom:"Prime impossible", desc:"Il capture ou abat le commandant adverse en pleine bataille", chance:0.65, puissance:1.11, pertes:0.72, moral:1 },
   "Dryden Vos":{ nom:"Cruauté raffinée", desc:"La peur de Crimson Dawn brise le moral des défenseurs", chance:0.6, puissance:1.08, pertes:0.88, moral:3 },
+  "Bib Fortuna":{ nom:"Secrets du palais", desc:"Il sait qui a peur, qui doit de l'argent, et à qui", chance:0.65, puissance:1.06, pertes:0.8, moral:2 },
+  "Prince Xizor":{ nom:"Pouvoir dans l'ombre du trône", desc:"Ses réseaux ouvrent les portes avant l'assaut", chance:0.65, puissance:1.08, pertes:0.8, moral:4 },
+  "Guri":{ nom:"Assassin parfaite", desc:"Elle traverse les lignes et abat les officiers un par un", chance:0.65, puissance:1.11, pertes:0.72, moral:1 },
+  "Ziton Moj":{ nom:"Terreur des bas-fonds", desc:"Les défenseurs savent ce qui arrive à ceux qui résistent", chance:0.6, puissance:1.08, pertes:0.85, moral:3 },
+  "Lom Pyke":{ nom:"Routes de l'épice", desc:"Ses convois ravitaillent le front en pleine bataille", chance:0.65, puissance:1.06, pertes:0.8, moral:3 },
+  "Marg Krim":{ nom:"« L'épice doit circuler »", desc:"Aucun blocus ne tient devant ses escortes armées", chance:0.65, puissance:1.08, pertes:0.78, moral:2 },
   "Fennec Shand":{ nom:"Tir de précision mortel", desc:"Un tir, une cible, aucun gaspillage", chance:0.7, puissance:1.07, pertes:0.68, moral:1 }
 };
 FACTIONS.forEach(f => f.heros.forEach(h => { h.pouvoir = POUVOIRS[h.nom] || null; }));
@@ -245,7 +278,10 @@ const BRIEFINGS = {
   "premier-ordre":"Le Premier Ordre veut terminer l'œuvre de l'Empire. La Résistance tient encore quelques mondes et des héros dangereux : brise-la avant que l'espoir ne rallie la galaxie.",
   "resistance":"La Résistance est minuscule face au Premier Ordre. Chaque crédit, chaque pilote et chaque planète riche comptent. Tiens Ahch-To, rallie des mondes et frappe là où l'ennemi ne t'attend pas.",
   "mandaloriens":"Les clans se rassemblent sous la bannière de Mandalore. Peu nombreux mais redoutables, les guerriers au beskar doivent prendre des mondes riches sans disperser leurs forces.",
-  "syndicats":"Les syndicats ne veulent pas gouverner la galaxie : ils veulent la posséder par l'argent. Riche en crédits mais moins disciplinée, leur armée de primes et de contrebandiers doit acheter, corrompre et frapper vite avant qu'une vraie armée ne les écrase."
+  "hutts":"Le Cartel des Hutts ne veut pas gouverner la galaxie : il veut la posséder par l'argent. Le plus riche des camps, mais ses gardes et chasseurs de primes doivent acheter, corrompre et frapper vite avant qu'une vraie armée ne les écrase.",
+  "aube-ecarlate":"L'Aube écarlate avance masquée : Maul tire les ficelles, Qi'ra négocie, Dryden Vos sourit. Peu de héros, mais chacun vaut une armée d'ombres : frappe les routes et les capitales avant qu'on comprenne qui t'a trahi.",
+  "pyke":"Le Syndicat Pyke vit de l'épice et des routes secrètes. Riche et nombreux, ses convois armés doivent prendre des mondes de passage et tenir les carrefours, car sans routes, pas d'épice, et sans épice, pas de syndicat.",
+  "soleil-noir":"Le Soleil Noir est partout : Sénat, bas-fonds, cours des Hutts. Le Prince Xizor veut prouver qu'il vaut l'Empereur. Espions et tueurs d'abord, armées ensuite : corromps les défenses, puis prends les mondes riches."
 };
 const CLE_SAUVEGARDE = "archives-force-guerre-v4"; // cle conservee : anciennes sauvegardes solo relues
 let reglesDepuisGuerre = false;
@@ -440,7 +476,7 @@ function afficherFactions() {
   const miroir = $("note-miroir");
   if (miroir) miroir.textContent = factionChoisie && factionChoisie === factionEnnemieChoisie
     ? "Duel miroir autorisé : le second camp aura une teinte plus claire de la même couleur et prendra ses planètes de réserve lore."
-    : "Tous les duels sont possibles : Empire contre République, Empire contre Séparatistes, Syndicats contre qui tu veux…";
+    : "Tous les duels sont possibles : Empire contre République, Empire contre Séparatistes, Cartel des Hutts contre Aube écarlate, Pyke contre Soleil Noir, qui tu veux…";
   const diff = $("choix-difficulte");
   diff.innerHTML = "";
   DIFFICULTES.forEach(d => {
@@ -534,7 +570,7 @@ function nouvelleCampagne(options) {
 // ---- Histoire alternative : justification de CHAQUE duel possible ----
 const BORDS = { "republique":"lumiere", "rebelles":"lumiere", "nouvelle-republique":"lumiere", "resistance":"lumiere",
   "separatistes":"obscur", "empire":"obscur", "premier-ordre":"obscur",
-  "mandaloriens":"independant", "syndicats":"independant" };
+  "mandaloriens":"independant", "hutts":"crime", "aube-ecarlate":"crime", "pyke":"crime", "soleil-noir":"crime" };
 const DUELS_CANON = {
   "republique|separatistes":"C'est la Guerre des Clones des films : la République et ses Jedi contre la Confédération et ses droïdes, pendant que Sidious manipule les deux camps.",
   "separatistes|republique":"C'est la Guerre des Clones des films : la Confédération refuse la tutelle de Coruscant et lance ses armées de droïdes contre les clones et les Jedi.",
@@ -568,9 +604,13 @@ function texteHistoireAlternative(f1, f2, cap1, cap2) {
   } else if (f1.id === "mandaloriens" || f2.id === "mandaloriens") {
     const autre = f1.id === "mandaloriens" ? f2 : f1;
     coeur = `Et si les clans déclaraient la guerre pour Mandalore ? ${autre.nom} cherche à contrôler les routes, le beskar ou les guerriers mandaloriens ; les clans répondent comme toujours : par les armes, jetpacks au dos, ${h1} face à ${h2}.`;
-  } else if (f1.id === "syndicats" || f2.id === "syndicats") {
-    const autre = f1.id === "syndicats" ? f2 : f1;
-    coeur = `Et si les syndicats achetaient la galaxie ? ${autre.nom} cherche à fermer les routes de contrebande et briser les Hutts, les Pykes, Crimson Dawn et le Soleil Noir ; eux répondent par les primes, la corruption et les chasseurs de primes, ${h1} face à ${h2}.`;
+  } else if (BORDS[f1.id] === "crime" && BORDS[f2.id] === "crime") {
+    coeur = `Et si la guerre des cartels embrasait la galaxie ? ${f1.nom} et ${f2.nom} se disputent les routes de contrebande, l'épice, les primes et les mondes qui paient : pas d'idéologie, pas de Force, juste l'argent et la peur, ${h1} face à ${h2}, et un seul syndicat survivra pour taxer la Bordure Extérieure.`;
+  } else if (BORDS[f1.id] === "crime" || BORDS[f2.id] === "crime") {
+    const crime = BORDS[f1.id] === "crime" ? f1 : f2;
+    const autre = crime === f1 ? f2 : f1;
+    const enjeu = { "hutts":"briser le palais de Jabba et ses primes", "aube-ecarlate":"démasquer le syndicat fantôme de Maul", "pyke":"couper les routes de l'épice de Kessel", "soleil-noir":"purger les réseaux du Prince Xizor" }[crime.id];
+    coeur = `Et si ${autre.nom} déclarait la guerre au crime organisé ? Il faut ${enjeu} ; ${crime.nom} répond par la corruption, les chasseurs de primes et les trahisons, ${h1} face à ${h2}.`;
   } else {
     coeur = `Et si deux époques de la galaxie se rencontraient sur le champ de bataille ? ${f1.nom}, menée par ${h1}, affronte ${f2.nom} et ${h2} : un duel que les films n'ont jamais montré, où chaque camp découvre les armes et les héros d'un autre âge.`;
   }
@@ -653,10 +693,14 @@ function sauvegarderPartie() {
     localStorage.setItem(CLE_SAUVEGARDE, JSON.stringify(data));
   } catch (e) { /* sauvegarde indisponible : le jeu continue sans bloquer */ }
 }
+function migrerIdFaction(id) { return id === "syndicats" ? "hutts" : id; } // ancienne faction unique -> Cartel des Hutts
 function lireSauvegarde() {
   try {
     const brut = localStorage.getItem(CLE_SAUVEGARDE);
-    return brut ? JSON.parse(brut) : null;
+    if (!brut) return null;
+    const data = JSON.parse(brut);
+    if (data) { data.factionId = migrerIdFaction(data.factionId); data.factionEnnemieId = migrerIdFaction(data.factionEnnemieId); }
+    return data;
   } catch (e) { return null; }
 }
 function effacerSauvegarde() {
