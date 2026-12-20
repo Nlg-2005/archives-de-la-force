@@ -2726,3 +2726,12 @@ body::after { display: none; animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .bouton-remonter-carte, .page-jeux .bouton-guerre { transition: none; }
 }
+
+/* ===== Guerre Galactique v5 : beaucoup de heros par faction ===== */
+.grille-heros { grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 8px; }
+.carte-heros { padding: 9px 11px; font-size: .88rem; }
+.carte-heros .stats-heros { color: #d4d4d8; font-size: .74rem; font-weight: 700; letter-spacing: .01em; }
+@media (max-width: 520px) {
+  .grille-heros { grid-template-columns: 1fr; }
+  .carte-heros { padding: 10px 12px; font-size: .92rem; }
+}

@@ -7,7 +7,10 @@ const FACTIONS = [
     heros:[
       { nom:"Obi-Wan Kenobi", titre:"Maître Jedi, le Négociateur", desc:"Calme et défense parfaite : moins de pertes, moral solide.", puissance:1.12, pertes:0.75, moral:4 },
       { nom:"Anakin Skywalker", titre:"Le héros sans peur", desc:"Assaut fulgurant : grosse puissance, mais il fonce tête baissée.", puissance:1.28, pertes:1.15, moral:2 },
-      { nom:"Yoda", titre:"Grand Maître de l'Ordre", desc:"Sagesse et Force : les troupes tiennent bon, le moral grimpe.", puissance:1.18, pertes:0.85, moral:8 }
+      { nom:"Yoda", titre:"Grand Maître de l'Ordre", desc:"Sagesse et Force : les troupes tiennent bon, le moral grimpe.", puissance:1.18, pertes:0.85, moral:8 },
+      { nom:"Ahsoka Tano", titre:"Padawan d'Anakin", desc:"Rapide et imprévisible : elle perce les lignes sans s'y enliser.", puissance:1.16, pertes:0.75, moral:5 },
+      { nom:"Mace Windu", titre:"Maître du Conseil Jedi", desc:"Vaapad et autorité : assaut dur, pertes assumées.", puissance:1.24, pertes:0.9, moral:4 },
+      { nom:"Capitaine Rex", titre:"Commandant de la 501e", desc:"Le meilleur des clones : discipline et moral au front.", puissance:1.14, pertes:0.8, moral:6 }
     ],
     puissance:1.0, nombre:1.1, moral:75, credits:70, flotte:105,
     speciale:{ nom:"Charge Jedi", desc:"Les Jedi mènent l'assaut au sol : gros bonus au débarquement.", bonus:1.32, cout:10 } },
@@ -17,7 +20,10 @@ const FACTIONS = [
     heros:[
       { nom:"Général Grievous", titre:"Chasseur de Jedi", desc:"Terreur au sol : puissance brute, pertes lourdes assumées.", puissance:1.25, pertes:1.2, moral:0 },
       { nom:"Comte Dooku", titre:"Seigneur Tyranus", desc:"Stratège froid : bataille précise, peu de gaspillage.", puissance:1.18, pertes:0.8, moral:3 },
-      { nom:"Asajj Ventress", titre:"Assassin du côté obscur", desc:"Frappes dans l'ombre : efficace et économe en troupes.", puissance:1.15, pertes:0.7, moral:1 }
+      { nom:"Asajj Ventress", titre:"Assassin du côté obscur", desc:"Frappes dans l'ombre : efficace et économe en troupes.", puissance:1.15, pertes:0.7, moral:1 },
+      { nom:"Dark Maul", titre:"Seigneur Sith à double lame", desc:"Haine pure : il taille dans les rangs, sans pitié ni prudence.", puissance:1.27, pertes:1.1, moral:1 },
+      { nom:"Nute Gunray", titre:"Vice-roi de la Fédération du commerce", desc:"Lâche mais riche : ses crédits paient les armées de droïdes.", puissance:1.06, pertes:0.95, moral:2 },
+      { nom:"Wat Tambor", titre:"Contremaître du Techno-Syndicat", desc:"Ses usines produisent sans fin : la machine de guerre tourne.", puissance:1.12, pertes:0.85, moral:1 }
     ],
     puissance:0.85, nombre:1.5, moral:62, credits:80, flotte:125,
     speciale:{ nom:"Vague de droïdes", desc:"On noie l'ennemi sous le nombre : pression énorme.", bonus:1.24, cout:5 } },
@@ -27,7 +33,9 @@ const FACTIONS = [
     heros:[
       { nom:"Dark Vador", titre:"Seigneur Sith, poing de l'Empereur", desc:"Sa seule présence brise les lignes ennemies.", puissance:1.32, pertes:0.9, moral:5 },
       { nom:"Empereur Palpatine", titre:"Maître de la galaxie", desc:"La peur gouverne : moral des troupes au maximum.", puissance:1.15, pertes:0.95, moral:10 },
-      { nom:"Grand Amiral Thrawn", titre:"Le stratège chiss", desc:"Il a étudié l'ennemi : bataille chirurgicale, pertes minimales.", puissance:1.2, pertes:0.65, moral:3 }
+      { nom:"Grand Amiral Thrawn", titre:"Le stratège chiss", desc:"Il a étudié l'ennemi : bataille chirurgicale, pertes minimales.", puissance:1.2, pertes:0.65, moral:3 },
+      { nom:"Grand Moff Tarkin", titre:"Gouverneur de la Bordure Extérieure", desc:"La doctrine de la peur : efficace, mais les pertes ne comptent pas.", puissance:1.14, pertes:1.05, moral:6 },
+      { nom:"Général Veers", titre:"Commandant des AT-AT", desc:"L'assaut blindé parfait, comme sur Hoth.", puissance:1.18, pertes:0.85, moral:3 }
     ],
     puissance:1.18, nombre:1.05, moral:80, credits:75, flotte:118,
     speciale:{ nom:"Bombardement orbital", desc:"Les destroyers rasent les défenses depuis l'orbite.", bonus:1.38, cout:15 } },
@@ -37,7 +45,10 @@ const FACTIONS = [
     heros:[
       { nom:"Luke Skywalker", titre:"Le dernier Jedi", desc:"Un tir impossible, un moral qui s'envole.", puissance:1.24, pertes:0.85, moral:7 },
       { nom:"Leia Organa", titre:"Princesse et générale", desc:"Elle tient la Rébellion ensemble, même sous le feu.", puissance:1.1, pertes:0.8, moral:10 },
-      { nom:"Han Solo", titre:"Contrebandier devenu héros", desc:"Imprévisible : coups audacieux, pertes limitées.", puissance:1.16, pertes:0.7, moral:4 }
+      { nom:"Han Solo", titre:"Contrebandier devenu héros", desc:"Imprévisible : coups audacieux, pertes limitées.", puissance:1.16, pertes:0.7, moral:4 },
+      { nom:"Chewbacca", titre:"Le Wookiee du Faucon", desc:"Force brute et loyauté : il arrache les lignes ennemies.", puissance:1.18, pertes:0.8, moral:5 },
+      { nom:"Amiral Ackbar", titre:"Commandant de la flotte rebelle", desc:"Vétéran Mon Calamari des grandes batailles spatiales.", puissance:1.17, pertes:0.75, moral:4 },
+      { nom:"Lando Calrissian", titre:"Le joueur devenu général", desc:"Charme et bluff : l'ennemi ne voit jamais le coup venir.", puissance:1.13, pertes:0.75, moral:5 }
     ],
     puissance:1.02, nombre:0.9, moral:90, credits:55, flotte:80,
     speciale:{ nom:"Frappe éclair", desc:"Attaque surprise puis repli : très efficace, peu de pertes.", bonus:1.3, cout:5 } },
@@ -45,9 +56,11 @@ const FACTIONS = [
     desc:"L'héritière de la Rébellion, devenue un État : flotte régulière et pilotes d'élite.",
     unites:["croiseurs de la Nouvelle République","X-wing T-70","soldats de la République","frégates Nebulon","escadrons de chasse"],
     heros:[
-      { nom:"Leia Organa", titre:"Générale et sénatrice", desc:"Autorité naturelle : moral et discipline.", puissance:1.12, pertes:0.8, moral:9 },
+      { nom:"Leia Organa", titre:"Générale Organa, sénatrice", desc:"Autorité naturelle : moral et discipline.", puissance:1.12, pertes:0.8, moral:9 },
       { nom:"Amiral Ackbar", titre:"Le piège, il le voit venir", desc:"Vétéran des grandes batailles spatiales.", puissance:1.18, pertes:0.75, moral:4 },
-      { nom:"Mon Mothma", titre:"Chancelière", desc:"La République derrière elle : crédits et moral.", puissance:1.05, pertes:0.9, moral:8 }
+      { nom:"Mon Mothma", titre:"Chancelière", desc:"La République derrière elle : crédits et moral.", puissance:1.05, pertes:0.9, moral:8 },
+      { nom:"Wedge Antilles", titre:"As de l'Escadron Rogue", desc:"Le pilote qui a survécu aux deux Étoiles de la Mort.", puissance:1.19, pertes:0.72, moral:4 },
+      { nom:"Hera Syndulla", titre:"Générale, pilote du Ghost", desc:"Elle a libéré Lothal : meneuse née, moral de fer.", puissance:1.16, pertes:0.78, moral:6 }
     ],
     puissance:1.05, nombre:1.0, moral:78, credits:70, flotte:98,
     speciale:{ nom:"Escadron d'élite", desc:"Les meilleurs pilotes de la galaxie ouvrent la voie.", bonus:1.3, cout:10 } },
@@ -57,7 +70,9 @@ const FACTIONS = [
     heros:[
       { nom:"Kylo Ren", titre:"Maître des Chevaliers de Ren", desc:"Colère dévastatrice, difficile à canaliser.", puissance:1.3, pertes:1.1, moral:3 },
       { nom:"Général Hux", titre:"L'orateur fanatique", desc:"Discours et discipline de fer : le moral tient.", puissance:1.1, pertes:0.9, moral:8 },
-      { nom:"Capitaine Phasma", titre:"L'armure chromée", desc:"Ses stormtroopers ne reculent jamais.", puissance:1.18, pertes:0.85, moral:5 }
+      { nom:"Capitaine Phasma", titre:"L'armure chromée", desc:"Ses stormtroopers ne reculent jamais.", puissance:1.18, pertes:0.85, moral:5 },
+      { nom:"Empereur Palpatine", titre:"L'Empereur ressuscité d'Exegol", desc:"Depuis les ombres, il tire toutes les ficelles.", puissance:1.24, pertes:0.95, moral:8 },
+      { nom:"Snoke", titre:"Guide Suprême", desc:"Voix dans la tête de Kylo : la peur comme discipline.", puissance:1.18, pertes:1.0, moral:5 }
     ],
     puissance:1.2, nombre:1.0, moral:85, credits:65, flotte:103,
     speciale:{ nom:"Terreur absolue", desc:"La peur brise le moral ennemi avant le premier tir.", bonus:1.33, cout:10 } },
@@ -67,7 +82,11 @@ const FACTIONS = [
     heros:[
       { nom:"Rey", titre:"La Jedi de Jakku", desc:"La Force est avec elle, et avec ses troupes.", puissance:1.26, pertes:0.85, moral:7 },
       { nom:"Poe Dameron", titre:"Le meilleur pilote de la Résistance", desc:"As de l'espace : l'orbite lui appartient.", puissance:1.2, pertes:0.75, moral:5 },
-      { nom:"Finn", titre:"Le stormtrooper repenti", desc:"Il connaît l'ennemi de l'intérieur.", puissance:1.12, pertes:0.8, moral:6 }
+      { nom:"Finn", titre:"Le stormtrooper repenti", desc:"Il connaît l'ennemi de l'intérieur.", puissance:1.12, pertes:0.8, moral:6 },
+      { nom:"Leia Organa", titre:"Générale de la Résistance", desc:"L'âme de la Résistance : on ne lâche rien devant elle.", puissance:1.12, pertes:0.8, moral:10 },
+      { nom:"Rose Tico", titre:"Mécanicienne au grand cœur", desc:"Elle répare tout, même le moral des troupes.", puissance:1.08, pertes:0.8, moral:7 },
+      { nom:"Han Solo", titre:"Le contrebandier légendaire", desc:"Il revient toujours au pire moment, Faucon en tête.", puissance:1.16, pertes:0.7, moral:4 },
+      { nom:"Chewbacca", titre:"Copilote du Faucon Millenium", desc:"200 ans de guerre : rien ne l'arrête.", puissance:1.18, pertes:0.8, moral:5 }
     ],
     puissance:0.98, nombre:0.82, moral:95, credits:50, flotte:70,
     speciale:{ nom:"Dernier espoir", desc:"Quand tout semble perdu, la Résistance se bat deux fois plus fort.", bonus:1.42, cout:5 } },
@@ -77,7 +96,9 @@ const FACTIONS = [
     heros:[
       { nom:"Bo-Katan Kryze", titre:"Héritière de Mandalore", desc:"Elle mène les clans au combat, jetpack au dos.", puissance:1.24, pertes:0.85, moral:6 },
       { nom:"Din Djarin", titre:"Le Mandalorien", desc:"« Telle est la voie. » Calme, précis, implacable.", puissance:1.2, pertes:0.7, moral:4 },
-      { nom:"Boba Fett", titre:"Le chasseur de primes légendaire", desc:"Il ne rate jamais sa cible. Jamais.", puissance:1.22, pertes:0.75, moral:3 }
+      { nom:"Boba Fett", titre:"Le chasseur de primes légendaire", desc:"Il ne rate jamais sa cible. Jamais.", puissance:1.22, pertes:0.75, moral:3 },
+      { nom:"Sabine Wren", titre:"Guerrière et artiste du clan Wren", desc:"Explosifs, jetpack et couleurs : l'assaut en spectacle.", puissance:1.17, pertes:0.78, moral:5 },
+      { nom:"Fennec Shand", titre:"Assassin d'élite", desc:"Un tir, une cible : chirurgicale et économe.", puissance:1.15, pertes:0.68, moral:2 }
     ],
     puissance:1.42, nombre:0.65, moral:88, credits:60, flotte:75,
     speciale:{ nom:"Assaut en jetpack", desc:"Les guerriers tombent du ciel au cœur des lignes ennemies.", bonus:1.38, cout:10 } }
@@ -496,7 +517,7 @@ function herosDefenseurDe(p) {
   return dispo[miennes.indexOf(p) % dispo.length];
 }
 function initiales(nom) {
-  return nom.replace(/^(Général|Comte|Capitaine|Amiral|Grand Amiral|Empereur|Dark) /, "")
+  return nom.replace(/^(Général|Générale|Grand Moff|Comte|Capitaine|Amiral|Grand Amiral|Empereur|Dark) /, "")
     .split(/[ -]/).filter(Boolean).slice(0,2).map(m => m[0]).join("").toUpperCase();
 }
 function noterHistorique(texte, classe) {
@@ -629,8 +650,11 @@ function afficherTout() {
       b.className = "carte-heros" + (herosChoisi === h ? " choisi" : "") + (h.indisponible > 0 ? " blesse" : "");
       b.style.setProperty("--couleur-faction", f.couleur);
       b.disabled = h.indisponible > 0 || enBataille;
+      const bonusP = Math.round((h.puissance - 1) * 100);
+      const bonusPertes = Math.round((1 - h.pertes) * 100);
       b.innerHTML = `<strong>${h.nom}</strong><span>${h.titre}</span>
-        <span class="forces">${h.indisponible > 0 ? "Blessé — de retour dans " + h.indisponible + " tour(s)." : h.desc}</span>`;
+        <span class="forces">${h.indisponible > 0 ? "Blessé — de retour dans " + h.indisponible + " tour(s)." : h.desc}</span>
+        <span class="stats-heros">Puissance +${bonusP}% · Pertes ${bonusPertes >= 0 ? "-" + bonusPertes : "+" + Math.abs(bonusPertes)}% · Moral +${h.moral}</span>`;
       b.addEventListener("click", () => { herosChoisi = h; afficherTout(); });
       zoneH.appendChild(b);
     });
