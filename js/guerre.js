@@ -1327,6 +1327,8 @@ function fondGuerreSVG() {
   $("bouton-defendre").hidden = !(cible && cible.proprietaire === propActif);
   $("bouton-defendre").disabled = actif.credits < 15 || enBataille || etat.fini;
   $("bouton-passer").disabled = enBataille || etat.fini;
+  const boutonFinHaut = $("bouton-fin-tour-haut");
+  if (boutonFinHaut) boutonFinHaut.disabled = enBataille || etat.fini;
   const conseil = $("conseil-stratege");
   if (conseil) { conseil.textContent = conseilStratege(); conseil.style.borderLeftColor = fa.couleur; }
   if (!enBataille) sauvegarderPartie();
@@ -1912,13 +1914,17 @@ if (typeof document !== "undefined") {
     await finDeTour();
     enBataille = false; afficherTout();
   });
-  $("bouton-passer").addEventListener("click", async () => {
-    if (enBataille) return;
-    journal(`${etiquetteCamp(indexActif())} tient les positions, répare les vaisseaux et laisse l'adversaire venir.`);
+  async function terminerTourSansAttaquer() {
+    if (enBataille || etat.fini) return;
+    journal(`⏭ Fin du tour ${etat.tour} pour ${etiquetteCamp(indexActif())} : les positions sont tenues, les vaisseaux réparés, le revenu des planètes encaissé et les flottes en transit avancent.`, "journal-evenement");
+    noterHistorique(`⏭ ${etiquetteCamp(indexActif())} termine le tour ${etat.tour} sans attaquer.`, "journal-evenement");
     enBataille = true; afficherTout(); descendreAuRapport();
     await finDeTour();
     enBataille = false; afficherTout();
-  });
+  }
+  $("bouton-passer").addEventListener("click", terminerTourSansAttaquer);
+  const boutonFinTourHaut = $("bouton-fin-tour-haut");
+  if (boutonFinTourHaut) boutonFinTourHaut.addEventListener("click", terminerTourSansAttaquer);
   $("bouton-recommencer").addEventListener("click", () => nouvelleCampagne({ sansRegles:true }));
   $("bouton-changer").addEventListener("click", () => {
     $("ecran-guerre").hidden = true;

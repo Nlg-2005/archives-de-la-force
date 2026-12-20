@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css?v=22">
+    <link rel="stylesheet" href="../css/style.css?v=23">
 </head>
 <body>
     <header class="barre-haut">
@@ -98,7 +98,7 @@
                             <li>Choisis le héros qui mène la bataille.</li>
                             <li>Choisis une tactique et la taille de la flotte.</li>
                             <li>Lance ta flotte, renforce une de tes planètes, ou tiens tes positions. La bataille n'aura lieu qu'à l'arrivée de la flotte, 1 à 3 tours plus tard selon la distance.</li>
-                            <li>À la fin de ton tour, tu reçois tes crédits, tes garnisons se renforcent et un événement peut arriver. En solo, l'IA contre-attaque ensuite ; à deux, l'écran de passage donne la main à l'autre joueur.</li>
+                            <li>Le bouton doré <strong>⏭ Fin du tour</strong> (en haut de l'écran de guerre et dans le panneau de commande) termine ton tour sans attaquer : tu tiens tes positions. Attaquer ou renforcer une garnison termine aussi ton tour automatiquement. À la fin de ton tour, tu reçois tes crédits, tes garnisons se renforcent et un événement peut arriver. En solo, l'IA contre-attaque ensuite ; à deux, l'écran de passage donne la main à l'autre joueur.</li>
                         </ol>
                     </article>
                     <article class="regle-carte">
@@ -161,6 +161,7 @@
                 <div class="barre-actions-guerre">
                     <button type="button" id="bouton-regles" class="bouton-guerre bouton-secondaire">📜 Règles</button>
                     <button type="button" id="bouton-nouvelle-guerre" class="bouton-guerre bouton-secondaire">Nouvelle guerre</button>
+                    <button type="button" id="bouton-fin-tour-haut" class="bouton-guerre bouton-fin-tour">⏭ Fin du tour</button>
                 </div>
                 <div id="domination" class="domination-guerre"></div>
                 <div id="conseil-stratege" class="conseil-stratege" aria-live="polite"></div>
@@ -190,7 +191,8 @@
                         <button type="button" id="bouton-attaquer" class="bouton-guerre bouton-grand" disabled>Lancer l'offensive</button>
                         <button type="button" id="bouton-retraite" class="bouton-guerre bouton-retraite" hidden>⚠ Ordonner la retraite</button>
                         <button type="button" id="bouton-defendre" class="bouton-guerre bouton-secondaire" hidden>Renforcer la garnison (15 crédits)</button>
-                        <button type="button" id="bouton-passer" class="bouton-guerre bouton-secondaire">Tenir les positions (fin du tour)</button>
+                        <button type="button" id="bouton-passer" class="bouton-guerre bouton-grand bouton-fin-tour">⏭ Fin du tour</button>
+                        <p class="aide-fin-tour">⏭ <strong>Fin du tour</strong> : termine ton tour sans attaquer. Tu encaisses le revenu de tes planètes, tes flottes en transit avancent, puis l'IA contre-attaque en solo, ou l'écran passe au Joueur 2 en duo.</p>
                     </div>
                 </div>
                 <section id="rapport-guerre" class="rapport-guerre" aria-label="Rapport de guerre">
@@ -218,7 +220,7 @@
         </div>
         <p>Projet de fan, non affilié à Lucasfilm, Disney ou Star Wars.</p>
     </footer>
-    <script src="../js/guerre.js?v=17"></script>
+    <script src="../js/guerre.js?v=18"></script>
     <script src="../js/menu.js?v=7"></script>
 </body>
 </html>

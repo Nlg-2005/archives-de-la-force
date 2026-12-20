@@ -3107,3 +3107,12 @@ html { scrollbar-width: thin; scrollbar-color: #7f1d1d #0b0b0d; }
   .point-planete { width: calc(var(--taille-planete, 24px) * .34);
     height: calc(var(--taille-planete, 24px) * .34); }
 }
+
+/* Bouton Fin du tour bien visible */
+.barre-actions-guerre { position: sticky; top: 0; z-index: 60; background: rgba(5,5,5,.92); padding: 10px 0; backdrop-filter: blur(4px); }
+.bouton-fin-tour { background: linear-gradient(180deg,#facc15,#eab308); border: 2px solid #fde68a; color: #050505; font-weight: 900; letter-spacing: .02em; box-shadow: 0 0 18px rgba(250,204,21,.45); }
+.bouton-fin-tour:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+.bouton-fin-tour:disabled { opacity: .45; box-shadow: none; }
+.barre-actions-guerre .bouton-fin-tour { margin-left: auto; font-size: 1.05rem; padding: 12px 22px; }
+.aide-fin-tour { margin: 4px 0 0; color: #d6d3d1; font-size: .95rem; line-height: 1.5; }
+@media (max-width: 640px) { .barre-actions-guerre .bouton-fin-tour { margin-left: 0; width: 100%; min-height: 52px; } }
