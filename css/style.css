@@ -3139,3 +3139,12 @@ html { scrollbar-width: thin; scrollbar-color: #7f1d1d #0b0b0d; }
   .jeux-demenagent-carte::before { left: 10px; }
   .jeux-demenagent-texte { text-align: left; }
 }
+
+/* Liste des jeux qui déménagent */
+.jeux-demenagent-liste { list-style: none; margin: clamp(24px,4vw,38px) auto 0; padding: 0; max-width: 860px; display: grid; gap: 16px; text-align: left; }
+.jeux-demenagent-liste li { border: 1px solid rgba(212,175,55,.4); border-left: 4px solid #e10600; border-radius: 10px; background: rgba(255,255,255,.035); padding: 18px 22px; }
+.jeux-demenagent-liste strong { display: block; font-family: Cinzel, Orbitron, serif; color: #e8c877; font-size: clamp(1.15rem,2.6vw,1.5rem); letter-spacing: .03em; text-shadow: 0 0 16px rgba(250,204,21,.3); margin-bottom: 6px; }
+.jeux-demenagent-liste span { color: #e7e5e4; line-height: 1.65; }
+.bloc-jeux-liste { list-style: none; margin: 18px 0; padding: 0; display: grid; gap: 10px; }
+.bloc-jeux-liste li { border-left: 4px solid #e10600; background: rgba(255,255,255,.035); border-radius: 8px; padding: 12px 16px; line-height: 1.65; }
+.bloc-jeux-liste strong { color: #e8c877; font-family: Cinzel, Orbitron, serif; letter-spacing: .02em; }
