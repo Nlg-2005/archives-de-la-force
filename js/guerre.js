@@ -360,10 +360,76 @@ let difficulteChoisie = DIFFICULTES[1];
 let cible = null, tactiqueChoisie = TACTIQUES[0], deploiementChoisi = DEPLOIEMENTS[1];
 let herosChoisi = null;
 let enBataille = false;
+let phaseBataille = null; // "arrivees" (debut de tour) ou "tour" (attaque / fin de tour deja lancee)
+let finTourEnFile = false; // clic Fin du tour pendant une bataille d'arrivees : execute juste apres
+let messageFinTourAffiche = false;
 let renfortFaitCeTour = false; // un renforcement par tour, puis Fin du tour pour valider
 let retraiteDemandee = false;
 
 const $ = id => document.getElementById(id);
+
+// Bouton Fin du tour : disponible TOUT LE TEMPS pendant le tour du joueur.
+// Jamais desactive, sauf partie terminee. Pendant une bataille deja lancee,
+// il reste cliquable : libelle explicite, clic mis en file (arrivees de debut
+// de tour) ou explique proprement (tour deja en train de se terminer).
+function majBoutonsFinTour() {
+  const fini = !!(etat && etat.fini);
+  const libelle = fini ? "Partie terminée"
+    : enBataille ? (finTourEnFile ? "Bataille en cours… ⏭ Fin du tour en file ✓" : "Bataille en cours… ⏭ Fin du tour après")
+    : "⏭ Fin du tour";
+  ["bouton-passer", "bouton-fin-tour-haut"].forEach(id => {
+    const b = $(id);
+    if (!b) return;
+    b.disabled = fini;
+    b.textContent = libelle;
+    b.title = fini ? "La partie est terminée."
+      : enBataille ? "Bataille en cours : clique pour mettre la fin du tour en file, elle partira dès la bataille terminée."
+      : "Termine ton tour sans attaquer : revenu encaissé, flottes en transit avancées.";
+  });
+}
+function debutBataille(phase) {
+  enBataille = true;
+  phaseBataille = phase;
+  messageFinTourAffiche = false;
+}
+// Reactivation garantie apres toute sequence, puis execution d'une fin de
+// tour mise en file pendant les arrivees de debut de tour.
+async function terminerSequenceBataille() {
+  enBataille = false;
+  phaseBataille = null;
+  const enFile = finTourEnFile;
+  finTourEnFile = false;
+  afficherTout();
+  if (enFile && etat && !etat.fini) await terminerTourSansAttaquer();
+}
+async function terminerTourSansAttaquer() {
+  if (!etat || enBataille || etat.fini) return;
+  journal(`⏭ Fin du tour ${etat.tour} pour ${etiquetteCamp(indexActif())} : les positions sont tenues, les vaisseaux réparés, le revenu des planètes encaissé et les flottes en transit avancent.`, "journal-evenement");
+  noterHistorique(`⏭ ${etiquetteCamp(indexActif())} termine le tour ${etat.tour} sans attaquer.`, "journal-evenement");
+  debutBataille("tour"); afficherTout(); descendreAuRapport();
+  try { await finDeTour(); }
+  catch (e) { journal("⚠ Interruption en fin de tour, le front est stabilisé : à toi de jouer.", "journal-evenement"); }
+  finally { await terminerSequenceBataille(); }
+}
+function demanderFinDuTour() {
+  if (!etat || etat.fini) return;
+  if (!enBataille) { terminerTourSansAttaquer(); return; }
+  if (phaseBataille === "arrivees") {
+    if (!finTourEnFile) {
+      finTourEnFile = true;
+      journal("⏭ Fin du tour mise en file : elle partira automatiquement dès la bataille en cours terminée.", "journal-evenement");
+    }
+    majBoutonsFinTour();
+    return;
+  }
+  // Attaque ou fin de tour deja lancee (contre-offensive IA comprise) :
+  // le tour se termine deja, on explique au lieu de bloquer ou de doubler.
+  if (!messageFinTourAffiche) {
+    messageFinTourAffiche = true;
+    journal("⏭ Ton tour est déjà en train de se terminer (bataille / contre-offensive en cours) : le bouton Fin du tour redevient actif dès ton prochain tour, rien n'est bloqué.", "journal-evenement");
+  }
+  majBoutonsFinTour();
+}
 const hasard = (min, max) => min + Math.random() * (max - min);
 const entier = n => Math.round(n).toLocaleString("fr-FR");
 const choixHasard = arr => arr[Math.floor(Math.random() * arr.length)];
@@ -579,7 +645,7 @@ function nouvelleCampagne(options) {
     batailles:0, historique:[], flottesTransit:[], prochainIdFlotte:1 };
   etat.herosJoueur = etat.camps[0].heros;
   etat.herosEnnemi = etat.camps[1].heros;
-  cible = null; enBataille = false; retraiteDemandee = false; renfortFaitCeTour = false;
+  cible = null; enBataille = false; phaseBataille = null; finTourEnFile = false; retraiteDemandee = false; renfortFaitCeTour = false;
   herosChoisi = etat.camps[0].heros[0];
   tactiqueChoisie = TACTIQUES[0]; deploiementChoisi = DEPLOIEMENTS[1];
   document.documentElement.style.setProperty("--couleur-joueur", f.couleur);
@@ -822,8 +888,8 @@ function restaurerPartie(data) {
   else {
     $("ecran-guerre").scrollIntoView({ behavior:"smooth", block:"start" });
     if ((etat.flottesTransit || []).some(fl => fl.campIndex === 0 && fl.tourArrivee <= etat.tour)) {
-      enBataille = true; afficherTout();
-      resoudreArrivees(0).catch(() => {}).finally(() => { enBataille = false; afficherTout(); });
+      debutBataille("arrivees"); afficherTout();
+      resoudreArrivees(0).catch(() => {}).finally(() => terminerSequenceBataille());
     }
   }
 }
@@ -1328,9 +1394,7 @@ function fondGuerreSVG() {
   $("bouton-defendre").hidden = !(cible && cible.proprietaire === propActif);
   $("bouton-defendre").disabled = actif.credits < 15 || enBataille || etat.fini || renfortFaitCeTour;
   $("bouton-defendre").textContent = renfortFaitCeTour ? "Garnison renforcée ✓ — clique Fin du tour" : "Renforcer la garnison (15 crédits)";
-  $("bouton-passer").disabled = enBataille || etat.fini;
-  const boutonFinHaut = $("bouton-fin-tour-haut");
-  if (boutonFinHaut) boutonFinHaut.disabled = enBataille || etat.fini;
+  majBoutonsFinTour(); // Fin du tour : toujours disponible pendant le tour
   const conseil = $("conseil-stratege");
   if (conseil) { conseil.textContent = conseilStratege(); conseil.style.borderLeftColor = fa.couleur; }
   if (!enBataille) sauvegarderPartie();
@@ -1705,9 +1769,9 @@ function afficherPassage() {
     afficherTout();
     $("ecran-guerre").scrollIntoView({ behavior:"smooth", block:"start" });
     if ((etat.flottesTransit || []).some(fl => fl.campIndex === indexActif() && fl.tourArrivee <= etat.tour)) {
-      enBataille = true; afficherTout();
+      debutBataille("arrivees"); afficherTout();
       try { await resoudreArrivees(indexActif()); }
-      finally { enBataille = false; afficherTout(); }
+      finally { await terminerSequenceBataille(); }
     }
   });
   passage.scrollIntoView({ behavior:"smooth", block:"center" });
@@ -1896,12 +1960,12 @@ if (typeof document !== "undefined") {
   });
   $("bouton-attaquer").addEventListener("click", async () => {
     if (!cible || enBataille) return;
-    enBataille = true; afficherTout(); descendreAuRapport();
+    debutBataille("tour"); afficherTout(); descendreAuRapport();
     try {
       await lancerFlotte(indexActif(), true, { cible });
       if (!verifierFin()) await finDeTour();
     } catch (e) { journal("⚠ Interruption pendant la manoeuvre, le front est stabilisé : à toi de jouer.", "journal-evenement"); }
-    finally { enBataille = false; afficherTout(); }
+    finally { await terminerSequenceBataille(); }
   });
   const boutonRetraite = $("bouton-retraite");
   if (boutonRetraite) boutonRetraite.addEventListener("click", () => {
@@ -1921,18 +1985,9 @@ if (typeof document !== "undefined") {
     ondeConquete(cible, camp.faction.couleur);
     afficherTout();
   });
-  async function terminerTourSansAttaquer() {
-    if (enBataille || etat.fini) return;
-    journal(`⏭ Fin du tour ${etat.tour} pour ${etiquetteCamp(indexActif())} : les positions sont tenues, les vaisseaux réparés, le revenu des planètes encaissé et les flottes en transit avancent.`, "journal-evenement");
-    noterHistorique(`⏭ ${etiquetteCamp(indexActif())} termine le tour ${etat.tour} sans attaquer.`, "journal-evenement");
-    enBataille = true; afficherTout(); descendreAuRapport();
-    try { await finDeTour(); }
-    catch (e) { journal("⚠ Interruption en fin de tour, le front est stabilisé : à toi de jouer.", "journal-evenement"); }
-    finally { enBataille = false; afficherTout(); }
-  }
-  $("bouton-passer").addEventListener("click", terminerTourSansAttaquer);
+  $("bouton-passer").addEventListener("click", demanderFinDuTour);
   const boutonFinTourHaut = $("bouton-fin-tour-haut");
-  if (boutonFinTourHaut) boutonFinTourHaut.addEventListener("click", terminerTourSansAttaquer);
+  if (boutonFinTourHaut) boutonFinTourHaut.addEventListener("click", demanderFinDuTour);
   $("bouton-recommencer").addEventListener("click", () => nouvelleCampagne({ sansRegles:true }));
   $("bouton-changer").addEventListener("click", () => {
     $("ecran-guerre").hidden = true;
