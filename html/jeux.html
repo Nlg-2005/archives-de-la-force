@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css?v=9">
+    <link rel="stylesheet" href="../css/style.css?v=10">
 </head>
 <body>
     <header class="barre-haut">
@@ -32,7 +32,7 @@
         <div class="jeux-cartes">
             <article class="jeu-carte jeu-actif">
                 <h2>⚔ Guerre Galactique</h2>
-                <p>Choisis ta faction et ses héros, fais voyager tes flottes de planète en planète sur 20 mondes, mène des batailles en plusieurs phases avec pertes, retraites et contre-offensives : une vraie campagne militaire, jusqu'à la victoire totale ou l'effondrement.</p>
+                <p>Choisis ta faction et ses héros, pars de tes planètes emblématiques, fais voyager tes flottes de planète en planète sur 21 mondes, mène des batailles en plusieurs phases avec pertes, retraites et contre-offensives : une vraie campagne militaire, jusqu'à la victoire totale ou l'effondrement.</p>
                 <a class="bouton-guerre" href="#guerre">Entrer en guerre</a>
             </article>
             <article class="jeu-carte jeu-bientot">
@@ -51,6 +51,7 @@
                 <button type="button" id="bouton-commencer" class="bouton-guerre bouton-grand" disabled>Déclarer la guerre</button>
             </div>
             <div id="ecran-guerre" hidden>
+                <div id="domination" class="domination-guerre"></div>
                 <div id="jauges" class="jauges-guerre"></div>
                 <div class="guerre-grille">
                     <div>
@@ -73,6 +74,8 @@
                 </div>
                 <h3>Journal de guerre</h3>
                 <div id="journal" class="journal-guerre" aria-live="polite"></div>
+                <h3>Historique des batailles</h3>
+                <div id="historique" class="historique-guerre"></div>
                 <div class="rangee-boutons">
                     <button type="button" id="bouton-recommencer" class="bouton-guerre bouton-secondaire">Recommencer la campagne</button>
                     <button type="button" id="bouton-changer" class="bouton-guerre bouton-secondaire">Changer de faction</button>
@@ -90,7 +93,7 @@
         </div>
         <p>Projet de fan, non affilié à Lucasfilm, Disney ou Star Wars.</p>
     </footer>
-    <script src="../js/guerre.js?v=2"></script>
+    <script src="../js/guerre.js?v=3"></script>
     <script src="../js/menu.js?v=7"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 // Guerre Galactique : campagne militaire tour par tour.
 // Couleurs par camp, heros, trajets de flotte visibles, batailles probabilistes.
 const FACTIONS = [
-  { id:"republique", nom:"République galactique", couleur:"#38bdf8", capitale:"Coruscant", base:"Coruscant", rival:"separatistes",
+  { id:"republique", nom:"République galactique", couleur:"#38bdf8", capitale:"Coruscant", base:"Coruscant", depart:["Coruscant","Alderaan","Corellia"], reserves:["Naboo","Kamino"], rival:"separatistes",
     desc:"La grande armée clone, menée par les Jedi. Équilibrée, disciplinée, immense.",
     unites:["croiseurs Venator","chasseurs ARC-170","soldats clones de la 501e","canonnières LAAT","généraux Jedi"],
     heros:[
@@ -11,7 +11,7 @@ const FACTIONS = [
     ],
     puissance:1.0, nombre:1.1, moral:75, ressources:70, flotte:105,
     speciale:{ nom:"Charge Jedi", desc:"Les Jedi mènent l'assaut au sol : gros bonus au débarquement.", bonus:1.32, cout:10 } },
-  { id:"separatistes", nom:"Séparatistes", couleur:"#a78bfa", capitale:"Raxus", base:"Geonosis", rival:"republique",
+  { id:"separatistes", nom:"Séparatistes", couleur:"#a78bfa", capitale:"Geonosis", base:"Geonosis", depart:["Geonosis","Mustafar","Utapau"], reserves:["Kamino","Felucia"], rival:"republique",
     desc:"Des milliards de droïdes de combat. Faibles un par un, écrasants en masse.",
     unites:["frégates Munificent","chasseurs vautours","droïdes B1 en vagues","super droïdes B2","chars AAT"],
     heros:[
@@ -21,7 +21,7 @@ const FACTIONS = [
     ],
     puissance:0.85, nombre:1.5, moral:62, ressources:80, flotte:125,
     speciale:{ nom:"Vague de droïdes", desc:"On noie l'ennemi sous le nombre : pression énorme.", bonus:1.24, cout:5 } },
-  { id:"empire", nom:"Empire galactique", couleur:"#e10600", capitale:"Coruscant", base:"Coruscant", rival:"rebelles",
+  { id:"empire", nom:"Empire galactique", couleur:"#e10600", capitale:"Coruscant", base:"Coruscant", depart:["Coruscant","Mustafar","Scarif"], reserves:["Kamino","Bespin"], rival:"rebelles",
     desc:"Destroyers stellaires, stormtroopers, peur. La machine de guerre la plus puissante.",
     unites:["destroyers stellaires impériaux","chasseurs TIE","stormtroopers","marcheurs AT-AT","bombardiers TIE"],
     heros:[
@@ -31,7 +31,7 @@ const FACTIONS = [
     ],
     puissance:1.18, nombre:1.05, moral:80, ressources:75, flotte:118,
     speciale:{ nom:"Bombardement orbital", desc:"Les destroyers rasent les défenses depuis l'orbite.", bonus:1.38, cout:15 } },
-  { id:"rebelles", nom:"Alliance rebelle", couleur:"#fb923c", capitale:"Yavin 4", base:"Hoth", rival:"empire",
+  { id:"rebelles", nom:"Alliance rebelle", couleur:"#fb923c", capitale:"Hoth", base:"Hoth", depart:["Hoth","Endor","Dagobah"], reserves:["Bespin","Tatooine"], rival:"empire",
     desc:"Petite, mobile, insaisissable. Des X-wing, des héros, et l'espoir comme arme.",
     unites:["croiseurs Mon Calamari","X-wing","commandos rebelles","Y-wing","snowspeeders"],
     heros:[
@@ -41,7 +41,7 @@ const FACTIONS = [
     ],
     puissance:1.02, nombre:0.9, moral:90, ressources:55, flotte:80,
     speciale:{ nom:"Frappe éclair", desc:"Attaque surprise puis repli : très efficace, peu de pertes.", bonus:1.3, cout:5 } },
-  { id:"nouvelle-republique", nom:"Nouvelle République", couleur:"#4ade80", capitale:"Chandrila", base:"Alderaan", rival:"premier-ordre",
+  { id:"nouvelle-republique", nom:"Nouvelle République", couleur:"#4ade80", capitale:"Coruscant", base:"Coruscant", depart:["Coruscant","Alderaan","Naboo"], reserves:["Corellia","Bespin"], rival:"premier-ordre",
     desc:"L'héritière de la Rébellion, devenue un État : flotte régulière et pilotes d'élite.",
     unites:["croiseurs de la Nouvelle République","X-wing T-70","soldats de la République","frégates Nebulon","escadrons de chasse"],
     heros:[
@@ -51,7 +51,7 @@ const FACTIONS = [
     ],
     puissance:1.05, nombre:1.0, moral:78, ressources:70, flotte:98,
     speciale:{ nom:"Escadron d'élite", desc:"Les meilleurs pilotes de la galaxie ouvrent la voie.", bonus:1.3, cout:10 } },
-  { id:"premier-ordre", nom:"Premier Ordre", couleur:"#ff2d78", capitale:"Starkiller", base:"Exegol", rival:"resistance",
+  { id:"premier-ordre", nom:"Premier Ordre", couleur:"#ff2d78", capitale:"Exegol", base:"Exegol", depart:["Exegol","Jakku","Kamino"], reserves:["Felucia","Mandalore"], rival:"resistance",
     desc:"L'héritier fanatique de l'Empire : stormtroopers conditionnés dès l'enfance.",
     unites:["destroyers de classe Resurgent","chasseurs TIE/fo","stormtroopers du Premier Ordre","marcheurs AT-M6","dreadnoughts"],
     heros:[
@@ -61,7 +61,7 @@ const FACTIONS = [
     ],
     puissance:1.2, nombre:1.0, moral:85, ressources:65, flotte:103,
     speciale:{ nom:"Terreur absolue", desc:"La peur brise le moral ennemi avant le premier tir.", bonus:1.33, cout:10 } },
-  { id:"resistance", nom:"Résistance", couleur:"#facc15", capitale:"D'Qar", base:"Jakku", rival:"premier-ordre",
+  { id:"resistance", nom:"Résistance", couleur:"#facc15", capitale:"Ahch-To", base:"Ahch-To", depart:["Ahch-To","Jakku","Takodana"], reserves:["Bespin","Dagobah"], rival:"premier-ordre",
     desc:"Une poignée de pilotes et de héros face à une armée. Chaque victoire compte double.",
     unites:["croiseur Raddus","X-wing de la Résistance","combattants de la Résistance","bombardiers lourds","A-wing"],
     heros:[
@@ -71,7 +71,7 @@ const FACTIONS = [
     ],
     puissance:0.98, nombre:0.82, moral:95, ressources:50, flotte:70,
     speciale:{ nom:"Dernier espoir", desc:"Quand tout semble perdu, la Résistance se bat deux fois plus fort.", bonus:1.42, cout:5 } },
-  { id:"mandaloriens", nom:"Mandaloriens", couleur:"#c7d2e0", capitale:"Mandalore", base:"Mandalore", rival:"empire",
+  { id:"mandaloriens", nom:"Mandaloriens", couleur:"#c7d2e0", capitale:"Mandalore", base:"Mandalore", depart:["Mandalore","Tatooine","Geonosis"], reserves:["Utapau","Felucia"], rival:"empire",
     desc:"Le peuple guerrier au beskar. Peu nombreux, mais chacun vaut dix soldats.",
     unites:["vaisseaux de guerre mandaloriens","guerriers en beskar","jetpacks et lance-flammes","chasseurs de primes","commandos mandaloriens"],
     heros:[
@@ -84,28 +84,29 @@ const FACTIONS = [
 ];
 
 const PLANETES = [
-  { nom:"Ahch-To", x:10, y:14, valeur:5, garnison:26, defense:1.1, desc:"Île du premier temple Jedi, au bout de la galaxie." },
-  { nom:"Alderaan", x:42, y:16, valeur:13, garnison:52, defense:0.95, desc:"Monde de paix et de culture, cœur politique." },
-  { nom:"Exegol", x:88, y:13, valeur:10, garnison:68, defense:1.2, desc:"Monde caché des Sith, dans les Régions Inconnues." },
-  { nom:"Jakku", x:24, y:26, valeur:6, garnison:30, defense:0.9, desc:"Cimetière de vaisseaux dans le désert." },
-  { nom:"Mandalore", x:70, y:20, valeur:12, garnison:64, defense:1.15, desc:"Monde des guerriers au beskar." },
-  { nom:"Coruscant", x:52, y:30, valeur:18, garnison:88, defense:1.1, desc:"Capitale galactique, ville-planète." },
-  { nom:"Corellia", x:35, y:35, valeur:14, garnison:55, defense:1.0, desc:"Chantiers navals légendaires, patrie des contrebandiers." },
-  { nom:"Felucia", x:80, y:37, valeur:8, garnison:44, defense:1.15, desc:"Jungle fongique où les armées se perdent." },
-  { nom:"Bespin", x:23, y:43, valeur:12, garnison:46, defense:0.95, desc:"Cité des nuages et gaz tibanna." },
-  { nom:"Endor", x:10, y:52, valeur:7, garnison:36, defense:1.1, desc:"Lune forestière des Ewoks." },
-  { nom:"Kamino", x:89, y:52, valeur:13, garnison:58, defense:1.0, desc:"Usines de clones sur l'océan." },
-  { nom:"Kashyyyk", x:64, y:54, valeur:11, garnison:54, defense:1.12, desc:"Forêts géantes des Wookiees." },
-  { nom:"Scarif", x:20, y:64, valeur:11, garnison:50, defense:1.05, desc:"Archives impériales sur un monde tropical fortifié." },
-  { nom:"Utapau", x:50, y:65, valeur:9, garnison:47, defense:1.08, desc:"Cités creusées dans des gouffres géants." },
-  { nom:"Geonosis", x:84, y:69, valeur:12, garnison:60, defense:1.05, desc:"Usines de droïdes dans les catacombes." },
-  { nom:"Naboo", x:33, y:74, valeur:10, garnison:44, defense:0.95, desc:"Monde verdoyant des Gungans et de Theed." },
-  { nom:"Hoth", x:13, y:84, valeur:6, garnison:38, defense:1.18, desc:"Monde de glace, base cachée parfaite." },
-  { nom:"Tatooine", x:74, y:84, valeur:7, garnison:34, defense:0.9, desc:"Désert de la Bordure Extérieure, repère de contrebandiers." },
-  { nom:"Mustafar", x:42, y:90, valeur:9, garnison:49, defense:1.12, desc:"Planète de lave, forteresse sombre." },
-  { nom:"Dagobah", x:58, y:88, valeur:5, garnison:27, defense:1.15, desc:"Marais brumeux, fort dans la Force." }
+  { nom:"Ahch-To", x:10, y:14, valeur:5, garnison:26, defense:1.1, terrain:"Îles océaniques", couleurs:["#bfe3ff","#2e7fb8","#0b2a4a"], desc:"Île du premier temple Jedi, au bout de la galaxie." },
+  { nom:"Alderaan", x:42, y:16, valeur:13, garnison:52, defense:0.95, terrain:"Plaines et montagnes", couleurs:["#d9f7c4","#4caf6d","#123d24"], desc:"Monde de paix et de culture, cœur politique." },
+  { nom:"Exegol", x:88, y:13, valeur:10, garnison:68, defense:1.2, terrain:"Monde sombre des Sith", couleurs:["#8a7f9e","#3b3350","#070510"], desc:"Monde caché des Sith, dans les Régions Inconnues." },
+  { nom:"Jakku", x:24, y:26, valeur:6, garnison:30, defense:0.9, terrain:"Désert d'épaves", couleurs:["#fff3cf","#d9b878","#6e5226"], desc:"Cimetière de vaisseaux dans le désert." },
+  { nom:"Mandalore", x:70, y:20, valeur:12, garnison:64, defense:1.15, terrain:"Dômes et déserts de verre", couleurs:["#e8eef4","#8fa3b8","#2c3a48"], desc:"Monde des guerriers au beskar." },
+  { nom:"Coruscant", x:52, y:30, valeur:18, garnison:88, defense:1.1, terrain:"Ville-planète", couleurs:["#ffe9b8","#c98f3d","#4a2c10"], desc:"Capitale galactique, ville-planète." },
+  { nom:"Corellia", x:35, y:35, valeur:14, garnison:55, defense:1.0, terrain:"Chantiers navals", couleurs:["#cfe8ff","#5b8fc9","#1c3550"], desc:"Chantiers navals légendaires, patrie des contrebandiers." },
+  { nom:"Felucia", x:80, y:37, valeur:8, garnison:44, defense:1.15, terrain:"Jungle fongique", couleurs:["#ffd7f2","#7c4dbd","#241040"], desc:"Jungle fongique où les armées se perdent." },
+  { nom:"Takodana", x:14, y:35, valeur:8, garnison:40, defense:1.05, terrain:"Forêts et lac de Maz Kanata", couleurs:["#e4ffd2","#5da85c","#173d1c"], desc:"Château de Maz Kanata, carrefour de contrebandiers et de voyageurs." },
+  { nom:"Bespin", x:23, y:43, valeur:12, garnison:46, defense:0.95, terrain:"Cité des nuages", couleurs:["#ffe3c2","#e08a4c","#5c2f12"], desc:"Cité des nuages et gaz tibanna." },
+  { nom:"Endor", x:10, y:52, valeur:7, garnison:36, defense:1.1, terrain:"Forêt géante", couleurs:["#d8ffc8","#3f9e4d","#0f3318"], desc:"Lune forestière des Ewoks." },
+  { nom:"Kamino", x:89, y:52, valeur:13, garnison:58, defense:1.0, terrain:"Océan et tempêtes", couleurs:["#c9f2ff","#2f7fd0","#0a2c52"], desc:"Usines de clones sur l'océan." },
+  { nom:"Kashyyyk", x:64, y:54, valeur:11, garnison:54, defense:1.12, terrain:"Forêts d'arbres géants", couleurs:["#e6ffd0","#57a639","#173d0e"], desc:"Forêts géantes des Wookiees." },
+  { nom:"Scarif", x:20, y:64, valeur:11, garnison:50, defense:1.05, terrain:"Archipel tropical fortifié", couleurs:["#d2fff4","#2bb3a3","#0b3d3a"], desc:"Archives impériales sur un monde tropical fortifié." },
+  { nom:"Utapau", x:50, y:65, valeur:9, garnison:47, defense:1.08, terrain:"Gouffres-cités", couleurs:["#ffe8c9","#c98a52","#4d2c12"], desc:"Cités creusées dans des gouffres géants." },
+  { nom:"Geonosis", x:84, y:69, valeur:12, garnison:60, defense:1.05, terrain:"Désert rocheux et catacombes", couleurs:["#ffd9b0","#c96a35","#4a1e08"], desc:"Usines de droïdes dans les catacombes." },
+  { nom:"Naboo", x:33, y:74, valeur:10, garnison:44, defense:0.95, terrain:"Lacs et prairies", couleurs:["#d6ffe0","#43b581","#0e3d2c"], desc:"Monde verdoyant des Gungans et de Theed." },
+  { nom:"Hoth", x:13, y:84, valeur:6, garnison:38, defense:1.18, terrain:"Glace et blizzards", couleurs:["#ffffff","#bcd9ea","#5b7d94"], desc:"Monde de glace, base cachée parfaite." },
+  { nom:"Tatooine", x:74, y:84, valeur:7, garnison:34, defense:0.9, terrain:"Désert aux deux soleils", couleurs:["#ffedb8","#e0aa54","#6b4214"], desc:"Désert de la Bordure Extérieure, repère de contrebandiers." },
+  { nom:"Mustafar", x:42, y:90, valeur:9, garnison:49, defense:1.12, terrain:"Lave et cendres", couleurs:["#ffd2a1","#d63c14","#2b0500"], desc:"Planète de lave, forteresse sombre." },
+  { nom:"Dagobah", x:58, y:88, valeur:5, garnison:27, defense:1.15, terrain:"Marais brumeux", couleurs:["#e2f7c8","#6d9e4f","#1e3312"], desc:"Marais brumeux, fort dans la Force." }
 ];
-const OBJECTIF_PLANETES = 15;
+const OBJECTIF_PLANETES = 16;
 
 const TACTIQUES = [
   { id:"frontal", nom:"Assaut frontal", desc:"Toute la puissance, face à face. Efficace, coûteux en vies.", mult:1.15, pertes:1.3 },
@@ -208,7 +209,7 @@ function afficherFactions() {
     b.className = "carte-faction-guerre" + (factionChoisie === f ? " choisie" : "");
     b.style.setProperty("--couleur-faction", f.couleur);
     b.innerHTML = `<strong><span class="pastille-camp" style="background:${f.couleur}"></span>${f.nom}</strong>
-      <span>Capitale : ${f.capitale} — ennemi : <span style="color:${rival.couleur}">${rival.nom}</span></span>
+      <span>Départ : ${f.depart.join(", ")} (★ ${f.capitale}) — ennemi : <span style="color:${rival.couleur}">${rival.nom}</span></span>
       <span>${f.desc}</span>
       <span class="forces">Forces : ${f.unites.join(", ")}.</span>
       <span class="forces">Héros : ${f.heros.map(h => h.nom).join(" · ")}</span>
@@ -247,22 +248,30 @@ function nouvelleCampagne() {
   const f = factionChoisie;
   const rival = FACTIONS.find(x => x.id === f.rival);
   const planetes = PLANETES.map(p => ({ ...p, proprietaire:"neutre", garnisonActuelle:p.garnison }));
-  const capJoueur = planetes.find(p => p.nom === f.base) || planetes[5];
-  let capEnnemi = planetes.find(p => p.nom === rival.base && p !== capJoueur);
-  if (!capEnnemi) capEnnemi = planetes.reduce((a,b) => (distancePlanetes(b,capJoueur) > distancePlanetes(a,capJoueur) ? b : a));
-  capJoueur.proprietaire = "joueur"; capJoueur.garnisonActuelle = 85; capJoueur.capitaleJoueur = true;
-  capEnnemi.proprietaire = "ennemi"; capEnnemi.garnisonActuelle = 90; capEnnemi.capitaleEnnemi = true;
-  const proche = (cap, prop, garnison) => {
-    const cand = planetes.filter(p => p.proprietaire === "neutre")
-      .sort((a,b) => distancePlanetes(a,cap) - distancePlanetes(b,cap))[0];
-    if (cand) { cand.proprietaire = prop; cand.garnisonActuelle = garnison; }
+  // Departs lore : chaque faction demarre sur ses planetes emblematiques.
+  // En cas de chevauchement (ex. Jakku), le rival prend ses planetes de reserve.
+  const parNom = nom => planetes.find(p => p.nom === nom);
+  const installerDepart = (faction, prop, garnisonCapitale, garnisons) => {
+    const choisies = [];
+    [...faction.depart, ...faction.reserves].forEach(nom => {
+      if (choisies.length >= 3) return;
+      const p = parNom(nom);
+      if (p && p.proprietaire === "neutre") choisies.push(p);
+    });
+    choisies.forEach((p, i) => {
+      p.proprietaire = prop;
+      p.garnisonActuelle = i === 0 ? garnisonCapitale : garnisons[i - 1];
+    });
+    return choisies[0];
   };
-  proche(capJoueur, "joueur", 52); proche(capJoueur, "joueur", 46);
-  proche(capEnnemi, "ennemi", 55); proche(capEnnemi, "ennemi", 50); proche(capEnnemi, "ennemi", 46);
+  const capJoueur = installerDepart(f, "joueur", 85, [52, 46]);
+  const capEnnemi = installerDepart(rival, "ennemi", 90, [58, 52]);
+  capJoueur.capitaleJoueur = true;
+  capEnnemi.capitaleEnnemi = true;
   etat = { faction:f, rival, planetes, capJoueur, capEnnemi, tour:1,
     flotte:f.flotte, moral:f.moral, ressources:f.ressources, fini:false,
     herosJoueur:preparerHeros(f), herosEnnemi:preparerHeros(rival),
-    victoiresSuite:0, batailles:0, victoires:0 };
+    victoiresSuite:0, batailles:0, victoires:0, historique:[] };
   cible = null; enBataille = false; retraiteDemandee = false;
   herosChoisi = etat.herosJoueur[0];
   tactiqueChoisie = TACTIQUES[0]; deploiementChoisi = DEPLOIEMENTS[1];
@@ -273,7 +282,7 @@ function nouvelleCampagne() {
   $("ecran-guerre").hidden = false;
   $("journal").innerHTML = "";
   journal(`— Campagne de la ${f.nom} contre ${rival.nom} —`, "journal-titre");
-  journal(`La guerre éclate. Ta capitale ${capJoueur.nom} tient bon avec ${f.heros.map(h=>h.nom).join(", ")} à la tête des armées. En face, ${rival.nom} contrôle ${capEnnemi.nom} et avance déjà. Conquiers ${OBJECTIF_PLANETES} planètes sur ${planetes.length}, dont ${capEnnemi.nom}, ou tout s'effondrera.`);
+  journal(`La guerre éclate. Tu tiens ${f.depart.join(", ")} ; ta capitale ${capJoueur.nom} tient bon avec ${f.heros.map(h=>h.nom).join(", ")} à la tête des armées. En face, ${rival.nom} contrôle ${capEnnemi.nom} et avance déjà. Conquiers ${OBJECTIF_PLANETES} planètes sur ${planetes.length}, dont ${capEnnemi.nom}, ou tout s'effondrera.`);
   journal(`Choisis une planète, un héros, une tactique : ta flotte partira d'une de tes planètes et voyagera jusqu'à la cible avant la bataille. Plus c'est loin, plus le trajet est long.`);
   afficherTout();
 }
@@ -302,9 +311,36 @@ function estimationCible() {
     tactiqueMult:tactiqueChoisie.mult, heros:herosChoisi, moral:etat.moral });
   const multCamp = cible.proprietaire === "ennemi" ? difficulteChoisie.multEnnemi : 1.0;
   const fDef = forceDefense({ garnison:cible.garnisonActuelle, defensePlanete:cible.defense,
-    multCamp, herosDefenseur: cible.proprietaire === "ennemi" ? etat.herosEnnemi[0] : null });
+    multCamp, herosDefenseur: herosDefenseurDe(cible) });
   return { depart, duree:dureeTrajetMs(depart, cible), distance:distancePlanetes(depart, cible),
     chance:probabiliteVictoire(fAtt, fDef) };
+}
+
+
+function menacePlanete(p) {
+  const score = p.garnisonActuelle * p.defense;
+  if (score < 42) return { niveau:1, nom:"faible" };
+  if (score < 62) return { niveau:2, nom:"modérée" };
+  if (score < 85) return { niveau:3, nom:"forte" };
+  return { niveau:4, nom:"redoutable" };
+}
+function herosDefenseurDe(p) {
+  if (!p || p.proprietaire === "neutre") return null;
+  const liste = p.proprietaire === "joueur" ? etat.herosJoueur : etat.herosEnnemi;
+  const dispo = herosDisponibles(liste);
+  if (!dispo.length) return null;
+  if (p.capitaleJoueur || p.capitaleEnnemi)
+    return dispo.slice().sort((a,b) => b.puissance - a.puissance)[0];
+  const miennes = etat.planetes.filter(x => x.proprietaire === p.proprietaire)
+    .sort((a,b) => a.nom.localeCompare(b.nom));
+  return dispo[miennes.indexOf(p) % dispo.length];
+}
+function initiales(nom) {
+  return nom.replace(/^(Général|Comte|Capitaine|Amiral|Grand Amiral|Empereur|Dark) /, "")
+    .split(/[ -]/).filter(Boolean).slice(0,2).map(m => m[0]).join("").toUpperCase();
+}
+function noterHistorique(texte, classe) {
+  if (etat) etat.historique.unshift({ tour:etat.tour, texte, classe:classe || "" });
 }
 
 function afficherTout() {
@@ -319,6 +355,26 @@ function afficherTout() {
      <span>Flotte <strong>${entier(etat.flotte)}</strong></span>
      <span>Moral <strong>${entier(etat.moral)}%</strong></span>
      <span>Ressources <strong>${entier(etat.ressources)}</strong> (+${revenu()}/tour)</span>`;
+  const domination = $("domination");
+  if (domination) {
+    const total = etat.planetes.length;
+    const pj = territoires() / total * 100, pe = territoiresEnnemi() / total * 100;
+    const pn = 100 - pj - pe;
+    domination.innerHTML =
+      `<div class="domination-titre"><span style="color:${f.couleur}">${f.nom} — ${territoires()}</span>` +
+      `<span>Domination galactique (objectif ${OBJECTIF_PLANETES} + capitale ennemie)</span>` +
+      `<span style="color:${r.couleur}">${territoiresEnnemi()} — ${r.nom}</span></div>` +
+      `<div class="domination-barre" role="img" aria-label="${f.nom} ${territoires()} planètes, neutres ${total - territoires() - territoiresEnnemi()}, ${r.nom} ${territoiresEnnemi()} planètes">` +
+      `<span class="domination-joueur" style="width:${pj}%;background:linear-gradient(90deg,${f.couleur}88,${f.couleur})"></span>` +
+      `<span class="domination-neutre" style="width:${pn}%"></span>` +
+      `<span class="domination-ennemi" style="width:${pe}%;background:linear-gradient(90deg,${r.couleur},${r.couleur}88)"></span></div>`;
+  }
+  const histo = $("historique");
+  if (histo) {
+    histo.innerHTML = etat.historique.length
+      ? etat.historique.map(h => `<p class="${h.classe}"><strong>Tour ${h.tour}</strong> — ${h.texte}</p>`).join("")
+      : "<p>Aucune bataille pour l'instant. La première offensive écrira l'histoire.</p>";
+  }
   const legende = $("legende-guerre");
   if (legende) legende.innerHTML =
     `<span class="pastille" style="background:${f.couleur};box-shadow:0 0 8px ${f.couleur}"></span> ${f.nom} (toi)
@@ -340,7 +396,7 @@ function afficherTout() {
         ligne.setAttribute("x2", b.x); ligne.setAttribute("y2", b.y);
         const memeCamp = a.proprietaire !== "neutre" && a.proprietaire === b.proprietaire;
         ligne.setAttribute("class", "route-guerre" + (memeCamp ? " route-camp" : ""));
-        if (memeCamp) ligne.style.stroke = a.proprietaire === "joueur" ? f.couleur : r.couleur;
+        if (memeCamp) { const c = a.proprietaire === "joueur" ? f.couleur : r.couleur; ligne.style.stroke = c; ligne.style.color = c; }
         svg.appendChild(ligne);
       }
     });
@@ -350,11 +406,34 @@ function afficherTout() {
     const b = document.createElement("button");
     b.type = "button";
     const couleur = p.proprietaire === "joueur" ? f.couleur : p.proprietaire === "ennemi" ? r.couleur : "#71717a";
-    b.className = "planete-guerre proprietaire-" + p.proprietaire + (cible === p ? " ciblee" : "");
+    const campNom = p.proprietaire === "joueur" ? f.nom + " (toi)" : p.proprietaire === "ennemi" ? r.nom + " (ennemi)" : "Neutre";
+    const menace = menacePlanete(p);
+    const herosDef = herosDefenseurDe(p);
+    const capitale = p.capitaleJoueur || p.capitaleEnnemi;
+    const taille = Math.round(Math.min(36, Math.max(19, 17 + p.garnisonActuelle / 6 + (capitale ? 5 : 0))));
+    b.className = "planete-guerre proprietaire-" + p.proprietaire + (cible === p ? " ciblee" : "")
+      + (capitale ? " capitale" : "") + (p.assiegee ? " assiegee" : "");
     b.style.left = p.x + "%"; b.style.top = p.y + "%";
     b.style.setProperty("--couleur-planete", couleur);
-    b.innerHTML = `<span class="point-planete"></span><span class="nom-planete">${p.nom}${p.capitaleJoueur || p.capitaleEnnemi ? " ★" : ""}</span><span class="garnison-planete">${entier(p.garnisonActuelle)}</span>`;
-    b.title = `${p.nom} — ${p.desc}`;
+    b.style.setProperty("--planete-clair", p.couleurs[0]);
+    b.style.setProperty("--planete-base", p.couleurs[1]);
+    b.style.setProperty("--planete-sombre", p.couleurs[2]);
+    b.style.setProperty("--taille-planete", taille + "px");
+    const pointsMenace = "●".repeat(menace.niveau) + "○".repeat(4 - menace.niveau);
+    b.innerHTML =
+      `<span class="sphere-planete"><span class="anneau-camp"></span><span class="point-planete"></span>` +
+      (capitale ? `<span class="couronne-capitale" aria-hidden="true">★</span>` : "") +
+      (herosDef ? `<span class="badge-heros" title="${herosDef.nom} défend ${p.nom}">⚔${initiales(herosDef.nom)}</span>` : "") +
+      (p.assiegee ? `<span class="badge-siege">ASSIÉGÉE</span>` : "") +
+      `</span><span class="nom-planete">${p.nom}</span>` +
+      `<span class="garnison-planete">${entier(p.garnisonActuelle)} <span class="menace menace-${menace.niveau}" title="Menace ${menace.nom}">${pointsMenace}</span></span>` +
+      `<span class="infobulle-planete${p.y < 26 ? " infobulle-bas" : ""}${p.x < 20 ? " infobulle-gauche" : ""}${p.x > 80 ? " infobulle-droite" : ""}">` +
+      `<strong>${p.nom}</strong>${capitale ? " ★ capitale" : ""}<br>${campNom}<br>` +
+      `Garnison ${entier(p.garnisonActuelle)} · menace ${menace.nom}<br>` +
+      `Revenu ${p.valeur}/tour · ${p.terrain}` +
+      (herosDef ? `<br>Défendue par ${herosDef.nom}` : "") +
+      (p.assiegee ? `<br>⚠ Bataille en cours !` : "") + `</span>`;
+    b.setAttribute("aria-label", `${p.nom}, ${campNom}, garnison ${entier(p.garnisonActuelle)}, menace ${menace.nom}`);
     b.addEventListener("click", () => { if (!enBataille && !etat.fini) { cible = p; afficherTout(); } });
     carte.appendChild(b);
   });
@@ -367,7 +446,10 @@ function afficherTout() {
     const camp = cible.proprietaire === "joueur" ? f.nom + " (à toi)" : cible.proprietaire === "ennemi" ? r.nom + " (ennemi)" : "neutre";
     const couleurCamp = cible.proprietaire === "joueur" ? f.couleur : cible.proprietaire === "ennemi" ? r.couleur : "#a1a1aa";
     info.style.borderLeftColor = couleurCamp;
-    let html = `<strong style="color:${couleurCamp}">${cible.nom}</strong> (${camp}) — garnison ${entier(cible.garnisonActuelle)}, défense du terrain ×${cible.defense.toFixed(2)}, revenu ${cible.valeur}/tour.<br>${cible.desc}`;
+    const menaceCible = menacePlanete(cible);
+    const herosCible = herosDefenseurDe(cible);
+    let html = `<strong style="color:${couleurCamp}">${cible.nom}</strong> (${camp}) — garnison ${entier(cible.garnisonActuelle)}, menace ${menaceCible.nom}, défense du terrain ×${cible.defense.toFixed(2)}, revenu ${cible.valeur}/tour.<br>${cible.terrain}. ${cible.desc}` +
+      (herosCible ? `<br>⚔ Défendue par <strong>${herosCible.nom}</strong> (${herosCible.titre}).` : "");
     const est = estimationCible();
     if (est) {
       const pct = Math.round(est.chance * 100);
@@ -493,6 +575,33 @@ function explosions(planete) {
     setTimeout(() => s.remove(), 2400);
   }
 }
+function ondeConquete(planete, couleur) {
+  const carte = $("carte-guerre");
+  if (!carte) return;
+  for (let i = 0; i < 2; i++) {
+    const onde = document.createElement("span");
+    onde.className = "onde-conquete";
+    onde.style.left = planete.x + "%"; onde.style.top = planete.y + "%";
+    onde.style.borderColor = couleur;
+    onde.style.boxShadow = `0 0 24px ${couleur}, inset 0 0 24px ${couleur}`;
+    onde.style.animationDelay = (i * 0.35) + "s";
+    carte.appendChild(onde);
+    setTimeout(() => onde.remove(), 2200);
+  }
+}
+function renfortsVisuels(liste) {
+  const carte = $("carte-guerre");
+  if (!carte) return;
+  liste.forEach(({ planete, gain, couleur }) => {
+    const s = document.createElement("span");
+    s.className = "renfort-visuel";
+    s.textContent = "+" + entier(gain);
+    s.style.left = planete.x + "%"; s.style.top = (planete.y - 4) + "%";
+    s.style.color = couleur;
+    carte.appendChild(s);
+    setTimeout(() => s.remove(), 2600);
+  });
+}
 function effetEcran(classe) {
   const e = $("effet-ecran");
   e.className = "effet-ecran " + classe;
@@ -516,14 +625,13 @@ async function bataille(planete, attaquantJoueur) {
   const uniteDef = i => defenseur.unites[i % defenseur.unites.length];
   const depart = planeteDepart(planete, attaquantJoueur ? "joueur" : "ennemi");
   const herosAtt = attaquantJoueur ? herosChoisi : herosEnnemiPour(planete);
-  const herosDef = planete.proprietaire === "neutre" ? null
-    : attaquantJoueur ? herosEnnemiPour(planete)
-    : (herosDisponibles(etat.herosJoueur)[0] || null);
+  const herosDef = herosDefenseurDe(planete);
   const duree = dureeTrajetMs(depart, planete);
 
   journal(`— Tour ${etat.tour} : offensive sur ${planete.nom} —`, "journal-titre");
   journal(`Départ de ${depart.nom} : la flotte de ${f.nom}${herosAtt ? ", menée par " + herosAtt.nom : ""}, passe en hyperespace. Arrivée sur ${planete.nom} dans ~${(duree/1000).toFixed(1).replace(".", ",")} s.`);
   await trajetFlotte(depart, planete, f, attaquantJoueur ? (deploiementChoisi.id === "grande" ? 7 : deploiementChoisi.id === "petite" ? 3 : 5) : 5);
+  planete.assiegee = true; afficherTout();
   journal(`Arrivée en orbite de ${planete.nom} : les ${unite(0)} sortent de l'hyperespace. L'alarme retentit dans toute la garnison${herosDef ? ", " + herosDef.nom + " prend le commandement de la défense" : ""}.`);
   await attendre(900);
   journal(`Combat spatial : les ${unite(1)} plongent sur les défenses. Les ${uniteDef(0)} ripostent, l'espace se remplit de traits de turbolasers et d'épaves en feu.`);
@@ -549,6 +657,8 @@ async function bataille(planete, attaquantJoueur) {
       etat.flotte = Math.max(0, etat.flotte - pertes * 0.6);
       etat.moral = Math.max(0, etat.moral - 5);
       planete.garnisonActuelle = Math.max(10, planete.garnisonActuelle - pertes * 0.7);
+      planete.assiegee = false;
+      noterHistorique(`Retraite de ${f.nom} devant ${planete.nom} : flotte sauvée, planète non prise.`, "journal-evenement");
       journal(`RETRAITE ordonnée à ${planete.nom} : les survivants rembarquent sous le feu. Pertes limitées (${entier(pertes * hasard(0.2,0.4))} vaisseaux, ${entier(pertes * hasard(150,320))} soldats), mais le moral en prend un coup et ${planete.nom} tient toujours.`, "journal-defaite");
       journal(`La flotte reflue vers ${depart.nom}.`);
       await trajetFlotte(planete, depart, f, 3);
@@ -628,6 +738,11 @@ async function bataille(planete, attaquantJoueur) {
     }
   }
   journal(`Pertes — ${f.nom} : ${vaisseauxAtt} vaisseaux, ${soldatsAtt} soldats. Défenseurs : ${vaisseauxDef} vaisseaux, ${soldatsDef} soldats.`);
+  planete.assiegee = false;
+  noterHistorique(victoire
+    ? `${f.nom} conquiert ${planete.nom}${herosAtt ? " (menée par " + herosAtt.nom + ")" : ""} — ${issue.replace(/-/g, " ")}.`
+    : `${planete.nom} repousse ${f.nom}${herosAtt ? " (" + herosAtt.nom + ")" : ""} — ${issue.replace(/-/g, " ")}.`,
+    victoire ? "journal-victoire" : "journal-defaite");
   if (attaquantJoueur) etat.flotte = Math.max(0, etat.flotte - pertesAtt * 0.65);
   // Heros blesses : surtout dans les batailles serrees ou perdues.
   const risqueAtt = victoire ? (issue === "victoire-couteuse" ? 0.3 : 0.12) : 0.38;
@@ -639,6 +754,7 @@ async function bataille(planete, attaquantJoueur) {
     if (rempla) { herosChoisi = rempla; journal(`${rempla.nom} prend le commandement des armées en attendant.`); }
   }
   afficherTout();
+  if (victoire) ondeConquete(planete, f.couleur);
   return victoire;
 }
 
@@ -646,10 +762,15 @@ async function finDeTour() {
   etat.ressources += revenu();
   etat.flotte = Math.min(etat.faction.flotte + 45, etat.flotte + 8);
   // Les garnisons se renforcent avec le temps, des deux cotes.
+  const renforts = [];
   etat.planetes.forEach(p => {
+    const avant = p.garnisonActuelle;
     if (p.proprietaire === "joueur") p.garnisonActuelle = Math.min(125, p.garnisonActuelle + 3 + p.valeur / 4);
     else if (p.proprietaire === "ennemi") p.garnisonActuelle = Math.min(135, p.garnisonActuelle + (3 + p.valeur / 4) * difficulteChoisie.multEnnemi);
     else p.garnisonActuelle = Math.min(80, p.garnisonActuelle + 1);
+    const gain = p.garnisonActuelle - avant;
+    if (gain >= 2 && p.proprietaire !== "neutre")
+      renforts.push({ planete:p, gain, couleur: p.proprietaire === "joueur" ? etat.faction.couleur : etat.rival.couleur });
   });
   // Heros blesses : un tour de recuperation passe.
   [...etat.herosJoueur, ...etat.herosEnnemi].forEach(h => { if (h.indisponible > 0) h.indisponible--; });
@@ -660,6 +781,7 @@ async function finDeTour() {
     journal("Événement de guerre : " + ev.texte, "journal-evenement");
   }
   afficherTout();
+  renfortsVisuels(renforts);
   if (verifierFin()) return;
   // Contre-offensive ennemie, ou consolidation si l'IA est en difficulte.
   const cibles = etat.planetes.filter(p => p.proprietaire === "joueur");
@@ -743,7 +865,10 @@ if (typeof document !== "undefined") {
     etat.ressources -= 15;
     cible.garnisonActuelle += 32;
     journal(`Renforts envoyés sur ${cible.nom} : garnison portée à ${entier(cible.garnisonActuelle)}. Les défenseurs creusent, posent des batteries, et attendent.`);
+    noterHistorique(`Renforts massifs sur ${cible.nom} (garnison ${entier(cible.garnisonActuelle)}).`, "journal-evenement");
     enBataille = true; afficherTout();
+    renfortsVisuels([{ planete:cible, gain:32, couleur:etat.faction.couleur }]);
+    ondeConquete(cible, etat.faction.couleur);
     await finDeTour();
     enBataille = false; afficherTout();
   });
@@ -766,5 +891,5 @@ if (typeof document !== "undefined") {
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { FACTIONS, PLANETES, TACTIQUES, DEPLOIEMENTS, DIFFICULTES,
     OBJECTIF_PLANETES, forceAttaque, forceDefense, probabiliteVictoire,
-    resoudreBataille, distancePlanetes, dureeTrajetMs, facteurMoral };
+    resoudreBataille, distancePlanetes, dureeTrajetMs, facteurMoral, menacePlanete };
 }

@@ -2491,3 +2491,112 @@ body::after { display: none; animation: none; }
   .vaisseau-trajet { font-size: 14px; }
   .carte-heros { padding: 9px 11px; }
 }
+
+/* ===== Guerre Galactique v3 : planetes lore, domination, historique ===== */
+.domination-guerre { border: 1px solid #2e3138; border-radius: 6px; background: #0b0b0d; padding: 12px 16px; margin: 16px 0 0; }
+.domination-titre { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 700; font-size: .92rem; margin-bottom: 8px; }
+.domination-titre span:nth-child(2) { color: #a1a1aa; font-weight: 600; }
+.domination-barre { display: flex; height: 18px; border-radius: 999px; overflow: hidden; border: 1px solid rgba(255,255,255,.18); background: #27272a; }
+.domination-barre > span { display: block; height: 100%; transition: width .8s ease; }
+.domination-neutre { background: repeating-linear-gradient(45deg, #3f3f46 0 8px, #2c2c31 8px 16px); }
+.domination-joueur, .domination-ennemi { box-shadow: inset 0 0 12px rgba(255,255,255,.35); }
+.historique-guerre { border: 1px solid #2e3138; border-radius: 6px; background: #08080a; padding: 14px 18px; max-height: 220px; overflow-y: auto; margin-bottom: 16px; }
+.historique-guerre p { margin: 0 0 8px; line-height: 1.5; font-size: .94rem; }
+
+/* Fond galaxie : nebuleuses + etoiles */
+.carte-guerre { height: 600px;
+  background:
+    radial-gradient(ellipse 46% 34% at 22% 24%, rgba(124,77,189,.30), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 80% 18%, rgba(56,189,248,.20), transparent 70%),
+    radial-gradient(ellipse 44% 36% at 72% 84%, rgba(225,6,0,.20), transparent 70%),
+    radial-gradient(ellipse 36% 28% at 30% 78%, rgba(251,146,60,.14), transparent 70%),
+    radial-gradient(circle at 50% 45%, rgba(255,255,255,.06), transparent 55%),
+    radial-gradient(circle at 12% 18%, rgba(255,255,255,.65) 0 1px, transparent 2px),
+    radial-gradient(circle at 72% 8%, rgba(255,255,255,.55) 0 1px, transparent 2px),
+    radial-gradient(circle at 88% 66%, rgba(255,255,255,.5) 0 1px, transparent 2px),
+    radial-gradient(circle at 30% 88%, rgba(255,255,255,.5) 0 1px, transparent 2px),
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,.18) 0 1px, transparent 2px),
+    radial-gradient(circle at 80% 70%, rgba(255,255,255,.15) 0 1px, transparent 2px),
+    radial-gradient(circle at 55% 55%, rgba(255,255,255,.13) 0 1px, transparent 2px),
+    #030308;
+  background-size: auto, auto, auto, auto, auto, 170px 170px, 230px 230px, 190px 190px, 260px 260px, 90px 90px, 130px 130px, 70px 70px, auto; }
+.route-guerre.route-camp { stroke-width: .6; opacity: .95; filter: drop-shadow(0 0 3px currentColor); }
+
+/* Spheres planetaires lore + anneau du camp */
+.planete-guerre { min-width: 62px; }
+.planete-guerre:hover, .planete-guerre:focus-visible { z-index: 12; }
+.sphere-planete { position: relative; display: grid; place-items: center; width: calc(var(--taille-planete, 24px) + 14px); height: calc(var(--taille-planete, 24px) + 14px); }
+.point-planete { width: var(--taille-planete, 24px); height: var(--taille-planete, 24px); border: 1px solid rgba(255,255,255,.55);
+  background: radial-gradient(circle at 32% 27%, var(--planete-clair, #fff) 0%, var(--planete-base, #71717a) 46%, var(--planete-sombre, #111) 80%, #000 108%);
+  box-shadow: inset -7px -5px 12px rgba(0,0,0,.78), inset 3px 3px 7px rgba(255,255,255,.4),
+    0 0 18px var(--couleur-planete, #71717a), 0 6px 14px rgba(0,0,0,.75);
+  transition: transform .22s ease; }
+.anneau-camp { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--couleur-planete, #71717a);
+  opacity: .85; box-shadow: 0 0 14px var(--couleur-planete, #71717a), inset 0 0 10px var(--couleur-planete, #71717a);
+  transform: rotateX(62deg); pointer-events: none; }
+.proprietaire-neutre .anneau-camp { opacity: .35; border-style: dashed; box-shadow: none; }
+.planete-guerre:hover .point-planete, .planete-guerre:focus-visible .point-planete { transform: scale(1.32); }
+.planete-guerre:hover .anneau-camp { opacity: 1; }
+.planete-guerre.ciblee .anneau-camp { border-color: #facc15; box-shadow: 0 0 20px #facc15, inset 0 0 12px #facc15; animation: anneau-pulse 1s ease-in-out infinite alternate; }
+.planete-guerre.ciblee .point-planete { outline: 3px solid #facc15; outline-offset: 3px; animation: cible-pulse 1s ease-in-out infinite alternate; }
+@keyframes anneau-pulse { from { transform: rotateX(62deg) scale(1); } to { transform: rotateX(62deg) scale(1.14); } }
+.couronne-capitale { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); color: #facc15; font-size: 17px; line-height: 1;
+  text-shadow: 0 0 10px #facc15, 0 0 3px #fff; animation: couronne-brille 1.8s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes couronne-brille { from { filter: brightness(.85); } to { filter: brightness(1.35); } }
+.badge-heros { position: absolute; right: -16px; top: -6px; background: rgba(0,0,0,.82); color: #fff;
+  border: 1px solid var(--couleur-planete, #71717a); border-radius: 999px; padding: 0 5px;
+  font-size: .6rem; font-weight: 800; line-height: 1.5; white-space: nowrap; pointer-events: none;
+  box-shadow: 0 0 8px var(--couleur-planete, #71717a); }
+.badge-siege { position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); background: #7f1d1d; color: #fecaca;
+  border: 1px solid #ef4444; border-radius: 3px; padding: 0 4px; font-size: .52rem; font-weight: 800; letter-spacing: .06em;
+  white-space: nowrap; pointer-events: none; animation: siege-clignote .7s ease-in-out infinite alternate; }
+@keyframes siege-clignote { from { opacity: .65; } to { opacity: 1; box-shadow: 0 0 12px #ef4444; } }
+.planete-guerre.assiegee .anneau-camp { border-color: #ef4444; box-shadow: 0 0 22px #ef4444, inset 0 0 14px #ef4444; animation: anneau-pulse .6s ease-in-out infinite alternate; }
+.menace { letter-spacing: 1px; font-size: .58rem; vertical-align: 1px; }
+.menace-1 { color: #4ade80; } .menace-2 { color: #facc15; } .menace-3 { color: #fb923c; } .menace-4 { color: #ef4444; }
+
+/* Infobulle planete */
+.infobulle-planete { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%) translateY(4px);
+  width: max-content; max-width: 220px; text-align: left; background: rgba(5,5,10,.96); color: #f4f4f5;
+  border: 1px solid var(--couleur-planete, #71717a); border-radius: 6px; padding: 9px 11px;
+  font-size: .78rem; line-height: 1.45; opacity: 0; visibility: hidden; transition: opacity .18s ease, transform .18s ease;
+  pointer-events: none; z-index: 30; box-shadow: 0 10px 28px rgba(0,0,0,.8), 0 0 16px var(--couleur-planete, #71717a); }
+.infobulle-planete strong { color: var(--planete-clair, #fff); font-size: .9rem; }
+.infobulle-bas { bottom: auto; top: calc(100% + 6px); transform: translateX(-50%) translateY(-4px); }
+.infobulle-gauche { left: 0; transform: translateY(4px); }
+.infobulle-droite { left: auto; right: 0; transform: translateY(4px); }
+.planete-guerre:hover .infobulle-planete, .planete-guerre:focus-visible .infobulle-planete {
+  opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+.planete-guerre:hover .infobulle-gauche, .planete-guerre:focus-visible .infobulle-gauche,
+.planete-guerre:hover .infobulle-droite, .planete-guerre:focus-visible .infobulle-droite { transform: translateY(0); }
+
+/* Effets : onde de conquete + renforts */
+.onde-conquete { position: absolute; width: 34px; height: 34px; border-radius: 50%; border: 3px solid #fff;
+  transform: translate(-50%,-50%) scale(.4); pointer-events: none; z-index: 6;
+  animation: onde-conquete 1.7s ease-out forwards; }
+@keyframes onde-conquete {
+  0% { transform: translate(-50%,-50%) scale(.4); opacity: 1; }
+  100% { transform: translate(-50%,-50%) scale(4.6); opacity: 0; } }
+.renfort-visuel { position: absolute; transform: translate(-50%,0); font-weight: 800; font-size: .82rem;
+  text-shadow: 0 0 8px currentColor, 0 1px 3px #000; pointer-events: none; z-index: 6;
+  animation: renfort-monte 2.4s ease-out forwards; }
+@keyframes renfort-monte {
+  0% { opacity: 0; transform: translate(-50%,6px); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%,-26px); } }
+
+@media (max-width: 820px) {
+  .carte-guerre { height: 520px; }
+  .planete-guerre { min-width: 46px; padding: 2px; }
+  .sphere-planete { width: calc(var(--taille-planete, 24px) * .8 + 10px); height: calc(var(--taille-planete, 24px) * .8 + 10px); }
+  .point-planete { width: calc(var(--taille-planete, 24px) * .8); height: calc(var(--taille-planete, 24px) * .8); }
+  .nom-planete { font-size: .6rem; padding: 0 3px; }
+  .garnison-planete { font-size: .58rem; padding: 0 5px; }
+  .menace { display: none; }
+  .badge-heros { right: -11px; font-size: .52rem; padding: 0 3px; }
+  .couronne-capitale { font-size: 13px; top: -10px; }
+  .infobulle-planete { display: none; }
+  .domination-titre { font-size: .8rem; }
+  .domination-titre span:nth-child(2) { display: none; }
+  .historique-guerre { max-height: 180px; padding: 12px 14px; }
+}
