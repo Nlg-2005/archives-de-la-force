@@ -2735,3 +2735,10 @@ body::after { display: none; animation: none; }
   .grille-heros { grid-template-columns: 1fr; }
   .carte-heros { padding: 10px 12px; font-size: .92rem; }
 }
+
+/* Heros : pouvoirs, blesses, tombes au combat */
+.carte-heros .pouvoir-heros { color: #facc15; font-size: .8rem; }
+.carte-heros.mort { opacity: .55; cursor: not-allowed; filter: grayscale(1); }
+.carte-heros.mort strong { text-decoration: line-through; color: #f87171; }
+.journal-guerre .journal-pouvoir { color: #facc15; font-weight: 700; }
+.journal-guerre .journal-mort, .historique-guerre .journal-mort { color: #f87171; font-weight: 700; }

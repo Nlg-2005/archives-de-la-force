@@ -23,7 +23,8 @@ const FACTIONS = [
       { nom:"Asajj Ventress", titre:"Assassin du côté obscur", desc:"Frappes dans l'ombre : efficace et économe en troupes.", puissance:1.15, pertes:0.7, moral:1 },
       { nom:"Dark Maul", titre:"Seigneur Sith à double lame", desc:"Haine pure : il taille dans les rangs, sans pitié ni prudence.", puissance:1.27, pertes:1.1, moral:1 },
       { nom:"Nute Gunray", titre:"Vice-roi de la Fédération du commerce", desc:"Lâche mais riche : ses crédits paient les armées de droïdes.", puissance:1.06, pertes:0.95, moral:2 },
-      { nom:"Wat Tambor", titre:"Contremaître du Techno-Syndicat", desc:"Ses usines produisent sans fin : la machine de guerre tourne.", puissance:1.12, pertes:0.85, moral:1 }
+      { nom:"Wat Tambor", titre:"Contremaître du Techno-Syndicat", desc:"Ses usines produisent sans fin : la machine de guerre tourne.", puissance:1.12, pertes:0.85, moral:1 },
+      { nom:"Dark Sidious", titre:"L'ombre derrière la guerre", desc:"Palpatine en secret : il manipule les deux camps depuis Coruscant.", puissance:1.22, pertes:0.9, moral:6 }
     ],
     puissance:0.85, nombre:1.5, moral:62, credits:80, flotte:125,
     speciale:{ nom:"Vague de droïdes", desc:"On noie l'ennemi sous le nombre : pression énorme.", bonus:1.24, cout:5 } },
@@ -48,7 +49,11 @@ const FACTIONS = [
       { nom:"Han Solo", titre:"Contrebandier devenu héros", desc:"Imprévisible : coups audacieux, pertes limitées.", puissance:1.16, pertes:0.7, moral:4 },
       { nom:"Chewbacca", titre:"Le Wookiee du Faucon", desc:"Force brute et loyauté : il arrache les lignes ennemies.", puissance:1.18, pertes:0.8, moral:5 },
       { nom:"Amiral Ackbar", titre:"Commandant de la flotte rebelle", desc:"Vétéran Mon Calamari des grandes batailles spatiales.", puissance:1.17, pertes:0.75, moral:4 },
-      { nom:"Lando Calrissian", titre:"Le joueur devenu général", desc:"Charme et bluff : l'ennemi ne voit jamais le coup venir.", puissance:1.13, pertes:0.75, moral:5 }
+      { nom:"Lando Calrissian", titre:"Le joueur devenu général", desc:"Charme et bluff : l'ennemi ne voit jamais le coup venir.", puissance:1.13, pertes:0.75, moral:5 },
+      { nom:"Obi-Wan Kenobi", titre:"Le vieil ermite, guide de Luke", desc:"Depuis l'exil, sa sagesse guide la Rébellion et protège ses héros.", puissance:1.14, pertes:0.75, moral:8 },
+      { nom:"Yoda", titre:"Maître en exil sur Dagobah", desc:"Il forme Luke et veille sur la Rébellion par la Force.", puissance:1.18, pertes:0.8, moral:10 },
+      { nom:"Ahsoka Tano", titre:"Fulcrum, agent de la Rébellion", desc:"Renseignements et frappes précises dans l'ombre de l'Empire.", puissance:1.16, pertes:0.72, moral:5 },
+      { nom:"Hera Syndulla", titre:"Pilote du Ghost, libératrice de Lothal", desc:"Meneuse née : ses équipages la suivent partout.", puissance:1.15, pertes:0.78, moral:6 }
     ],
     puissance:1.02, nombre:0.9, moral:90, credits:55, flotte:80,
     speciale:{ nom:"Frappe éclair", desc:"Attaque surprise puis repli : très efficace, peu de pertes.", bonus:1.3, cout:5 } },
@@ -60,7 +65,10 @@ const FACTIONS = [
       { nom:"Amiral Ackbar", titre:"Le piège, il le voit venir", desc:"Vétéran des grandes batailles spatiales.", puissance:1.18, pertes:0.75, moral:4 },
       { nom:"Mon Mothma", titre:"Chancelière", desc:"La République derrière elle : crédits et moral.", puissance:1.05, pertes:0.9, moral:8 },
       { nom:"Wedge Antilles", titre:"As de l'Escadron Rogue", desc:"Le pilote qui a survécu aux deux Étoiles de la Mort.", puissance:1.19, pertes:0.72, moral:4 },
-      { nom:"Hera Syndulla", titre:"Générale, pilote du Ghost", desc:"Elle a libéré Lothal : meneuse née, moral de fer.", puissance:1.16, pertes:0.78, moral:6 }
+      { nom:"Hera Syndulla", titre:"Générale, pilote du Ghost", desc:"Elle a libéré Lothal : meneuse née, moral de fer.", puissance:1.16, pertes:0.78, moral:6 },
+      { nom:"Luke Skywalker", titre:"Le Jedi qui a racheté Vador", desc:"Son nom seul rallie des mondes entiers à la République.", puissance:1.22, pertes:0.85, moral:8 },
+      { nom:"Han Solo", titre:"Général de la Nouvelle République", desc:"Le contrebandier devenu général, toujours imprévisible.", puissance:1.15, pertes:0.72, moral:4 },
+      { nom:"Chewbacca", titre:"Héros de la libération de Kashyyyk", desc:"Force brute et loyauté au service de la République.", puissance:1.17, pertes:0.8, moral:5 }
     ],
     puissance:1.05, nombre:1.0, moral:78, credits:70, flotte:98,
     speciale:{ nom:"Escadron d'élite", desc:"Les meilleurs pilotes de la galaxie ouvrent la voie.", bonus:1.3, cout:10 } },
@@ -86,7 +94,10 @@ const FACTIONS = [
       { nom:"Leia Organa", titre:"Générale de la Résistance", desc:"L'âme de la Résistance : on ne lâche rien devant elle.", puissance:1.12, pertes:0.8, moral:10 },
       { nom:"Rose Tico", titre:"Mécanicienne au grand cœur", desc:"Elle répare tout, même le moral des troupes.", puissance:1.08, pertes:0.8, moral:7 },
       { nom:"Han Solo", titre:"Le contrebandier légendaire", desc:"Il revient toujours au pire moment, Faucon en tête.", puissance:1.16, pertes:0.7, moral:4 },
-      { nom:"Chewbacca", titre:"Copilote du Faucon Millenium", desc:"200 ans de guerre : rien ne l'arrête.", puissance:1.18, pertes:0.8, moral:5 }
+      { nom:"Chewbacca", titre:"Copilote du Faucon Millenium", desc:"200 ans de guerre : rien ne l'arrête.", puissance:1.18, pertes:0.8, moral:5 },
+      { nom:"Lando Calrissian", titre:"Il rallie la galaxie à Exegol", desc:"Son appel rassemble la flotte des citoyens au pire moment.", puissance:1.13, pertes:0.75, moral:7 },
+      { nom:"Wedge Antilles", titre:"As revenu pour le dernier combat", desc:"Le pilote des deux Étoiles de la Mort reprend du service.", puissance:1.18, pertes:0.72, moral:4 },
+      { nom:"Amiral Ackbar", titre:"Commandant de la flotte de la Résistance", desc:"Vétéran qui voit venir les pièges avant tout le monde.", puissance:1.16, pertes:0.75, moral:4 }
     ],
     puissance:0.98, nombre:0.82, moral:95, credits:50, flotte:70,
     speciale:{ nom:"Dernier espoir", desc:"Quand tout semble perdu, la Résistance se bat deux fois plus fort.", bonus:1.42, cout:5 } },
@@ -98,11 +109,59 @@ const FACTIONS = [
       { nom:"Din Djarin", titre:"Le Mandalorien", desc:"« Telle est la voie. » Calme, précis, implacable.", puissance:1.2, pertes:0.7, moral:4 },
       { nom:"Boba Fett", titre:"Le chasseur de primes légendaire", desc:"Il ne rate jamais sa cible. Jamais.", puissance:1.22, pertes:0.75, moral:3 },
       { nom:"Sabine Wren", titre:"Guerrière et artiste du clan Wren", desc:"Explosifs, jetpack et couleurs : l'assaut en spectacle.", puissance:1.17, pertes:0.78, moral:5 },
-      { nom:"Fennec Shand", titre:"Assassin d'élite", desc:"Un tir, une cible : chirurgicale et économe.", puissance:1.15, pertes:0.68, moral:2 }
+      { nom:"Fennec Shand", titre:"Assassin d'élite", desc:"Un tir, une cible : chirurgicale et économe.", puissance:1.15, pertes:0.68, moral:2 },
+      { nom:"Dark Maul", titre:"Maître du Collectif de l'Ombre", desc:"Il a régné sur Mandalore par les syndicats du crime.", puissance:1.24, pertes:1.08, moral:1 }
     ],
     puissance:1.42, nombre:0.65, moral:88, credits:60, flotte:75,
     speciale:{ nom:"Assaut en jetpack", desc:"Les guerriers tombent du ciel au cœur des lignes ennemies.", bonus:1.38, cout:10 } }
 ];
+
+
+// Pouvoir special de chaque heros, fidele aux films : chance de declenchement,
+// bonus de puissance, facteur de pertes et moral quand il se declenche en bataille.
+const POUVOIRS = {
+  "Obi-Wan Kenobi":{ nom:"Défense Soresu du Négociateur", desc:"Sa lame bleue pare tout, ses mots désarment avant le combat", chance:0.65, puissance:1.05, pertes:0.72, moral:3 },
+  "Anakin Skywalker":{ nom:"Pilote prodige, héros sans peur", desc:"Il fonce au cœur de la bataille et renverse les lignes", chance:0.6, puissance:1.12, pertes:1.12, moral:2 },
+  "Yoda":{ nom:"Sagesse et protection de la Force", desc:"« Fais-le, ou ne le fais pas » : les troupes tiennent bon", chance:0.65, puissance:1.06, pertes:0.78, moral:6 },
+  "Ahsoka Tano":{ nom:"Double sabre, danse de Togruta", desc:"Elle virevolte entre les tirs, insaisissable", chance:0.65, puissance:1.08, pertes:0.75, moral:2 },
+  "Mace Windu":{ nom:"Vaapad, le point de rupture", desc:"Il voit la faille de l'ennemi et frappe exactement là", chance:0.6, puissance:1.1, pertes:0.9, moral:2 },
+  "Capitaine Rex":{ nom:"Loyauté des clones", desc:"Ses frères le suivent sans hésiter, ordre après ordre", chance:0.65, puissance:1.06, pertes:0.8, moral:4 },
+  "Général Grievous":{ nom:"Quatre sabres laser", desc:"Ses bras mécaniques tournent comme des hélices de mort", chance:0.6, puissance:1.12, pertes:1.15, moral:0 },
+  "Comte Dooku":{ nom:"Éclairs et duel Makashi", desc:"Élégance mortelle : il foudroie puis transperce", chance:0.6, puissance:1.09, pertes:0.85, moral:1 },
+  "Asajj Ventress":{ nom:"Assassinat dans l'ombre", desc:"Elle surgit derrière les officiers ennemis", chance:0.65, puissance:1.08, pertes:0.7, moral:0 },
+  "Dark Maul":{ nom:"Rage Sith, double lame", desc:"Sa haine le rend presque impossible à arrêter", chance:0.6, puissance:1.13, pertes:1.1, moral:1 },
+  "Dark Sidious":{ nom:"Manipulation des deux camps", desc:"Il a prévu la bataille avant même qu'elle commence", chance:0.65, puissance:1.09, pertes:0.82, moral:3 },
+  "Nute Gunray":{ nom:"Coffres de la Fédération", desc:"Il paie des renforts de droïdes en pleine bataille", chance:0.6, puissance:1.05, pertes:0.85, moral:1 },
+  "Wat Tambor":{ nom:"Usines sans fin", desc:"Les chaînes de montage remplacent les droïdes détruits", chance:0.65, puissance:1.06, pertes:0.78, moral:0 },
+  "Dark Vador":{ nom:"Étranglement de Force", desc:"Il lève la main, les officiers ennemis s'effondrent", chance:0.65, puissance:1.12, pertes:0.88, moral:3 },
+  "Empereur Palpatine":{ nom:"Éclairs de Force", desc:"La foudre bleue ravage les rangs ennemis", chance:0.6, puissance:1.12, pertes:0.92, moral:5 },
+  "Grand Amiral Thrawn":{ nom:"Stratégie par l'art", desc:"Il a étudié l'art de l'ennemi : il sait comment il va réagir", chance:0.7, puissance:1.09, pertes:0.68, moral:2 },
+  "Grand Moff Tarkin":{ nom:"Doctrine de la peur", desc:"La terreur fait le travail avant les canons", chance:0.6, puissance:1.07, pertes:1.05, moral:4 },
+  "Général Veers":{ nom:"Assaut blindé AT-AT", desc:"Les marcheurs écrasent tout sur leur passage, comme sur Hoth", chance:0.65, puissance:1.09, pertes:0.85, moral:2 },
+  "Luke Skywalker":{ nom:"Tir impossible de la Force", desc:"Il coupe son ordinateur de visée et fait confiance à la Force", chance:0.6, puissance:1.12, pertes:0.85, moral:5 },
+  "Leia Organa":{ nom:"« Aidez-moi » : l'appel qui rallie", desc:"Son autorité tient les troupes quand tout vacille", chance:0.65, puissance:1.05, pertes:0.8, moral:7 },
+  "Han Solo":{ nom:"Il tire en premier", desc:"Jamais pris au dépourvu : le premier tir est toujours le sien", chance:0.65, puissance:1.09, pertes:0.72, moral:2 },
+  "Chewbacca":{ nom:"Force brute de Wookiee", desc:"Il arrache les bras et les portes blindées", chance:0.65, puissance:1.09, pertes:0.82, moral:3 },
+  "Amiral Ackbar":{ nom:"« C'est un piège ! »", desc:"Il repère l'embuscade ennemie avant qu'elle se referme", chance:0.7, puissance:1.06, pertes:0.68, moral:3 },
+  "Lando Calrissian":{ nom:"Bluff du joueur", desc:"L'ennemi mise tout sur le mauvais coup", chance:0.6, puissance:1.08, pertes:0.75, moral:3 },
+  "Hera Syndulla":{ nom:"Équipage du Ghost", desc:"Coordination parfaite, comme une famille au combat", chance:0.65, puissance:1.07, pertes:0.78, moral:4 },
+  "Mon Mothma":{ nom:"La République derrière elle", desc:"Son discours rallie sénateurs, crédits et volontaires", chance:0.65, puissance:1.04, pertes:0.88, moral:6 },
+  "Wedge Antilles":{ nom:"As de l'Escadron Rogue", desc:"Il survit à tout et perce les défenses orbitales", chance:0.65, puissance:1.09, pertes:0.74, moral:2 },
+  "Kylo Ren":{ nom:"Colère instable", desc:"Sa lame crépitante taille tout, alliés prudents compris", chance:0.6, puissance:1.13, pertes:1.12, moral:2 },
+  "Général Hux":{ nom:"Discours fanatique", desc:"Ses troupes avancent sans jamais reculer", chance:0.65, puissance:1.05, pertes:0.95, moral:6 },
+  "Capitaine Phasma":{ nom:"Armure chromée", desc:"Ses stormtroopers la suivent au feu sans broncher", chance:0.65, puissance:1.08, pertes:0.85, moral:3 },
+  "Snoke":{ nom:"Voix dans la tête", desc:"Il manipule les esprits faibles des deux côtés", chance:0.6, puissance:1.08, pertes:0.95, moral:3 },
+  "Rey":{ nom:"Lien de Force", desc:"« Sois avec moi » : les Jedi du passé la guident", chance:0.6, puissance:1.12, pertes:0.85, moral:5 },
+  "Poe Dameron":{ nom:"Meilleur pilote de la Résistance", desc:"Il détruit les canons un par un, en rase-mottes", chance:0.65, puissance:1.1, pertes:0.75, moral:3 },
+  "Finn":{ nom:"Connaissance de l'ennemi", desc:"Ancien stormtrooper : il connaît leurs codes et leurs failles", chance:0.65, puissance:1.07, pertes:0.78, moral:3 },
+  "Rose Tico":{ nom:"« On sauve ce qu'on aime »", desc:"Elle répare les vaisseaux et remonte les cœurs", chance:0.65, puissance:1.04, pertes:0.78, moral:5 },
+  "Bo-Katan Kryze":{ nom:"Assaut des Nite Owls", desc:"Jetpacks et beskar : les clans tombent du ciel", chance:0.65, puissance:1.1, pertes:0.85, moral:3 },
+  "Din Djarin":{ nom:"« Telle est la voie »", desc:"Calme absolu sous le casque, tirs chirurgicaux", chance:0.65, puissance:1.08, pertes:0.72, moral:2 },
+  "Boba Fett":{ nom:"Chasseur de primes légendaire", desc:"Il ne rate jamais sa cible, jamais", chance:0.65, puissance:1.1, pertes:0.78, moral:1 },
+  "Sabine Wren":{ nom:"Explosifs du clan Wren", desc:"Ses charges colorées ouvrent des brèches partout", chance:0.65, puissance:1.09, pertes:0.8, moral:3 },
+  "Fennec Shand":{ nom:"Tir de précision mortel", desc:"Un tir, une cible, aucun gaspillage", chance:0.7, puissance:1.07, pertes:0.68, moral:1 }
+};
+FACTIONS.forEach(f => f.heros.forEach(h => { h.pouvoir = POUVOIRS[h.nom] || null; }));
 
 const PLANETES = [
   { nom:"Ahch-To", x:10, y:14, valeur:5, garnison:26, defense:1.1, terrain:"Îles océaniques", couleurs:["#bfe3ff","#2e7fb8","#0b2a4a"], desc:"Île du premier temple Jedi, au bout de la galaxie." },
@@ -285,9 +344,9 @@ function afficherFactions() {
 }
 
 function preparerHeros(faction) {
-  return faction.heros.map(h => ({ ...h, indisponible:0 }));
+  return faction.heros.map(h => ({ ...h, indisponible:0, mort:false, blessureTour:null }));
 }
-function herosDisponibles(liste) { return liste.filter(h => h.indisponible <= 0); }
+function herosDisponibles(liste) { return liste.filter(h => !h.mort && h.indisponible <= 0); }
 
 function nouvelleCampagne(options) {
   const opts = options || {};
@@ -373,7 +432,7 @@ function conseilStratege() {
     return `♥ Conseil du stratège : le moral est bas (${entier(etat.moral)}%). Cherche une victoire jouable, utilise un héros qui remonte le moral et évite les assauts frontaux coûteux.`;
   if (etat.flotte < 35)
     return `Conseil du stratège : ta flotte est entamée (${entier(etat.flotte)}). Répare en tenant tes positions et choisis des tactiques économes en pertes, comme le blocus ou l'embuscade.`;
-  const blesses = etat.herosJoueur.filter(h => h.indisponible > 0);
+  const blesses = etat.herosJoueur.filter(h => !h.mort && h.indisponible > 0);
   if (blesses.length)
     return `✚ Conseil du stratège : ${blesses.map(h => h.nom).join(", ")} récupère. Adapte ta tactique au héros disponible et protège tes planètes clés.`;
   if (cible && cible.proprietaire !== "joueur") {
@@ -392,7 +451,7 @@ function sauvegarderPartie() {
   if (typeof localStorage === "undefined" || !etat || etat.fini) return;
   try {
     const data = {
-      version:4, factionId:etat.faction.id, difficulteId:difficulteChoisie.id,
+      version:5, factionId:etat.faction.id, difficulteId:difficulteChoisie.id,
       tour:etat.tour, flotte:etat.flotte, moral:etat.moral, credits:etat.credits,
       victoiresSuite:etat.victoiresSuite, batailles:etat.batailles, victoires:etat.victoires,
       historique:etat.historique,
@@ -400,8 +459,8 @@ function sauvegarderPartie() {
       cibleNom:cible ? cible.nom : null,
       tactiqueId:tactiqueChoisie.id, deploiementId:deploiementChoisi.id,
       herosNom:herosChoisi ? herosChoisi.nom : null,
-      herosJoueur:etat.herosJoueur.map(h => ({ nom:h.nom, indisponible:h.indisponible })),
-      herosEnnemi:etat.herosEnnemi.map(h => ({ nom:h.nom, indisponible:h.indisponible })),
+      herosJoueur:etat.herosJoueur.map(h => ({ nom:h.nom, indisponible:h.indisponible, mort:!!h.mort, blessureTour:h.blessureTour })),
+      herosEnnemi:etat.herosEnnemi.map(h => ({ nom:h.nom, indisponible:h.indisponible, mort:!!h.mort, blessureTour:h.blessureTour })),
       planetes:etat.planetes.map(p => ({ nom:p.nom, proprietaire:p.proprietaire,
         garnisonActuelle:p.garnisonActuelle, capitaleJoueur:!!p.capitaleJoueur, capitaleEnnemi:!!p.capitaleEnnemi }))
     };
@@ -452,7 +511,11 @@ function restaurerPartie(data) {
     if (p.capitaleEnnemi) etat.capEnnemi = p;
   });
   const restaurerHeros = (liste, sauves) => (sauves || []).forEach(sh => {
-    const h = liste.find(x => x.nom === sh.nom); if (h) h.indisponible = sh.indisponible || 0;
+    const h = liste.find(x => x.nom === sh.nom);
+    if (!h) return;
+    h.mort = !!sh.mort;
+    h.indisponible = h.mort ? 0 : Math.min(2, sh.indisponible || 0);
+    h.blessureTour = sh.blessureTour != null ? sh.blessureTour : null;
   });
   restaurerHeros(etat.herosJoueur, data.herosJoueur);
   restaurerHeros(etat.herosEnnemi, data.herosEnnemi);
@@ -460,7 +523,7 @@ function restaurerPartie(data) {
   const toutesTactiques = [...TACTIQUES, { id:"speciale", nom:"★ " + etat.faction.speciale.nom, desc:etat.faction.speciale.desc, mult:etat.faction.speciale.bonus, pertes:0.8, cout:etat.faction.speciale.cout }];
   tactiqueChoisie = toutesTactiques.find(t => t.id === data.tactiqueId) || TACTIQUES[0];
   deploiementChoisi = DEPLOIEMENTS.find(d => d.id === data.deploiementId) || DEPLOIEMENTS[1];
-  herosChoisi = etat.herosJoueur.find(h => h.nom === data.herosNom && h.indisponible <= 0) || herosDisponibles(etat.herosJoueur)[0] || etat.herosJoueur[0];
+  herosChoisi = etat.herosJoueur.find(h => h.nom === data.herosNom && !h.mort && h.indisponible <= 0) || herosDisponibles(etat.herosJoueur)[0] || null;
   if (data.journalHtml) $("journal").innerHTML = data.journalHtml;
   journal(`Partie reprise au tour ${etat.tour}. La guerre continue, commandant.`, "journal-evenement");
   $("ecran-choix").hidden = true; $("ecran-regles").hidden = true; $("ecran-guerre").hidden = false;
@@ -647,13 +710,14 @@ function afficherTout() {
     etat.herosJoueur.forEach(h => {
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "carte-heros" + (herosChoisi === h ? " choisi" : "") + (h.indisponible > 0 ? " blesse" : "");
+      b.className = "carte-heros" + (herosChoisi === h ? " choisi" : "") + (h.mort ? " mort" : h.indisponible > 0 ? " blesse" : "");
       b.style.setProperty("--couleur-faction", f.couleur);
-      b.disabled = h.indisponible > 0 || enBataille;
+      b.disabled = h.mort || h.indisponible > 0 || enBataille;
       const bonusP = Math.round((h.puissance - 1) * 100);
       const bonusPertes = Math.round((1 - h.pertes) * 100);
-      b.innerHTML = `<strong>${h.nom}</strong><span>${h.titre}</span>
-        <span class="forces">${h.indisponible > 0 ? "Blessé — de retour dans " + h.indisponible + " tour(s)." : h.desc}</span>
+      b.innerHTML = `<strong>${h.mort ? "☠ " : ""}${h.nom}</strong><span>${h.titre}</span>
+        <span class="forces">${h.mort ? "Tombé au combat — perdu pour toute la campagne." : h.indisponible > 0 ? "✚ Blessé — indisponible encore " + h.indisponible + " tour(s), puis il revient." : h.desc}</span>
+        ${h.pouvoir ? `<span class="pouvoir-heros">⚡ ${h.pouvoir.nom} — ${h.pouvoir.desc}.</span>` : ""}
         <span class="stats-heros">Puissance +${bonusP}% · Pertes ${bonusPertes >= 0 ? "-" + bonusPertes : "+" + Math.abs(bonusPertes)}% · Moral +${h.moral}</span>`;
       b.addEventListener("click", () => { herosChoisi = h; afficherTout(); });
       zoneH.appendChild(b);
@@ -684,7 +748,7 @@ function afficherTout() {
     zoneD.appendChild(b);
   });
   const coutTotal = deploiementChoisi.cout + (tactiqueChoisie.cout || 0);
-  const herosOk = herosChoisi && herosChoisi.indisponible <= 0;
+  const herosOk = !herosChoisi || (!herosChoisi.mort && herosChoisi.indisponible <= 0);
   const peutAttaquer = cible && cible.proprietaire !== "joueur" && etat.credits >= coutTotal && etat.flotte >= 15 && herosOk && !enBataille && !etat.fini;
   const boutonAttaque = $("bouton-attaquer");
   boutonAttaque.disabled = !peutAttaquer;
@@ -796,13 +860,40 @@ function effetEcran(classe) {
   setTimeout(() => { e.hidden = true; }, 1600);
 }
 
-function blesserHeros(heros, probabilite, campNom) {
-  if (heros && Math.random() < probabilite) {
-    heros.indisponible = 2 + Math.floor(Math.random() * 2); // 2 ou 3 tours
-    journal(`✚ ${heros.nom} (${campNom}) est blessé au combat : évacué vers un centre médical, indisponible ${heros.indisponible} tours.`, "journal-evenement");
-    return true;
+// Pouvoir special : se declenche au hasard pendant la bataille, effet visible.
+function declencherPouvoir(heros, campNom, planeteNom) {
+  const neutre = { puissance:1, pertes:1, moral:0 };
+  if (!heros || !heros.pouvoir || Math.random() >= heros.pouvoir.chance) return neutre;
+  const p = heros.pouvoir;
+  journal(`⚡ Pouvoir — ${heros.nom} (${campNom}) : ${p.nom} ! ${p.desc} à ${planeteNom}.`, "journal-pouvoir");
+  return { puissance:p.puissance, pertes:p.pertes, moral:p.moral };
+}
+// Sort du heros apres la bataille : mort definitive (rare) ou blessure 1-2 tours.
+const RISQUES_HEROS = {
+  attaquant:{ "victoire-ecrasante":[0.01,0.08], "victoire":[0.02,0.12], "victoire-couteuse":[0.05,0.28],
+    "defaite-serree":[0.07,0.32], "defaite":[0.10,0.35], "deroute":[0.16,0.40], "retraite":[0.02,0.12] },
+  defenseur:{ "victoire-ecrasante":[0.10,0.32], "victoire":[0.06,0.28], "victoire-couteuse":[0.04,0.22],
+    "defaite-serree":[0.02,0.15], "defaite":[0.015,0.10], "deroute":[0.01,0.07], "retraite":[0.01,0.08] }
+};
+function sortHeros(heros, role, issue, campNom, planeteNom) {
+  if (!heros || heros.mort) return null;
+  const [pMort, pBlessure] = (RISQUES_HEROS[role] || {})[issue] || [0.02, 0.15];
+  const tirage = Math.random();
+  if (tirage < pMort) {
+    heros.mort = true; heros.indisponible = 0; heros.blessureTour = null;
+    journal(`☠ ${heros.nom} (${campNom}) est TOMBÉ AU COMBAT à ${planeteNom}. Perdu définitivement pour toute la campagne : son nom rejoint les héros morts.`, "journal-mort");
+    noterHistorique(`☠ ${heros.nom} (${campNom}) tombe au combat à ${planeteNom}.`, "journal-mort");
+    return "mort";
   }
-  return false;
+  if (tirage < pMort + pBlessure) {
+    const grave = ["victoire-couteuse","defaite-serree","defaite","deroute"].includes(issue)
+      || (role === "defenseur" && issue === "victoire-ecrasante");
+    heros.indisponible = grave && Math.random() < 0.65 ? 2 : 1;
+    heros.blessureTour = etat.tour;
+    journal(`✚ ${heros.nom} (${campNom}) est blessé à ${planeteNom} : évacué, indisponible ${heros.indisponible} tour(s), puis il reviendra au front.`, "journal-evenement");
+    return "blesse";
+  }
+  return null;
 }
 
 async function bataille(planete, attaquantJoueur) {
@@ -850,10 +941,22 @@ async function bataille(planete, attaquantJoueur) {
       journal(`La flotte reflue vers ${depart.nom}.`);
       await trajetFlotte(planete, depart, f, 3);
       etat.victoiresSuite = 0;
+      sortHeros(herosAtt, "attaquant", "retraite", f.nom, planete.nom);
+      if (herosChoisi && (herosChoisi.mort || herosChoisi.indisponible > 0))
+        herosChoisi = herosDisponibles(etat.herosJoueur)[0] || null;
       afficherTout();
       return false;
     }
   }
+
+  // Pouvoirs speciaux des heros, avant la resolution
+  const pouvoirAtt = declencherPouvoir(herosAtt, f.nom, planete.nom);
+  const pouvoirDef = declencherPouvoir(herosDef, defenseur.nom, planete.nom);
+  const herosAttEff = herosAtt ? { ...herosAtt, puissance:herosAtt.puissance * pouvoirAtt.puissance, pertes:herosAtt.pertes * pouvoirAtt.pertes } : null;
+  const herosDefEff = herosDef ? { ...herosDef, puissance:herosDef.puissance * pouvoirDef.puissance } : null;
+  if (attaquantJoueur) etat.moral = Math.min(100, etat.moral + pouvoirAtt.moral);
+  else etat.moral = Math.max(0, etat.moral - pouvoirAtt.moral * 0.5);
+  if (!attaquantJoueur && pouvoirDef.moral) etat.moral = Math.min(100, etat.moral + pouvoirDef.moral);
 
   // Resolution probabiliste
   let resultat;
@@ -862,10 +965,10 @@ async function bataille(planete, attaquantJoueur) {
     etat.credits -= cout;
     resultat = resoudreBataille({
       deploiement:deploiementChoisi.force, faction:f, tactiqueMult:tactiqueChoisie.mult,
-      tactiquePertes:tactiqueChoisie.pertes, heros:herosAtt, moral:etat.moral,
+      tactiquePertes:tactiqueChoisie.pertes, heros:herosAttEff, moral:etat.moral,
       garnison:planete.garnisonActuelle, defensePlanete:planete.defense,
       multCamp: planete.proprietaire === "ennemi" ? difficulteChoisie.multEnnemi : 1.0,
-      herosDefenseur:herosDef
+      herosDefenseur:herosDefEff
     });
   } else {
     // IA qui s'adapte : plus le joueur gagne, plus la contre-offensive est lourde.
@@ -873,10 +976,10 @@ async function bataille(planete, attaquantJoueur) {
     const forceIA = hasard(24, 42) * adaptation;
     resultat = resoudreBataille({
       deploiement:forceIA, faction:f, tactiqueMult:1.05, tactiquePertes:1,
-      heros:herosAtt, moral:78,
+      heros:herosAttEff, moral:78,
       garnison:planete.garnisonActuelle, defensePlanete:planete.defense,
       multCamp: difficulteChoisie.id === "facile" ? 1.05 : 0.95,
-      herosDefenseur:herosDef
+      herosDefenseur:herosDefEff
     });
     // La difficulte pese sur la force reelle de l'attaquant IA.
     resultat.forceAtt *= difficulteChoisie.multIA;
@@ -931,14 +1034,14 @@ async function bataille(planete, attaquantJoueur) {
     : `${planete.nom} repousse ${f.nom}${herosAtt ? " (" + herosAtt.nom + ")" : ""} — ${issue.replace(/-/g, " ")}.`,
     victoire ? "journal-victoire" : "journal-defaite");
   if (attaquantJoueur) etat.flotte = Math.max(0, etat.flotte - pertesAtt * 0.65);
-  // Heros blesses : surtout dans les batailles serrees ou perdues.
-  const risqueAtt = victoire ? (issue === "victoire-couteuse" ? 0.3 : 0.12) : 0.38;
-  const risqueDef = victoire ? 0.3 : 0.15;
-  blesserHeros(herosAtt, risqueAtt, f.nom);
-  blesserHeros(herosDef, risqueDef, defenseur.nom);
-  if (herosChoisi && herosChoisi.indisponible > 0) {
+  // Sort des heros : mort definitive rare, blessure 1-2 tours, surtout si bataille serree/perdue.
+  sortHeros(herosAtt, "attaquant", issue, f.nom, planete.nom);
+  sortHeros(herosDef, "defenseur", issue, defenseur.nom, planete.nom);
+  if (herosChoisi && (herosChoisi.mort || herosChoisi.indisponible > 0)) {
     const rempla = herosDisponibles(etat.herosJoueur)[0];
-    if (rempla) { herosChoisi = rempla; journal(`${rempla.nom} prend le commandement des armées en attendant.`); }
+    herosChoisi = rempla || null;
+    if (rempla) journal(`${rempla.nom} prend le commandement des armées.`);
+    else journal("Aucun héros disponible : tes officiers mèneront les prochaines batailles sans héros.", "journal-evenement");
   }
   afficherTout();
   if (victoire) ondeConquete(planete, f.couleur);
@@ -959,9 +1062,16 @@ async function finDeTour() {
     if (gain >= 2 && p.proprietaire !== "neutre")
       renforts.push({ planete:p, gain, couleur: p.proprietaire === "joueur" ? etat.faction.couleur : etat.rival.couleur });
   });
-  // Heros blesses : un tour de recuperation passe.
-  [...etat.herosJoueur, ...etat.herosEnnemi].forEach(h => { if (h.indisponible > 0) h.indisponible--; });
-  if (herosChoisi && herosChoisi.indisponible > 0) herosChoisi = herosDisponibles(etat.herosJoueur)[0] || herosChoisi;
+  // Heros blesses : ils manquent 1 ou 2 tours pleins, puis reviennent.
+  [...etat.herosJoueur.map(h => [h, etat.faction.nom]), ...etat.herosEnnemi.map(h => [h, etat.rival.nom])]
+    .forEach(([h, campNom]) => {
+      if (h.mort || h.indisponible <= 0) return;
+      if (h.blessureTour != null && h.blessureTour >= etat.tour) return; // blesse ce tour-ci : pas encore de recuperation
+      h.indisponible--;
+      if (h.indisponible <= 0) { h.blessureTour = null; journal(`✚ ${h.nom} (${campNom}) est rétabli : de retour au front dès le prochain tour.`, "journal-evenement"); }
+    });
+  if (herosChoisi && (herosChoisi.mort || herosChoisi.indisponible > 0))
+    herosChoisi = herosDisponibles(etat.herosJoueur)[0] || null;
   if (Math.random() < 0.55) {
     const ev = choixHasard(EVENEMENTS);
     ev.effet(etat);
@@ -1004,7 +1114,7 @@ function verifierFin() {
   if (victoire) {
     fin.className = "ecran-fin fin-victoire";
     fin.style.borderColor = etat.faction.couleur;
-    fin.innerHTML = `<h3>🏆 VICTOIRE TOTALE</h3><p>En ${etat.tour} tours et ${etat.batailles} batailles, la ${etat.faction.nom} a conquis ${territoires()} planètes. ${etat.capEnnemi.nom} est tombée, ${etat.rival.nom} s'effondre. ${etat.herosJoueur.map(h=>h.nom).join(", ")} entrent dans la légende, et toi avec eux, commandant.</p>`;
+    fin.innerHTML = `<h3>🏆 VICTOIRE TOTALE</h3><p>En ${etat.tour} tours et ${etat.batailles} batailles, la ${etat.faction.nom} a conquis ${territoires()} planètes. ${etat.capEnnemi.nom} est tombée, ${etat.rival.nom} s'effondre. ${etat.herosJoueur.filter(h=>!h.mort).map(h=>h.nom).join(", ") || "Tes officiers"} entrent dans la légende, et toi avec eux, commandant.</p>`;
     effetEcran("effet-victoire");
     confettis();
   } else {
@@ -1114,5 +1224,5 @@ if (typeof document !== "undefined") {
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { FACTIONS, PLANETES, TACTIQUES, DEPLOIEMENTS, DIFFICULTES,
     OBJECTIF_PLANETES, forceAttaque, forceDefense, probabiliteVictoire,
-    resoudreBataille, distancePlanetes, dureeTrajetMs, facteurMoral, menacePlanete };
+    resoudreBataille, distancePlanetes, dureeTrajetMs, facteurMoral, menacePlanete, POUVOIRS, RISQUES_HEROS };
 }
