@@ -2439,3 +2439,55 @@ body::after { display: none; animation: none; }
   .planete-guerre { min-width: 52px; padding: 4px; }
   .journal-guerre { height: 260px; }
 }
+
+/* ===== Guerre Galactique v2 : couleurs par camp, heros, trajets ===== */
+:root { --couleur-joueur: #e10600; --couleur-ennemi: #38bdf8; }
+.pastille-camp { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 7px; box-shadow: 0 0 8px currentColor; vertical-align: -1px; }
+.carte-faction-guerre { background: linear-gradient(160deg, #0b0b0d 55%, color-mix(in srgb, var(--couleur-faction) 14%, #0b0b0d)); }
+.carte-faction-guerre.choisie { box-shadow: 0 0 0 2px var(--couleur-faction), 0 0 26px color-mix(in srgb, var(--couleur-faction) 45%, transparent); }
+.jauges-guerre { box-shadow: inset 0 0 24px rgba(0,0,0,.6); }
+.carte-guerre { height: 560px;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255,255,255,.05), transparent 55%),
+    radial-gradient(circle at 12% 18%, rgba(255,255,255,.5) 0 1px, transparent 2px),
+    radial-gradient(circle at 72% 8%, rgba(255,255,255,.45) 0 1px, transparent 2px),
+    radial-gradient(circle at 88% 66%, rgba(255,255,255,.4) 0 1px, transparent 2px),
+    radial-gradient(circle at 30% 88%, rgba(255,255,255,.4) 0 1px, transparent 2px),
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,.14) 0 1px, transparent 2px),
+    radial-gradient(circle at 80% 70%, rgba(255,255,255,.12) 0 1px, transparent 2px),
+    radial-gradient(circle at 55% 55%, rgba(255,255,255,.1) 0 1px, transparent 2px),
+    #040406;
+  background-size: auto, 170px 170px, 230px 230px, 190px 190px, 260px 260px, 90px 90px, 130px 130px, 70px 70px, auto; }
+.routes-guerre { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.route-guerre { stroke: rgba(244,244,245,.14); stroke-width: .28; stroke-dasharray: 1.4 1.1; animation: route-defile 1.6s linear infinite; }
+.route-guerre.route-camp { stroke-width: .45; opacity: .75; }
+@keyframes route-defile { to { stroke-dashoffset: -2.5; } }
+.planete-guerre { z-index: 2; min-width: 58px; }
+.point-planete { width: 20px; height: 20px; background: radial-gradient(circle at 35% 32%, #ffffffcc, var(--couleur-planete, #71717a) 45%, #000 130%); box-shadow: 0 0 16px var(--couleur-planete, #71717a), 0 0 4px var(--couleur-planete, #71717a); }
+.planete-guerre:hover .point-planete, .planete-guerre:focus-visible .point-planete { transform: scale(1.25); }
+.nom-planete { color: #fff; background: color-mix(in srgb, var(--couleur-planete, #71717a) 42%, rgba(0,0,0,.78)); border: 1px solid color-mix(in srgb, var(--couleur-planete, #71717a) 65%, transparent); border-radius: 3px; padding: 0 5px; line-height: 1.35; white-space: nowrap; }
+.proprietaire-neutre .nom-planete { background: rgba(0,0,0,.72); border-color: rgba(255,255,255,.16); color: #d4d4d8; }
+.garnison-planete { border: 1px solid rgba(255,255,255,.14); }
+.route-trajet { position: absolute; height: 4px; transform-origin: 0 50%; border-radius: 3px; pointer-events: none; z-index: 3; opacity: .9; box-shadow: 0 0 10px rgba(255,255,255,.25); }
+.vaisseau-trajet { position: absolute; z-index: 5; pointer-events: none; font-size: 17px; line-height: 1; filter: drop-shadow(0 0 6px currentColor); }
+.legende-guerre .pastille { margin: 0 5px 0 14px; }
+.legende-guerre .pastille:first-child { margin-left: 0; }
+.grille-heros { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 8px 0 14px; }
+.carte-heros { text-align: left; background: #101013; color: #f4f4f5; border: 1px solid #2e3138; border-left: 5px solid var(--couleur-faction, #e10600); border-radius: 5px; padding: 10px 13px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; font-size: .92rem; min-height: 48px; }
+.carte-heros strong { color: var(--couleur-faction, #fff); }
+.carte-heros .forces { color: #a1a1aa; font-size: .82rem; }
+.carte-heros:hover:not(:disabled) { border-color: var(--couleur-faction, #e10600); }
+.carte-heros.choisi { box-shadow: 0 0 0 2px var(--couleur-faction, #e10600), 0 0 18px color-mix(in srgb, var(--couleur-faction) 40%, transparent); background: color-mix(in srgb, var(--couleur-faction) 10%, #101013); }
+.carte-heros.blesse { opacity: .45; cursor: not-allowed; }
+.bouton-retraite { width: 100%; margin: 6px 0; background: #3a2a00; border-color: #facc15; color: #fde68a; animation: retraite-pulse 1s ease-in-out infinite alternate; }
+@keyframes retraite-pulse { from { box-shadow: 0 0 4px rgba(250,204,21,.25); } to { box-shadow: 0 0 20px rgba(250,204,21,.65); } }
+#bouton-attaquer:hover:not(:disabled) { filter: brightness(1.12); box-shadow: 0 0 20px var(--couleur-joueur); }
+@media (max-width: 820px) {
+  .carte-guerre { height: 500px; }
+  .planete-guerre { min-width: 44px; padding: 3px; }
+  .point-planete { width: 16px; height: 16px; }
+  .nom-planete { font-size: .64rem; padding: 0 3px; }
+  .garnison-planete { font-size: .62rem; }
+  .vaisseau-trajet { font-size: 14px; }
+  .carte-heros { padding: 9px 11px; }
+}

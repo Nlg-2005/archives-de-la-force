@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css?v=8">
+    <link rel="stylesheet" href="../css/style.css?v=9">
 </head>
 <body>
     <header class="barre-haut">
@@ -32,7 +32,7 @@
         <div class="jeux-cartes">
             <article class="jeu-carte jeu-actif">
                 <h2>⚔ Guerre Galactique</h2>
-                <p>Choisis ta faction, déploie tes flottes, prends les planètes une à une. Batailles en plusieurs phases, pertes, contre-offensives, moral des troupes : une vraie campagne militaire, jusqu'à la victoire totale ou l'effondrement.</p>
+                <p>Choisis ta faction et ses héros, fais voyager tes flottes de planète en planète sur 20 mondes, mène des batailles en plusieurs phases avec pertes, retraites et contre-offensives : une vraie campagne militaire, jusqu'à la victoire totale ou l'effondrement.</p>
                 <a class="bouton-guerre" href="#guerre">Entrer en guerre</a>
             </article>
             <article class="jeu-carte jeu-bientot">
@@ -55,15 +55,18 @@
                 <div class="guerre-grille">
                     <div>
                         <div id="carte-guerre" class="carte-guerre" aria-label="Carte de guerre"></div>
-                        <p class="legende-guerre"><span class="pastille pastille-joueur"></span> Tes planètes <span class="pastille pastille-ennemi"></span> Ennemi <span class="pastille pastille-neutre"></span> Neutre — clique une planète pour la viser.</p>
+                        <p class="legende-guerre" id="legende-guerre">Clique une planète pour la viser.</p>
                     </div>
                     <div class="panneau-guerre">
                         <div id="cible-info" class="cible-info">Choisis une planète sur la carte.</div>
+                        <h3>Héros qui mène la bataille</h3>
+                        <div id="choix-heros" class="grille-heros"></div>
                         <h3>Tactique</h3>
                         <div id="choix-tactique" class="rangee-boutons"></div>
                         <h3>Déploiement</h3>
                         <div id="choix-deploiement" class="rangee-boutons"></div>
                         <button type="button" id="bouton-attaquer" class="bouton-guerre bouton-grand" disabled>Lancer l'offensive</button>
+                        <button type="button" id="bouton-retraite" class="bouton-guerre bouton-retraite" hidden>⚠ Ordonner la retraite</button>
                         <button type="button" id="bouton-defendre" class="bouton-guerre bouton-secondaire" hidden>Renforcer la garnison (15 ressources)</button>
                         <button type="button" id="bouton-passer" class="bouton-guerre bouton-secondaire">Tenir les positions (fin du tour)</button>
                     </div>
@@ -87,7 +90,7 @@
         </div>
         <p>Projet de fan, non affilié à Lucasfilm, Disney ou Star Wars.</p>
     </footer>
-    <script src="../js/guerre.js?v=1"></script>
+    <script src="../js/guerre.js?v=2"></script>
     <script src="../js/menu.js?v=7"></script>
 </body>
 </html>
