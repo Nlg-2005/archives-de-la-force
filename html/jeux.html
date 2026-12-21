@@ -7,6 +7,7 @@
 <!-- ils servent uniquement à expliquer le code quand on le lit. -->
 <!-- La première ligne <!DOCTYPE html> dit au navigateur : « cette page est en HTML moderne ». -->
 <!-- ============================================================ -->
+<!-- <html> est la racine de la page : tout le reste est dedans. lang="fr" dit au navigateur et aux lecteurs d'écran que la page est en français. -->
 <html lang="fr">
 <!-- La balise <head> contient les réglages invisibles de la page (rien ne s'affiche à l'écran). -->
 <!-- <meta> = un réglage : charset UTF-8 pour les accents, viewport pour bien afficher sur téléphone, -->
@@ -14,6 +15,9 @@
 <!-- <title> = le titre écrit dans l'onglet du navigateur. <link> relie un fichier extérieur : -->
 <!-- l'icône de l'onglet, les polices Google Fonts et surtout le CSS (rel="stylesheet"), qui donne -->
 <!-- les couleurs et la mise en page. href="..." indique l'adresse du fichier relié (../ = dossier parent). -->
+<!-- rel="preconnect" prépare à l'avance la connexion aux serveurs de polices Google pour charger plus vite ; -->
+<!-- crossorigin autorise ce chargement depuis un autre site. Le ?v=28 à la fin de style.css est un numéro de version : -->
+<!-- quand il change, le navigateur recharge le CSS au lieu de garder l'ancien en mémoire (cache). -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -36,6 +40,8 @@
     <!-- actuelle aux lecteurs d'écran des personnes malvoyantes (invisible à l'œil). -->
     <header class="barre-haut">
         <a class="marque" href="index.html">Archives de la Force</a>
+        <!-- Menu principal : <nav> regroupe les liens <a> vers les autres pages du site ; le lien du nom du site juste au-dessus ramène à l'accueil. -->
+        <!-- class="menu" est l'étiquette de style du menu ; aria-label le nomme pour les lecteurs d'écran. -->
         <nav class="menu" aria-label="Navigation principale">
             <a href="index.html">Accueil</a>
             <a href="personnages.html">Personnages</a>
@@ -52,9 +58,12 @@
     <!-- id="titre-jeux-demenagent" est le nom unique du titre, relié à la section par -->
     <!-- aria-labelledby pour les lecteurs d'écran ; aria-hidden cache les décorations. -->
     <main class="conteneur page-jeux-demenagent">
+        <!-- <section> est le grand bloc thématique de la page : ici toute l'annonce du déménagement des jeux, du badge jusqu'au bouton de retour aux archives. -->
         <section class="jeux-demenagent" aria-labelledby="titre-jeux-demenagent">
             <p class="jeux-demenagent-badge"><span aria-hidden="true"></span>NOUVEAU SITE EN PRÉPARATION</p>
+            <!-- <h1> est le grand titre de la page (un seul par page) ; son id="titre-jeux-demenagent" est relié à la section par aria-labelledby pour les lecteurs d'écran. Le badge juste au-dessus contient un <span> vide décoratif, caché aux lecteurs d'écran par aria-hidden. -->
             <h1 id="titre-jeux-demenagent">LES JEUX DÉMÉNAGENT</h1>
+            <!-- Carte d'annonce : la boîte qui regroupe le « bientôt », le texte d'explication, la liste des jeux annoncés et les prochaines idées. <br> dans le « bientôt » force un retour à la ligne. -->
             <div class="jeux-demenagent-carte">
                 <p class="jeux-demenagent-bientot">BIENTÔT : UN SITE<br>POUR CHAQUE JEU</p>
                 <p class="jeux-demenagent-texte">La Guerre Galactique et l'histoire interactive quittent les Archives de la Force pour avoir chacun leur propre site dédié, où on pourra vraiment bien les développer : plus grands, plus clairs et plus confortables. Rien n'est perdu, tout le code est archivé. Ce site reste l'encyclopédie : les archives, les personnages, les factions et la carte galactique.</p>
@@ -65,9 +74,11 @@
                     <li><strong>⚔ Guerre Galactique</strong><span>12 factions, 69 héros, duels libres entre toutes les factions, grande carte galactique et trajets en tours selon la distance.</span></li>
                     <li><strong>✦ L'Épreuve de la Force</strong><span>Histoire interactive, à peaufiner ensemble avant de la construire.</span></li>
                 </ul>
+                <!-- Bloc des prochaines idées : titre <h2> (titre de niveau 2, sous le grand titre), texte qui explique que cet onglet annoncera les futurs jeux, puis la liste des idées en préparation. -->
                 <div class="jeux-a-venir">
                     <h2>Prochaines idées de jeux</h2>
                     <p class="jeux-a-venir-texte">Cet onglet servira aussi à annoncer les prochains jeux : quand une nouvelle idée arrive, elle sera annoncée ici, avec son futur site dédié.</p>
+                    <!-- Liste des idées à venir : <ul> est une liste, chaque <li> est une idée mystère avec un « ? » décoratif (aria-hidden le cache aux lecteurs d'écran) et le texte « Idée en préparation… ». -->
                     <ul class="jeux-a-venir-liste">
                         <li><strong><span class="jeux-mystere" aria-hidden="true">?</span> Bientôt</strong><span>Idée en préparation…</span></li>
                         <li><strong><span class="jeux-mystere" aria-hidden="true">?</span> Bientôt</strong><span>Idée en préparation…</span></li>
@@ -89,6 +100,7 @@
     <!-- <script src="..."> charge un fichier JavaScript : src indique son adresse, comme href pour un lien. -->
     <!-- Le JavaScript rend la page vivante (remplir les zones vides, réagir aux clics et aux recherches). -->
     <!-- L'ordre compte : les fichiers de données d'abord, puis le fichier qui les utilise, puis menu.js (menu téléphone). -->
+    <!-- menu.js : le menu téléphone (bouton trois barres créé en petit écran) et la flèche retour en haut. ?v=7 force le navigateur à prendre la dernière version. -->
     <script src="../js/menu.js?v=7"></script>
 </body>
 </html>

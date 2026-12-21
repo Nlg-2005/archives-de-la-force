@@ -21,6 +21,7 @@ const champRecherchePerso = document.getElementById("recherche-personnage");
 const zoneFiltres = document.getElementById("filtres-affiliation");
 const grillePerso = document.getElementById("grille-personnages");
 const fiche = document.getElementById("fiche-personnage");
+// Le compteur « x / total affichés » au-dessus de la grille.
 const compteurPerso = document.getElementById("compteur-personnages");
 // let = une boîte qu'on peut changer : l'affiliation choisie changera
 // à chaque clic sur un filtre. Au depart, "Toutes" (aucun filtre).
@@ -136,6 +137,8 @@ zoneFiltres.querySelectorAll(".bouton-faction").forEach((bouton) => {
     // la grille avec le nouveau filtre.
     bouton.addEventListener("click", () => {
         affiliationChoisie = bouton.dataset.affiliation;
+        // forEach : pour chaque bouton de filtre, aria-pressed vaut vrai
+        // seulement pour le bouton cliqué, faux pour tous les autres.
         zoneFiltres.querySelectorAll(".bouton-faction").forEach((b) =>
             b.setAttribute("aria-pressed", String(b === bouton)));
         afficherGrille();

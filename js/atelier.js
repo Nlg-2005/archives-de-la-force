@@ -86,6 +86,8 @@ function boutons(idZone, liste, cle) {
             // on marque ce bouton comme actif (les autres non),
             // puis on rallume le sabre avec les nouveaux choix.
             choix[cle] = liste[Number(bouton.dataset.index)];
+            // forEach : pour chaque bouton de cette zone, aria-pressed vaut vrai
+            // seulement pour le bouton cliqué, faux pour les autres choix.
             zone.querySelectorAll(".bouton-faction").forEach((b) =>
                 b.setAttribute("aria-pressed", String(b === bouton)));
             allumerSabre();
@@ -105,6 +107,7 @@ function allumerSabre() {
     // La forme du sabre depend du type choisi ; la lame noire recoit
     // en plus l'étiquette "lame-noire". Le ? : = si... alors... sinon...
     sabre.className = "sabre " + choix.type.classe + (choix.couleur.nom === "Noir" ? " lame-noire" : "");
+    // Couleurs de la lame et du manche, lues par le CSS via ces variables.
     sabre.style.setProperty("--couleur-lame", choix.couleur.couleur);
     sabre.style.setProperty("--couleur-manche", choix.manche.couleur);
     // Pour chaque morceau de lame du sabre (lame principale, gardes...) :

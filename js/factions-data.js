@@ -60,6 +60,30 @@
          affiché sur son bouton ;
        * "description" : le texte affiché quand on clique sur ce
          bouton : son rôle, son équipement, sa formation.
+   Précisions pour bien relire le fichier :
+   - Page qui l'utilise : html/factions.html charge ce fichier (et
+     images-data.js), puis js/factions.js lit factionsGalaxie.
+   - Séparateurs de catégories : il n'y en a aucun dans le fichier.
+     Les 15 fiches se suivent sans sections par côté ; c'est le
+     champ "cote" qui donne les couleurs. Le seul commentaire après
+     cet en-tête est la ligne juste avant le const.
+   - Ordre : les fiches ne sont pas triées par ordre alphabétique
+     (Ordre Jedi est la première) et l'ordre des étiquettes peut
+     varier d'une fiche à l'autre, y compris dans les petites
+     fiches soldats. Ça ne change rien : le programme retrouve
+     chaque information par son étiquette.
+   - Comptage vérifié : 15 factions, chacune avec ses 6 étiquettes
+     toujours remplies et une liste "soldats" de 4 à 6 petites
+     fiches (73 soldats au total), chacune avec "nom" et
+     "description" toujours remplis.
+   - Lien avec l'illustration, précisé : ce n'est pas le champ
+     "nom" tout seul qui retrouve l'image. Dans factions.js, une
+     table de correspondance relie chaque nom de faction exact
+     (par exemple "Ordre Jedi") à une étiquette courte
+     d'images-data.js (par exemple "jedi"). Renommer une faction
+     ici sans toucher cette correspondance casserait l'image.
+   - Valeurs réelles de "cote" : Lumineux, Côté lumineux, Obscur,
+     Côté obscur, Neutre et Crime.
 */
 
 // Les 15 factions de la galaxie et leurs soldats.

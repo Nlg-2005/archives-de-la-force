@@ -68,6 +68,29 @@
      valeur true veut dire « vrai ». Elle signale une planète qui
      n'est pas dans notre galaxie : la carte la place à part, dans
      le coin « Hors galaxie », au lieu d'utiliser sa grille.
+   Comment une fiche est structurée ?
+   Chaque planète est une fiche { } écrite sur une seule ligne,
+   avec 5 étiquettes toujours présentes (nom, grille, region,
+   archives, description) et, seulement quand c'est utile, une
+   6e étiquette optionnelle : decalage sur 9 planètes, horsCarte
+   sur 1 planète (Peridea). Aucune fiche n'a les deux à la fois.
+   Types de valeurs : du texte pour nom, grille, region et
+   description ; une liste [ ] de textes pour archives (de 1 à
+   10 identifiants par planète) ; une liste de 2 nombres pour
+   decalage ; true (vrai, sans guillemets) pour horsCarte.
+
+   Précisions pour bien relire le fichier :
+   - Pages qui l'utilisent : html/carte.html (la carte, lue par
+     js/carte.js) et html/planete.html (la page d'une planète, lue
+     par js/planete.js) chargent toutes les deux ce fichier.
+   - Séparateurs de catégories : il n'y en a aucun dans le fichier.
+     Les fiches ne sont pas rangées en sections par région : c'est
+     le champ region de chaque fiche qui permet au programme de
+     filtrer la carte. Le seul commentaire après cet en-tête est
+     la ligne juste avant le const.
+   - Ordre : les fiches ne sont pas triées par ordre alphabétique
+     (Coruscant est la première) ; l'ordre des étiquettes, lui, est
+     toujours le même dans chaque fiche.
 */
 
 // Les 53 planètes de la carte : grille officielle, région, archives liées.

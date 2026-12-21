@@ -56,6 +56,21 @@
      la saga, ses grandes actions et son destin.
    - "arme" : le paragraphe « Arme et style » : son arme
      principale et sa façon de combattre ou de s'habiller.
+   Précisions pour bien relire le fichier :
+   - Page qui l'utilise : html/personnages.html charge ce fichier,
+     puis js/personnages.js lit personnagesGalaxie.
+   - Séparateurs de catégories : il n'y en a aucun dans le fichier.
+     Les fiches ne sont pas rangées en sections par affiliation :
+     c'est le champ "affiliation" de chaque fiche qui permet au
+     programme de filtrer. Le seul commentaire après cet en-tête
+     est la ligne juste avant le const.
+   - Ordre : les fiches ne sont pas triées par ordre alphabétique
+     (Luke Skywalker est le premier) et l'ordre des 7 étiquettes
+     peut varier d'une fiche à l'autre. Ça ne change rien : le
+     programme retrouve chaque information par son étiquette.
+   - Valeurs vides : "citation" vaut "" (texte vide) sur 25 fiches ;
+     dans ce cas, aucune citation ne s'affiche. Les 6 autres
+     étiquettes sont toujours remplies, sur les 248 fiches.
 */
 
 // Les personnages de la galaxie.

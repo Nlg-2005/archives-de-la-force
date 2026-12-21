@@ -1011,6 +1011,9 @@ const archivesSW = [
 // Enlève les accents et passe en minuscules :
 // "Épisode" devient "episode", donc la recherche trouve tout.
 function nettoyerTexte(texte) {
+    // La chaîne des transformations, dans l'ordre : normalize sépare les
+    // accents des lettres, replace les efface, toLowerCase met en
+    // minuscules, trim enlève les espaces aux extrémités.
     return texte
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
@@ -1036,6 +1039,8 @@ function texteRecherchable(item) {
     const personnages = item.personnagesEtLieux
         .map((p) => `${p.nom} ${p.role}`)
         .join(" ");
+    // On colle tous les textes cherchables de l'archive en un seul, puis
+    // on le nettoie comme la recherche pour pouvoir comparer les deux.
     return nettoyerTexte(
         `${item.titre} ${item.heros} ${item.epoque} ${item.chronologieGalactique} ` +
         `${item.factionEnnemie} ${item.relique} ${item.citation} ${item.anneeSortie} ${personnages}`
@@ -1046,6 +1051,8 @@ function texteRecherchable(item) {
 // impose un minimum (au moins 1 minute), à raison de ~200 mots/minute.
 // Temps de lecture estimé de la fiche, à partir des textes.
 function tempsLecture(item) {
+    // Tous les paragraphes des trois sections réunis (... = on verse les
+    // listes dans une seule), collés, découpés en mots, puis comptés.
     const mots = [...item.contexte, ...item.histoirePasse, ...item.enjeuxForceEtLore]
         .join(" ")
         .split(/\s+/)
@@ -1099,10 +1106,14 @@ function archiveAuHasard(pool) {
     const derniere = sessionStorage.getItem("derniere-archive-aleatoire");
     let choix = pool[Math.floor(Math.random() * pool.length)];
     if (pool.length > 1) {
+        // while = tant que : on retire au hasard tant qu'on retombe sur la
+        // même archive que la fois précédente.
         while (choix.id === derniere) {
             choix = pool[Math.floor(Math.random() * pool.length)];
         }
     }
+    // On mémorise ce tirage pour éviter de retomber dessus la prochaine
+    // fois, puis return renvoie l'archive choisie à l'appelant.
     sessionStorage.setItem("derniere-archive-aleatoire", choix.id);
     return choix;
 }
@@ -1114,6 +1125,8 @@ function archiveAuHasard(pool) {
 // Si la grille n'existe pas (autre page), tout le bloc accueil est sauté (if).
 const grille = document.getElementById("grille");
 
+// if = si : tout le bloc accueil ne tourne que si la grille existe
+// dans la page ; sur la page fiche, on saute directement plus bas.
 if (grille) {
     // On récupère les contrôles de l'accueil : recherche, tri, époque, compteur.
     // querySelectorAll(".filtre") retrouve tous les boutons filtre d'un coup.
@@ -1136,6 +1149,8 @@ if (grille) {
     if (!["chronologie", "sortie-ancienne", "sortie-recente", "titre"].includes(triActif)) triActif = "chronologie";
     let epoqueActive = parametres.get("epoque") || "toutes";
     if (!["toutes", ...Object.keys(nomsEpoques)].includes(epoqueActive)) epoqueActive = "toutes";
+    // On applique l'état lu dans l'adresse aux champs visibles : recherche
+    // tapée, menu de tri et menu d'époque montrent les bons choix.
     champRecherche.value = parametres.get("q") || "";
     champTri.value = triActif;
     champEpoque.value = epoqueActive;
@@ -1143,6 +1158,8 @@ if (grille) {
     // forEach passe sur chaque option du menu ; filter garde les archives
     // de cette époque, et .length compte combien il en reste.
     // Le nombre d'archives dans chaque époque du menu.
+    // textContent = le texte simple affiché dans un élément : on ajoute
+    // ici le nombre d'archives à la fin du nom de chaque époque du menu.
     champEpoque.querySelectorAll("option").forEach((option) => {
         const nombre = option.value === "toutes"
             ? archivesSW.length
@@ -1156,6 +1173,8 @@ if (grille) {
 
     // Compteurs du haut de page, recalculés depuis les vraies données.
     // Les chiffres du hero, comptés depuis les vraies données.
+    // textContent écrit chaque chiffre dans la page ; filter compte les
+    // archives de chaque format (films, séries, jeux) pour les afficher.
     document.getElementById("chiffre-total").textContent = archivesSW.length;
     document.getElementById("chiffre-films").textContent = archivesSW.filter((a) => a.categorie === "films").length;
     document.getElementById("chiffre-series").textContent = archivesSW.filter((a) => a.categorie === "series").length;
@@ -1194,8 +1213,12 @@ if (grille) {
         const params = new URLSearchParams();
         if (champRecherche.value.trim()) params.set("q", champRecherche.value.trim());
         if (filtreActif !== "tous") params.set("filtre", filtreActif);
+        // On n'écrit dans l'adresse que les choix différents des valeurs par
+        // défaut (tri, époque), pour garder une adresse courte et lisible.
         if (triActif !== "chronologie") params.set("tri", triActif);
         if (epoqueActive !== "toutes") params.set("epoque", epoqueActive);
+        // Adresse finale : les paramètres s'il y en a, sinon le chemin seul ;
+        // replaceState la remplace dans le navigateur sans recharger la page.
         const adresse = params.toString() ? `?${params.toString()}` : window.location.pathname;
         window.history.replaceState(null, "", adresse);
     }
@@ -1204,9 +1227,14 @@ if (grille) {
     // format + époque, map transforme chacune en carte HTML, join les colle.
     // addEventListener branche ici le bouton "Tout réafficher" si résultat vide.
     function afficherGrille() {
+        // Recherche nettoyée pour comparer ; la croix d'effacement n'est
+        // visible que si le champ contient au moins une lettre.
         const recherche = nettoyerTexte(champRecherche.value);
         boutonEffacer.hidden = champRecherche.value.length === 0;
 
+        // filter garde une archive seulement si les trois conditions sont
+        // vraies : bon format, bonne époque et recherche retrouvée dedans.
+        // La liste gardée est ensuite triée selon le tri choisi.
         listeVisible = trierListe(archivesSW.filter((item) => {
             const bonFormat = filtreActif === "tous" || item.categorie === filtreActif;
             const bonneEpoque = epoqueActive === "toutes" || epoquesArchives[item.id] === epoqueActive;
@@ -1214,15 +1242,21 @@ if (grille) {
             return bonFormat && bonneEpoque && bonneRecherche;
         }));
 
+        // Compteur « x / 21 archives affichées », et adresse mise à jour.
         compteur.textContent = `${listeVisible.length} / ${archivesSW.length} archives affichées`;
         mettreAJourAdresse();
 
+        // if = si aucune archive ne passe les filtres : message vide avec un
+        // bouton pour tout réafficher. innerHTML = remplit le HTML à
+        // l'intérieur d'un élément, ici le message dans la grille.
         if (listeVisible.length === 0) {
             grille.innerHTML = `
                 <div class="message-vide">
                     <p>Aucune archive ne correspond à cette recherche.</p>
                     <button type="button" id="reinitialiser" class="bouton-aleatoire">Tout réafficher</button>
                 </div>`;
+            // addEventListener = écoute un clic : ce bouton vide la recherche,
+            // remet époque et filtre à zéro, redessine et replace le curseur.
             document.getElementById("reinitialiser").addEventListener("click", () => {
                 champRecherche.value = "";
                 epoqueActive = "toutes";
@@ -1234,6 +1268,9 @@ if (grille) {
             return;
         }
 
+        // Cas normal : map transforme chaque archive visible en carte-lien
+        // vers sa fiche (numéro, format, titre, époque, héros, citation...),
+        // join colle toutes les cartes et innerHTML les met dans la grille.
         grille.innerHTML = listeVisible.map((item) => `
             <a class="carte-archive" href="fiche.html?id=${item.id}" style="--carte-accent: ${item.couleurPrincipale}">
                 <span class="carte-haut">
@@ -1270,7 +1307,9 @@ if (grille) {
     }
 
     // Clic sur un filtre : on le marque actif puis on redessine la grille.
+    // Pour chaque bouton filtre, on branche son clic.
     boutonsFiltres.forEach((btn) => {
+        // Au clic : ce format devient le filtre actif, grille redessinée.
         btn.addEventListener("click", () => {
             choisirFiltre(btn.dataset.filtre);
             afficherGrille();
@@ -1329,6 +1368,8 @@ if (grille) {
 // sinon tout le bloc fiche est sauté.
 const zoneFiche = document.getElementById("fiche");
 
+// if = si : tout le bloc fiche ne tourne que sur la page fiche, où
+// cette zone existe ; sur l'accueil, il est entièrement sauté.
 if (zoneFiche) {
     // On lit l'id dans l'adresse (fiche.html?id=...), puis findIndex
     // retrouve sa place dans la liste (-1 si introuvable).
@@ -1370,6 +1411,11 @@ if (zoneFiche) {
             .sort((a, b) => Math.abs(archivesSW.indexOf(a) - index) - Math.abs(archivesSW.indexOf(b) - index))
             .slice(0, 3);
 
+        // On fabrique tout le HTML de la fiche d'un coup et on l'injecte :
+        // en-tête, infos, citation, sommaire, puis chaque section où map
+        // transforme chaque paragraphe en <p> (join les colle), les cartes
+        // personnages/planètes, les archives liées et la navigation.
+        // Pas de commentaire dans le modèle HTML lui-même : il s'afficherait.
         zoneFiche.innerHTML = `
             <header class="fiche-entete">
                 <p class="fiche-etiquette">Archive ${item.num} // ${nomsFormats[item.categorie]} // ${item.chronologieGalactique}</p>
@@ -1475,6 +1521,8 @@ if (zoneFiche) {
     const barreProgression = document.getElementById("barre-progression");
     const boutonRetourHaut = document.getElementById("retour-haut");
 
+    // À chaque défilement : largeur de la barre de progression selon la
+    // part de page déjà lue, et bouton retour-en-haut caché avant 600 px.
     window.addEventListener("scroll", () => {
         const hauteurLisible = document.documentElement.scrollHeight - window.innerHeight;
         const progression = hauteurLisible > 0 ? (window.scrollY / hauteurLisible) * 100 : 0;

@@ -14,6 +14,7 @@ const champRechercheEsp = document.getElementById("recherche-espece");
 const zoneFiltresEsp = document.getElementById("filtres-categorie");
 const grilleEsp = document.getElementById("grille-especes");
 const ficheEsp = document.getElementById("fiche-espece");
+// Le compteur « x / total affichés » au-dessus de la grille.
 const compteurEsp = document.getElementById("compteur-especes");
 // let = une boîte qu'on peut changer : la catégorie choisie changera
 // à chaque clic sur un filtre. Au depart, "Toutes" (aucun filtre).
@@ -120,6 +121,8 @@ zoneFiltresEsp.querySelectorAll(".bouton-faction").forEach((bouton) => {
     // la grille avec le nouveau filtre.
     bouton.addEventListener("click", () => {
         categorieChoisie = bouton.dataset.categorie;
+        // forEach : pour chaque bouton de filtre, aria-pressed vaut vrai
+        // seulement pour le bouton cliqué, faux pour tous les autres.
         zoneFiltresEsp.querySelectorAll(".bouton-faction").forEach((b) => b.setAttribute("aria-pressed", String(b === bouton)));
         afficherGrilleEsp();
     });

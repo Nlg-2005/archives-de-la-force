@@ -41,6 +41,50 @@
    illustration, on régénère ce fichier avec un outil (qui
    ré-encode la nouvelle image en base64), on ne touche jamais
    au texte directement.
+   Le mot-clé manquant, le tableau :
+   - [ ] (crochets) : un tableau, c'est-à-dire une liste ordonnée
+     d'éléments. Il n'y en a aucun dans ce fichier :
+     illustrationsFactions est un objet { }, pas un tableau. La
+     différence : dans un tableau, on retrouve un élément par sa
+     position dans la liste ; ici, on retrouve une illustration
+     directement par son étiquette courte, sans position.
+
+   Rôle de chaque étiquette (les 15, une par faction) :
+   Chaque étiquette contient le texte base64 de l'illustration de
+   sa faction. Ces étiquettes sont courtes, en minuscules, sans
+   accents ni espaces (le tiret bas _ remplace l'espace), donc
+   différentes des noms affichés. C'est factions.js qui fait la
+   correspondance entre le nom affiché et l'étiquette courte :
+   - "jedi" : Ordre Jedi.
+   - "sith" : Sith.
+   - "republique" : République galactique.
+   - "separatistes" : Confédération des Systèmes Indépendants
+     (Séparatistes).
+   - "rebellion" : Alliance rebelle.
+   - "empire" : Empire galactique.
+   - "mandaloriens" : Mandaloriens.
+   - "hutts" : Cartel des Hutts.
+   - "nouvelle_republique" : Nouvelle République.
+   - "premier_ordre" : Premier Ordre.
+   - "resistance" : Résistance.
+   - "pyke" : Syndicat Pyke.
+   - "crimson_dawn" : Crimson Dawn (Aube écarlate).
+   - "soleil_noir" : Soleil Noir.
+   - "guilde" : Guilde des chasseurs de primes.
+   Renommer une étiquette ici sans toucher la correspondance dans
+   factions.js ferait disparaître l'illustration de la faction.
+
+   Précisions pour bien relire le fichier :
+   - Page qui l'utilise : html/factions.html charge ce fichier
+     (avec factions-data.js), puis js/factions.js lit
+     illustrationsFactions.
+   - Séparateurs de catégories : il n'y en a aucun. Les 15
+     illustrations se suivent dans un seul objet { }, écrit presque
+     entièrement sur d'énormes lignes ; le seul commentaire après
+     cet en-tête est la ligne juste avant le const.
+   - Structure : pas de fiches { } imbriquées ici, un seul niveau :
+     étiquette courte, deux-points, long texte base64 entre
+     guillemets, virgule, étiquette suivante.
 */
 
 // Illustrations originales des factions, intégrées au site.

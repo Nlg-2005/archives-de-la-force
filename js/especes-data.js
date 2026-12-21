@@ -63,6 +63,25 @@
      d'où vient l'espèce et ce qui la rend spéciale (force,
      longévité, sensibilité à la Force...). Ce résumé est aussi
      affiché en petit sur la carte, sous le nom.
+   Précisions pour bien relire le fichier :
+   - Page qui l'utilise : html/especes.html charge ce fichier,
+     puis js/especes.js lit especesGalaxie.
+   - Séparateurs de catégories : il n'y en a aucun dans le fichier.
+     Les fiches ne sont pas rangées en sections Espèce / Créature :
+     c'est le champ "categorie" de chaque fiche qui permet au
+     programme de filtrer. Le seul commentaire après cet en-tête
+     est la ligne juste avant le const.
+   - Ordre : les fiches ne sont pas triées par ordre alphabétique
+     (Humains est la première) et l'ordre des 7 étiquettes peut
+     varier d'une fiche à l'autre. Ça ne change rien : le programme
+     retrouve chaque information par son étiquette.
+   - Valeurs vides : "citation" vaut "" (texte vide) sur 152 fiches ;
+     dans ce cas, aucune citation ne s'affiche. Les 6 autres
+     étiquettes sont toujours remplies, sur les 240 fiches.
+   - Petit piège de lecture : dans l'exemple du vocabulaire plus
+     haut, "nom" : "Luke Skywalker" illustre seulement la forme
+     étiquette : valeur ; ici, "nom" contient un nom d'espèce ou
+     de créature.
 */
 
 // Les espèces et créatures de la galaxie.

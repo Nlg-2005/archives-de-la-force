@@ -47,6 +47,30 @@
      bêtes qui y vivent.
    - "role" : le paragraphe « Son rôle dans la saga » : pourquoi
      cette planète compte dans l'histoire Star Wars.
+   Le mot-clé manquant, le tableau :
+   - [ ] (crochets) : un tableau, c'est-à-dire une liste ordonnée
+     d'éléments. Il n'y en a aucun dans ce fichier : detailsPlanetes
+     est un objet { } d'objets { }, pas un tableau. La différence :
+     dans un tableau, on retrouve un élément par sa position dans
+     la liste ; ici, on retrouve une planète directement par son
+     nom-étiquette, sans connaître sa position.
+
+   Comment une fiche est structurée ?
+   - Au premier niveau : 53 étiquettes, une par planète, et sous
+     chacune une fiche { }.
+   - Dans chaque fiche planète : toujours les 5 mêmes étiquettes
+     (presentation, histoire, lieux, creatures, role), toujours
+     remplies, chacune avec un paragraphe de texte. Leur ordre
+     d'écriture dans le fichier peut varier, ça ne change rien :
+     planete.js retrouve chaque paragraphe par son étiquette.
+
+   Précisions pour bien relire le fichier :
+   - Page qui l'utilise : html/planete.html charge ce fichier (avec
+     planetes-data.js), puis js/planete.js lit detailsPlanetes.
+     La page carte (html/carte.html) ne le charge pas.
+   - Séparateurs de catégories : il n'y en a aucun dans le fichier.
+     Les 53 planètes se suivent sans sections par région ; le seul
+     commentaire après cet en-tête est la ligne juste avant le const.
 */
 
 // Présentations détaillées des 53 planètes de la carte galactique.

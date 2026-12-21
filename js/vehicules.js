@@ -14,6 +14,7 @@ const champRechercheVeh = document.getElementById("recherche-vehicule");
 const zoneFiltresVeh = document.getElementById("filtres-categorie");
 const grilleVeh = document.getElementById("grille-vehicules");
 const ficheVeh = document.getElementById("fiche-vehicule");
+// Le compteur « x / total affichés » au-dessus de la grille.
 const compteurVeh = document.getElementById("compteur-vehicules");
 // let = une boîte qu'on peut changer : la catégorie choisie changera
 // à chaque clic sur un filtre. Au depart, "Toutes" (aucun filtre).
@@ -119,6 +120,8 @@ zoneFiltresVeh.querySelectorAll(".bouton-faction").forEach((bouton) => {
     // la grille avec le nouveau filtre.
     bouton.addEventListener("click", () => {
         categorieChoisie = bouton.dataset.categorie;
+        // forEach : pour chaque bouton de filtre, aria-pressed vaut vrai
+        // seulement pour le bouton cliqué, faux pour tous les autres.
         zoneFiltresVeh.querySelectorAll(".bouton-faction").forEach((b) => b.setAttribute("aria-pressed", String(b === bouton)));
         afficherGrilleVeh();
     });

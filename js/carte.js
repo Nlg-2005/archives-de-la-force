@@ -44,6 +44,8 @@ const svg = document.getElementById("carte-galaxie");
 const fichePlanete = document.getElementById("fiche-planete");
 const champRecherchePlanete = document.getElementById("recherche-planete");
 const filtreRegion = document.getElementById("filtre-region");
+// filtreEpoqueCarte = menu des époques ; compteurPlanetes = texte
+// « x / total planètes affichées » au-dessus de la carte.
 const filtreEpoqueCarte = document.getElementById("filtre-epoque-carte");
 const compteurPlanetes = document.getElementById("compteur-planetes");
 
@@ -62,6 +64,8 @@ function coordonneesGrille(grille) {
 // decalage sert à écarter légèrement des planètes trop proches.
 function positionPlanete(planete) {
     if (planete.horsCarte) return [862, 112];
+    // Position de base depuis la grille, plus le petit décalage éventuel
+    // (dx, dy) qui écarte les planètes trop proches les unes des autres.
     const [x, y] = coordonneesGrille(planete.grille);
     const [dx, dy] = planete.decalage || [0, 0];
     return [x + dx, y + dy];
@@ -71,9 +75,13 @@ function positionPlanete(planete) {
 // => est une fonction fléchée, forme courte de function ; .some(...)
 // répond vrai dès qu'au moins une archive de la planète a la bonne époque.
 function planeteVisible(planete) {
+    // Trois conditions à vérifier : le nom contient la recherche, la région
+    // correspond au menu, et l'époque correspond (détail juste après).
     const recherche = nettoyerTexte(champRecherchePlanete.value);
     const bonneRecherche = !recherche || nettoyerTexte(planete.nom).includes(recherche);
     const bonneRegion = filtreRegion.value === "toutes" || planete.region === filtreRegion.value;
+    // Bonne époque si le menu dit « toutes », ou si au moins une archive
+    // de la planète appartient à l'époque choisie dans le menu.
     const bonneEpoque = filtreEpoqueCarte.value === "toutes"
         || planete.archives.some((id) => epoquesArchives[id] === filtreEpoqueCarte.value);
     return bonneRecherche && bonneRegion && bonneEpoque;
@@ -88,21 +96,35 @@ function fondCarte() {
     // La galaxie spirale en hologramme rouge : des centaines d'étoiles
     // placées le long de bras spiraux autour du Noyau.
     const [centreX, centreY] = coordonneesGrille("L-9");
+    // graine + hasard : un faux hasard toujours pareil à chaque chargement,
+    // pour que les étoiles de la spirale restent à la même place. Chaque
+    // appel de hasard() avance la graine et renvoie un nombre entre 0 et 1.
     let graine = 42;
     const hasard = () => {
         graine = (graine * 1103515245 + 12345) % 2147483648;
         return graine / 2147483648;
     };
+    // Lueur et cœur lumineux du Noyau, puis ouverture du groupe spirale.
+    // fond += veut dire : on ajoute ce morceau de dessin au texte du fond.
     fond += `<circle cx="${centreX}" cy="${centreY}" r="58" class="lueur-noyau"/>`;
     fond += `<circle cx="${centreX}" cy="${centreY}" r="20" class="coeur-galaxie"/>`;
     fond += `<g class="spirale-galaxie">`;
+    // for = boucle qui répète : ici 4 tours, un par bras de la spirale
+    // (bras vaut 0, puis 1, 2, 3 ; bras++ ajoute 1 à chaque tour).
     for (let bras = 0; bras < 4; bras++) {
+        // Boucle intérieure : 190 étoiles par bras, donc 760 en tout.
         for (let i = 0; i < 190; i++) {
+            // Pour cette étoile : t = avancement le long du bras, rayon = distance
+            // au centre, angle = direction tournée par la spirale, x/y = sa place.
+            // if (...) continue = si l'étoile sort de la carte, on saute ce tour.
+            // taille et opacite varient au hasard, plus faibles loin du centre.
             const t = hasard();
             const rayon = 35 + t * 452;
             const angle = bras * (Math.PI / 2) + t * 2.6 + (hasard() - 0.5) * 0.55;
             const x = centreX + Math.cos(angle) * rayon;
             const y = centreY + Math.sin(angle) * rayon * 0.92;
+            // Étoile hors de la carte : on la saute, sinon on calcule sa taille
+            // et sa transparence, plus faibles quand on s'éloigne du centre.
             if (x < 30 || x > 970 || y < 30 || y > 970) continue;
             const taille = 0.7 + hasard() * 1.9;
             const opacite = (0.16 + hasard() * 0.62) * (1 - t * 0.45);
@@ -115,14 +137,18 @@ function fondCarte() {
     // Anneaux des régions, centrés sur le Noyau (Coruscant, L-9).
     const [cx, cy] = coordonneesGrille("L-9");
     const anneaux = [70, 130, 195, 265, 340, 450];
+    // for...of = pour chaque valeur de la liste : un cercle par anneau
+    // de région, du plus petit (Noyau) au plus grand (Bordure Extérieure).
     for (const rayon of anneaux) {
         fond += `<circle cx="${cx}" cy="${cy}" r="${rayon}" class="anneau-region"/>`;
     }
+    // Où écrire le nom de chaque région : [x, y, nom] autour du Noyau.
     const nomsRegions = [
         [cx - 150, cy + 96, "Noyau"], [cx - 300, cy - 132, "Colonies"],
         [cx - 330, cy + 150, "Bordure Intérieure"], [cx + 150, cy + 300, "Expansion"],
         [cx - 330, cy + 300, "Bordure Médiane"]
     ];
+    // Pour chaque région de la liste, on écrit son nom à sa place x/y.
     for (const [x, y, nom] of nomsRegions) {
         fond += `<text x="${x}" y="${y}" class="nom-region">${nom}</text>`;
     }
@@ -140,6 +166,8 @@ function fondCarte() {
     for (const [depart, arrivee] of routesHyperspatiales) {
         const a = planetes.find((p) => p.nom === depart);
         const b = planetes.find((p) => p.nom === arrivee);
+        // Si une des deux planètes de la route est introuvable, on saute
+        // cette route (continue = tour suivant) au lieu de planter.
         if (!a || !b) continue;
         const [x1, y1] = positionPlanete(a);
         const [x2, y2] = positionPlanete(b);
@@ -152,6 +180,7 @@ function fondCarte() {
     // Encadré hors galaxie pour Peridea.
     fond += `<rect x="778" y="58" width="168" height="104" class="encadre-hors-carte"/>`;
     fond += `<text x="862" y="82" class="nom-region nom-region-centre">Hors galaxie</text>`;
+    // return renvoie tout le dessin du fond assemblé, prêt à afficher.
     return fond;
 }
 
@@ -163,11 +192,20 @@ let planeteChoisie = null;
 // querySelectorAll retrouve tous les points, forEach passe sur chacun.
 // addEventListener écoute clic/Entrée sur un point pour ouvrir la page de la planète.
 function afficherCarte() {
+    // filter garde les planètes qui passent recherche + région + époque.
+    // textContent = le texte simple affiché dans un élément : ici le
+    // compteur, par exemple « 12 / 53 planètes affichées ».
     const visibles = planetes.filter(planeteVisible);
     compteurPlanetes.textContent = `${visibles.length} / ${planetes.length} planètes affichées`;
+    // map transforme chaque planète visible en point cliquable de la carte :
+    // halo, cœur et nom écrit à côté, puis join colle tous les points.
     const points = visibles.map((planete) => {
         const [x, y] = positionPlanete(planete);
+        // Étiquette de style en plus si c'est la planète choisie, sinon rien.
+        // Le ? : veut dire « si choisie, alors ce texte, sinon texte vide ».
         const choisie = planeteChoisie === planete.nom ? " planete-choisie" : "";
+        // Décalage [x, y, côté] du nom écrit, planète par planète, pour que
+        // les noms ne se chevauchent pas ; par défaut, à droite du point.
         const etiquettes = {
             "Coruscant": [12, -12, "start"], "Chandrila": [-12, 4, "end"],
             "Alderaan": [12, 16, "start"], "Kuat": [14, -10, "start"],
@@ -194,6 +232,8 @@ function afficherCarte() {
             "Tatooine": [-12, 22, "end"]
         };
         const [ex, ey, ancre] = etiquettes[planete.nom] || [10, -8, "start"];
+        // return renvoie le dessin SVG de ce point : groupe cliquable avec
+        // halo, cœur et nom ; data-planete range le nom pour le clic.
         return `
             <g class="point-planete${choisie}" data-planete="${planete.nom}" tabindex="0" role="button" aria-label="${planete.nom}, ${planete.region}, grille ${planete.grille}">
                 <circle cx="${x}" cy="${y}" r="13" class="halo-planete"/>
@@ -201,12 +241,22 @@ function afficherCarte() {
                 <text x="${x + ex}" y="${y + ey}" text-anchor="${ancre}" class="nom-planete">${planete.nom}</text>
             </g>`;
     }).join("");
+    // innerHTML = remplit le HTML/dessin à l'intérieur d'un élément : ici
+    // le fond, les points des planètes, et une couche vide où les
+    // événements animés (batailles, comètes...) viendront se poser.
     svg.innerHTML = fondCarte() + points + `<g id="evenements-carte"></g>`;
+    // querySelectorAll retrouve TOUS les points dessinés ; forEach passe
+    // sur chacun pour brancher son clic et sa touche Entrée/espace.
     svg.querySelectorAll(".point-planete").forEach((point) => {
+        // Recette courte du choix : ouvrir la page de cette planète, avec son
+        // nom dans l'adresse (encodeURIComponent protège les espaces/accents).
         const choisir = () => {
             window.location.href = "planete.html?nom=" + encodeURIComponent(point.dataset.planete);
         };
+        // addEventListener = écoute un événement : ici le clic sur le point.
         point.addEventListener("click", choisir);
+        // Même choix au clavier : si la touche est Entrée ou espace (if),
+        // on empêche le défilement de la page puis on choisit la planète.
         point.addEventListener("keydown", (evenement) => {
             if (evenement.key === "Enter" || evenement.key === " ") {
                 evenement.preventDefault();
@@ -222,10 +272,16 @@ function choisirPlanete(nom, defiler = true) {
     const planete = planetes.find((p) => p.nom === nom);
     if (!planete) return;
     planeteChoisie = nom;
+    // map transforme chaque identifiant d'archive de la planète en lien
+    // HTML <li> vers sa fiche ; join colle tous les liens bout à bout.
     const liens = planete.archives.map((id) => {
+        // Pour cet identifiant, on retrouve l'archive correspondante ; si elle
+        // n'existe pas, return renvoie un texte vide au lieu d'un lien cassé.
         const archive = archivesSW.find((a) => a.id === id);
         return archive ? `<li><a href="fiche.html?id=${archive.id}">${archive.titre}</a> <span>(${nomsEpoques[epoquesArchives[id]]})</span></li>` : "";
     }).join("");
+    // On remplit la fiche sous la carte : nom, région, grille, description
+    // et la liste des liens vers les archives qui parlent de la planète.
     fichePlanete.innerHTML = `
         <h3>${planete.nom}</h3>
         <p class="fiche-planete-meta"><strong>Région :</strong> ${planete.region}<br>
@@ -233,9 +289,12 @@ function choisirPlanete(nom, defiler = true) {
         <p>${planete.description}</p>
         <h4>Dans tes archives</h4>
         <ul class="liens-archives">${liens}</ul>`;
+    // if = si : on ne défile jusqu'à la fiche que si defiler est vrai
+    // (au chargement de la page, on appelle avec false, sans défiler).
     if (defiler) {
         fichePlanete.scrollIntoView({ behavior: "smooth", block: "start" });
     }
+    // On redessine la carte pour marquer la planète choisie en surbrillance.
     afficherCarte();
 }
 
@@ -255,6 +314,9 @@ function appliquerVue() {
 // Multiplie la taille par facteur (<1 zoome, >1 dézoome), bornée entre 180 et 1000.
 // Math.min/Math.max servent de limites : jamais trop zoomé ni hors carte.
 function zoomer(facteur) {
+    // Nouvelle taille de fenêtre bornée entre 180 et 1000, en gardant le
+    // centre actuel au centre ; les deux lignes suivantes recadrent x/y
+    // pour ne jamais sortir de la carte, puis on applique la vue.
     const nouvelle = Math.min(1000, Math.max(180, vue.taille * facteur));
     const centreX = vue.x + vue.taille / 2;
     const centreY = vue.y + vue.taille / 2;
@@ -299,7 +361,11 @@ window.addEventListener("pointerup", () => { glissement = null; });
 // Écarter/rapprocher les doigts zoome ; le double-clic zoome aussi.
 const doigts = new Map();
 let distanceDoigts = 0;
+// Premier doigt posé : on le mémorise ; au deuxième doigt, on mesure
+// l'écart entre les deux et on annule le glissement à un doigt.
 svg.addEventListener("pointerdown", (e) => { doigts.set(e.pointerId, e); if (doigts.size === 2) { const [a,b]=[...doigts.values()]; distanceDoigts = Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY); glissement = null; }});
+// Doigts qui bougent : si les deux sont posés, le nouvel écart donne
+// le zoom (écarter = zoomer, rapprocher = dézoomer).
 svg.addEventListener("pointermove", (e) => { if (!doigts.has(e.pointerId)) return; doigts.set(e.pointerId, e); if (doigts.size === 2) { const [a,b]=[...doigts.values()]; const d = Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY); if (distanceDoigts > 0) zoomer(distanceDoigts / d); distanceDoigts = d; }});
 // Quand un doigt se lève, on l'oublie et on repart de zéro pour l'écart.
 const oublierDoigt = (e) => { doigts.delete(e.pointerId); distanceDoigts = 0; };
@@ -321,6 +387,9 @@ function evenementCarte() {
     const couche = document.getElementById("evenements-carte");
     if (!couche) return;
     const type = Math.random();
+    // html = le dessin de l'événement, rempli par un seul des cas ci-dessous.
+    // type est un nombre au hasard entre 0 et 1 : chaque seuil choisit un
+    // événement (bataille, menace, SOS, comète), else = le cas restant.
     let html = "";
     if (type < 0.35) {
         // Bataille près d'une planète : éclairs rouges et bleus qui s'échangent.
@@ -337,6 +406,8 @@ function evenementCarte() {
         const [x, y] = positionPlanete(planete);
         html += `<circle cx="${x}" cy="${y}" r="34" class="menace-zone"/><text x="${x}" y="${y - 46}" text-anchor="middle" class="texte-menace">⚠ MENACE — ${planete.nom}</text>`;
         for (let i = 0; i < 5; i++) {
+            // Place de ce vaisseau dans la formation : décalé vers la gauche et
+            // un peu en haut ou en bas selon qu'il est pair ou impair (i % 2).
             const dx = -120 + i * 26, dy = -70 + (i % 2) * 22;
             html += `<g class="vaisseau-menace"><polygon points="0,-6 16,0 0,6 -5,0" class="menace-coque"/><animateMotion dur="8s" repeatCount="1" rotate="auto" path="M ${x + dx} ${y + dy} L ${x - 24} ${y - 10}"/></g>`;
         }
@@ -355,6 +426,9 @@ function evenementCarte() {
         const [x, y] = positionPlanete(planete);
         html += `<circle cx="${x}" cy="${y}" r="10" class="signal-detresse"/><circle cx="${x}" cy="${y}" r="20" class="signal-detresse signal-2"/><text x="${x}" y="${y - 30}" text-anchor="middle" class="texte-signal">SOS — ${planete.nom}</text>`;
     }
+    // On crée un groupe SVG, on y met le dessin de l'événement, on le pose
+    // sur la couche prévue, et setTimeout le retire après 8 secondes :
+    // setTimeout = attendre le délai, puis agir une seule fois.
     const groupe = document.createElementNS("http://www.w3.org/2000/svg", "g");
     groupe.innerHTML = html;
     couche.appendChild(groupe);

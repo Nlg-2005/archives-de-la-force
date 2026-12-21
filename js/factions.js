@@ -135,6 +135,7 @@ function afficherFaction(faction) {
     // Recette courte (flèche =>) qui affiche un soldat, à partir de
     // son numéro dans la liste des soldats de la faction.
     const afficherSoldat = (index) => {
+        // Le soldat demandé, pris dans la liste à son numéro (index).
         const soldat = faction.soldats[index];
         // Pour chaque bouton de soldat : on marque actif seulement
         // celui du soldat affiché (aria-pressed + étiquette de style).
@@ -173,6 +174,7 @@ function afficherFaction(faction) {
         afficherFaction(factionsGalaxie[(indexFaction - 1 + factionsGalaxie.length) % factionsGalaxie.length]);
         zoneFaction.scrollIntoView({ behavior: "smooth", block: "start" });
     });
+    // Même principe pour la faction suivante, en bouclant après la dernière.
     document.getElementById("faction-suivante").addEventListener("click", () => {
         afficherFaction(factionsGalaxie[(indexFaction + 1) % factionsGalaxie.length]);
         zoneFaction.scrollIntoView({ behavior: "smooth", block: "start" });

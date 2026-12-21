@@ -8,6 +8,7 @@
 <!-- ils servent uniquement à expliquer le code quand on le lit. -->
 <!-- La première ligne <!DOCTYPE html> dit au navigateur : « cette page est en HTML moderne ». -->
 <!-- ============================================================ -->
+<!-- <html> est la racine de la page : tout le reste est dedans. lang="fr" dit au navigateur et aux lecteurs d'écran que la page est en français. -->
 <html lang="fr">
 <!-- La balise <head> contient les réglages invisibles de la page (rien ne s'affiche à l'écran). -->
 <!-- <meta> = un réglage : charset UTF-8 pour les accents, viewport pour bien afficher sur téléphone, -->
@@ -15,6 +16,9 @@
 <!-- <title> = le titre écrit dans l'onglet du navigateur. <link> relie un fichier extérieur : -->
 <!-- l'icône de l'onglet, les polices Google Fonts et surtout le CSS (rel="stylesheet"), qui donne -->
 <!-- les couleurs et la mise en page. href="..." indique l'adresse du fichier relié (../ = dossier parent). -->
+<!-- rel="preconnect" prépare à l'avance la connexion aux serveurs de polices Google pour charger plus vite ; -->
+<!-- crossorigin autorise ce chargement depuis un autre site. Le ?v=28 à la fin de style.css est un numéro de version : -->
+<!-- quand il change, le navigateur recharge le CSS au lieu de garder l'ancien en mémoire (cache). -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -42,6 +46,8 @@
     <!-- actuelle aux lecteurs d'écran des personnes malvoyantes (invisible à l'œil). -->
     <header class="barre-haut">
         <a class="marque" href="index.html">ARCHIVES <span>DE LA FORCE</span></a>
+        <!-- Menu principal : <nav> regroupe les liens <a> vers les autres pages du site ; le lien du nom du site juste au-dessus ramène à l'accueil. -->
+        <!-- class="menu" est l'étiquette de style du menu ; aria-label le nomme pour les lecteurs d'écran. -->
         <nav class="menu" aria-label="Navigation principale">
             <a href="index.html">Accueil</a>
             <a href="#equilibre">Équilibre</a>
@@ -61,8 +67,10 @@
     <!-- id="chiffre-total" etc. : un id est un nom unique, qui permet au JavaScript de retrouver -->
     <!-- précisément cet élément pour mettre le chiffre à jour. -->
     <section class="hero">
+        <!-- Contenu de la grande accroche : l'étiquette « transmission », le grand titre, le texte de présentation, les deux boutons-liens et les chiffres du site. <span> est un petit morceau de texte en ligne, ici pour colorer une partie du titre ou du nom du site. -->
         <div class="hero-contenu">
             <p class="hero-etiquette">TRANSMISSION IMPÉRIALE &amp; RÉPUBLICAINE // BASE DE DONNÉES COMPLÈTE</p>
+            <!-- <h1> est le grand titre de la page (un seul par page) : la citation « Que la Force soit avec toi ». <br> force un retour à la ligne ; dans le paragraphe en dessous, <strong> met en gras important et <em> en italique appuyé. -->
             <h1>« Que la Force soit<br><span>avec toi, toujours. »</span></h1>
             <p class="hero-texte">
                 Des origines de la Haute République jusqu'à la chute du Premier Ordre, explorez
@@ -70,10 +78,12 @@
                 <em>Star Wars</em> : contexte géopolitique, intrigue intégrale, mystères de la Force,
                 planètes et personnages clés.
             </p>
+            <!-- Les deux boutons-liens de l'accroche : ce sont des liens <a href="#..."> vers un endroit de cette même page (les archives, puis la section Équilibre), habillés en boutons par le CSS. -->
             <div class="hero-boutons">
                 <a href="#archives" class="bouton-principal">Explorer les archives</a>
                 <a href="#equilibre" class="bouton-contour">Comprendre la galaxie</a>
             </div>
+            <!-- Les chiffres du site : <ul> est une liste, chaque <li> est un chiffre avec son libellé ; id="chiffre-total" etc. permettent au JavaScript de mettre chaque nombre à jour. aria-label nomme cette liste pour les lecteurs d'écran. -->
             <ul class="hero-chiffres" aria-label="Contenu des archives">
                 <li><strong id="chiffre-total">21</strong><span>archives</span></li>
                 <li><strong id="chiffre-films">11</strong><span>films</span></li>
@@ -90,7 +100,9 @@
         <!-- <article> = un bloc de contenu autonome, ici chaque carte de présentation d'un camp. -->
         <section id="equilibre" class="section">
             <h2>L'Équilibre de la Galaxie</h2>
+            <!-- Grille en deux colonnes : cette boîte met côte à côte les deux cartes de camps, Côté Lumineux à gauche et Côté Obscur à droite ; sur téléphone, le CSS les empile. -->
             <div class="grille-deux">
+                <!-- Carte du Côté Lumineux : <article> est un bloc autonome, ici la présentation des Jedi (titre <h3>, paragraphes, puis liste de repères). Deux classes cumulent le style commun des cartes (carte-lore) et la couleur lumineuse. L'entité &amp; est la façon d'écrire le signe & en HTML. -->
                 <article class="carte-lore carte-lumineuse">
                     <h3>Le Côté Lumineux &amp; l'Ordre Jedi</h3>
                     <p>
@@ -111,12 +123,14 @@
                         Rey. À chaque époque, les Jedi rappellent que la lumière ne gagne pas par la
                         domination, mais par le courage de rester juste quand tout pousse à céder.
                     </p>
+                    <!-- Repères du camp : <ul> est une liste à puces, chaque <li> est une ligne (voie, code, figures) avec le mot-clé en <strong> gras au début. -->
                     <ul class="carte-reperes">
                         <li><strong>Voie :</strong> sérénité, détachement, compassion</li>
                         <li><strong>Code :</strong> « Il n'y a pas d'émotion, il y a la paix »</li>
                         <li><strong>Figures :</strong> Yoda, Obi-Wan Kenobi, Luke Skywalker, Rey</li>
                     </ul>
                 </article>
+                <!-- Carte du Côté Obscur : même structure que la carte Jedi, mais pour les Sith ; la classe carte-obscure donne la couleur sombre, carte-lore garde la forme commune. -->
                 <article class="carte-lore carte-obscure">
                     <h3>Le Côté Obscur &amp; les Sith</h3>
                     <p>
@@ -138,6 +152,7 @@
                         convoiter la place du maître, et le Côté Obscur dévore ceux qui croient le
                         contrôler.
                     </p>
+                    <!-- Repères du camp obscur : même liste que côté Jedi (voie, code, figures), chaque <li> est une ligne avec le mot-clé en <strong> gras. -->
                     <ul class="carte-reperes">
                         <li><strong>Voie :</strong> passion, colère, quête du pouvoir</li>
                         <li><strong>Code :</strong> « La paix est un mensonge, il n'y a que la passion »</li>
@@ -153,6 +168,7 @@
             <p class="bloc-jeux-etiquette">TRANSMISSION // NOUVEAU SITE EN PRÉPARATION</p>
             <h2 id="titre-nouveau-site-jeux">Les jeux auront leur propre site</h2>
             <p>La Guerre Galactique et les prochains jeux quittent les Archives de la Force : chacun aura son <strong>site dédié</strong>, bientôt, pour être développé plus grand, plus clair et plus confortable. Ici, place aux archives : films, séries, personnages, factions, carte galactique et atelier sabre.</p>
+            <!-- Liste des jeux annoncés : <ul> est une liste à puces, chaque <li> présente un jeu (Guerre Galactique, L'Épreuve de la Force) avant le lien vers l'onglet Jeu. -->
             <ul class="bloc-jeux-liste">
                 <li><strong>⚔ Guerre Galactique</strong> — 12 factions, 69 héros, duels libres, grande carte galactique, trajets en tours.</li>
                 <li><strong>✦ L'Épreuve de la Force</strong> — histoire interactive, à peaufiner ensemble.</li>
@@ -163,6 +179,7 @@
 
         <!-- Section principale : la liste des 21 archives, remplie par le JavaScript plus bas. -->
         <section id="archives" class="section">
+            <!-- En-tête de la section archives : le titre <h2> et le paragraphe qui explique l'ordre chronologique et les façons de filtrer, chercher ou tirer une archive au hasard. -->
             <div class="entete-section">
                 <h2>Toutes les archives Star Wars</h2>
                 <p class="texte-secondaire">
@@ -179,6 +196,10 @@
             <!-- chaque <option> est un choix de la liste. Le compteur affiche le nombre de résultats, -->
             <!-- aria-live="polite" fait annoncer ce nombre aux lecteurs d'écran quand il change. -->
             <div class="barre-outils">
+                <!-- Zone de recherche : <label> est l'étiquette du champ, reliée par for="..." à l'id du champ ; class="sr-only" la cache à l'œil -->
+                <!-- mais la garde pour les lecteurs d'écran. <input type="search"> est le champ où l'on tape ; placeholder="..." est le texte d'exemple -->
+                <!-- affiché en gris dans le champ vide ; autocomplete="off" empêche le navigateur de proposer d'anciennes saisies. Ici on cherche une archive par mot-clé (personnage, planète, époque...). -->
+                <!-- Le bouton ✕ juste après le champ (id="effacer-recherche") efface la recherche ; hidden veut dire caché au départ, le JavaScript l'affiche dès qu'on tape quelque chose. type="button" dit que c'est un simple bouton cliquable, sans envoi de formulaire. -->
                 <div class="zone-recherche">
                     <label class="sr-only" for="recherche">Rechercher une archive Star Wars</label>
                     <input
@@ -191,6 +212,7 @@
                     <button type="button" id="effacer-recherche" class="bouton-effacer" hidden aria-label="Effacer la recherche">✕</button>
                 </div>
 
+                <!-- Choix du tri : <label> regroupe le mot « Trier » et la liste déroulante <select id="tri"> ; chaque <option> est un choix, value="..." est la valeur lue par le JavaScript. Le bouton « Archive aléatoire » et le compteur de résultats sont juste après les deux listes, dans la même barre d'outils. -->
                 <label class="zone-tri">
                     <span>Trier</span>
                     <select id="tri" class="champ-tri">
@@ -201,6 +223,7 @@
                     </select>
                 </label>
 
+                <!-- Filtre par époque : <select id="epoque"> liste les époques, value="..." donne le code d'époque lu par le JavaScript pour ne garder que les archives de cette période. -->
                 <label class="zone-tri">
                     <span>Époque</span>
                     <select id="epoque" class="champ-tri">
@@ -221,6 +244,7 @@
 
             <!-- Boutons de filtre par format (tout / films / séries / jeux), créés directement en HTML. -->
             <!-- data-filtre retient le choix pour le JavaScript ; aria-pressed dit si le bouton est actif. -->
+            <!-- Chaque bouton de filtre ci-dessous est un <button type="button"> (bouton cliquable simple) ; la classe actif marque celui qui est sélectionné au départ. -->
             <div class="filtres" role="group" aria-label="Filtrer par format">
                 <button type="button" class="filtre actif" data-filtre="tous" aria-pressed="true">Tout l'univers</button>
                 <button type="button" class="filtre" data-filtre="films" aria-pressed="false">Films (saga &amp; spin-offs)</button>
@@ -250,7 +274,9 @@
     <!-- <script src="..."> charge un fichier JavaScript : src indique son adresse, comme href pour un lien. -->
     <!-- Le JavaScript rend la page vivante (remplir les zones vides, réagir aux clics et aux recherches). -->
     <!-- L'ordre compte : les fichiers de données d'abord, puis le fichier qui les utilise, puis menu.js (menu téléphone). -->
+    <!-- archives-sw.js : les données des 21 archives, plus la logique de l'accueil (recherche, filtres, tri, cartes) et des fiches. -->
     <script src="../js/archives-sw.js"></script>
+    <!-- menu.js : le menu téléphone (bouton trois barres créé en petit écran) et la flèche retour en haut. ?v=7 force le navigateur à prendre la dernière version. -->
     <script src="../js/menu.js?v=7"></script>
 </body>
 </html>

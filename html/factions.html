@@ -7,6 +7,7 @@
 <!-- ils servent uniquement à expliquer le code quand on le lit. -->
 <!-- La première ligne <!DOCTYPE html> dit au navigateur : « cette page est en HTML moderne ». -->
 <!-- ============================================================ -->
+<!-- <html> est la racine de la page : tout le reste est dedans. lang="fr" dit au navigateur et aux lecteurs d'écran que la page est en français. -->
 <html lang="fr">
 <!-- La balise <head> contient les réglages invisibles de la page (rien ne s'affiche à l'écran). -->
 <!-- <meta> = un réglage : charset UTF-8 pour les accents, viewport pour bien afficher sur téléphone, -->
@@ -14,6 +15,9 @@
 <!-- <title> = le titre écrit dans l'onglet du navigateur. <link> relie un fichier extérieur : -->
 <!-- l'icône de l'onglet, les polices Google Fonts et surtout le CSS (rel="stylesheet"), qui donne -->
 <!-- les couleurs et la mise en page. href="..." indique l'adresse du fichier relié (../ = dossier parent). -->
+<!-- rel="preconnect" prépare à l'avance la connexion aux serveurs de polices Google pour charger plus vite ; -->
+<!-- crossorigin autorise ce chargement depuis un autre site. Le ?v=28 à la fin de style.css est un numéro de version : -->
+<!-- quand il change, le navigateur recharge le CSS au lieu de garder l'ancien en mémoire (cache). -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -36,6 +40,8 @@
     <!-- actuelle aux lecteurs d'écran des personnes malvoyantes (invisible à l'œil). -->
     <header class="barre-haut">
         <a class="marque" href="index.html">Archives de la Force</a>
+        <!-- Menu principal : <nav> regroupe les liens <a> vers les autres pages du site ; le lien du nom du site juste au-dessus ramène à l'accueil. -->
+        <!-- class="menu" est l'étiquette de style du menu ; aria-label le nomme pour les lecteurs d'écran. -->
         <nav class="menu" aria-label="Navigation principale">
             <a href="index.html">Accueil</a>
             <a href="personnages.html">Personnages</a>
@@ -52,16 +58,20 @@
     <!-- (<button> = bouton cliquable). id est un nom unique pour retrouver la boîte en JavaScript ; -->
     <!-- role="group" et aria-label décrivent ce groupe de boutons aux lecteurs d'écran. -->
     <main class="conteneur page-factions">
+        <!-- <h1> est le grand titre de la page (un seul par page) ; le <p> juste en dessous est la phrase d'accroche qui explique de choisir une faction puis ses soldats. -->
         <h1 class="titre-planete">Les factions de la galaxie</h1>
         <p class="accroche-planete">Choisis une faction pour sa présentation détaillée, puis clique sur ses soldats pour découvrir chaque type de combattant.</p>
+        <!-- Boîte des boutons de factions : vide en HTML, le JavaScript y crée un <button> par faction (Jedi, Sith, Empire...) ; cliquer un bouton remplit la fiche <article> juste en dessous. -->
         <div id="boutons-factions" class="boutons-factions" role="group" aria-label="Choisir une faction"></div>
         <!-- <article> = un bloc de contenu autonome, ici la présentation détaillée de la faction choisie. -->
         <!-- Vide en HTML : le JavaScript le remplit à chaque clic sur un bouton de faction. -->
         <article id="presentation-faction"></article>
+        <!-- <noscript> ne s'affiche que si JavaScript est désactivé dans le navigateur : message d'avertissement, car sans JavaScript cette zone reste vide. -->
         <noscript><p>Active JavaScript pour explorer les factions.</p></noscript>
     </main>
     <!-- Pied de page : <footer> affiche les codes Jedi et Sith et la mention « projet de fan ». -->
     <footer class="pied">
+        <!-- Boîte des deux codes, Jedi et Sith : <strong> met le mot en gras et en importance ; chaque <p> est un paragraphe. -->
         <div class="pied-codes">
             <p class="code-jedi"><strong>Jedi :</strong> « Il n'y a pas d'émotion, il y a la paix. »</p>
             <p class="code-sith"><strong>Sith :</strong> « La paix est un mensonge, il n'y a que la passion. »</p>
@@ -71,9 +81,13 @@
     <!-- <script src="..."> charge un fichier JavaScript : src indique son adresse, comme href pour un lien. -->
     <!-- Le JavaScript rend la page vivante (remplir les zones vides, réagir aux clics et aux recherches). -->
     <!-- L'ordre compte : les fichiers de données d'abord, puis le fichier qui les utilise, puis menu.js (menu téléphone). -->
+    <!-- factions-data.js : le classeur des 15 factions et de leurs soldats ; il n'affiche rien tout seul, factions.js le lit. -->
     <script src="../js/factions-data.js"></script>
+    <!-- images-data.js : les 15 illustrations des factions, associées à chaque faction par factions.js. -->
     <script src="../js/images-data.js"></script>
+    <!-- factions.js : crée les boutons de factions, affiche la fiche choisie, puis les boutons de ses soldats. -->
     <script src="../js/factions.js"></script>
+    <!-- menu.js : le menu téléphone (bouton trois barres créé en petit écran) et la flèche retour en haut. ?v=7 force le navigateur à prendre la dernière version. -->
     <script src="../js/menu.js?v=7"></script>
 </body>
 </html>

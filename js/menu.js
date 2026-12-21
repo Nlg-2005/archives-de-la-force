@@ -31,6 +31,8 @@ if (menuSite) {
         // l'étiquette "menu-ouvert" si elle est absente, l'enlève si elle est là.
         // Le résultat (ouvert ou fermé) est rangé dans la boîte "ouvert".
         const ouvert = menuSite.classList.toggle("menu-ouvert");
+        // Même étiquette sur le bouton lui-même, pour l'animer en croix quand
+        // le menu est ouvert (ouvert vaut vrai/faux selon l'état du menu).
         boutonMenu.classList.toggle("menu-ouvert", ouvert);
         // On met à jour les étiquettes d'accessibilité selon l'état ouvert/fermé.
         // Le ? : veut dire "si ouvert, alors true, sinon false".
@@ -55,6 +57,8 @@ document.body.appendChild(flecheHaut);
 // l'appelér autant de fois qu'on veut. Celle-ci décide si la flèche
 // doit être visible selon la position de défilement.
 function majFleche() {
+    // On cherche la section archives dans la page (getElementById = par son
+    // identifiant unique) ; elle peut ne pas exister sur certaines pages.
     const sectionArchives = document.getElementById("archives");
     // Le seuil = le haut de la section archives si elle existe, sinon 600 pixels.
     const seuil = sectionArchives ? sectionArchives.offsetTop : 600;

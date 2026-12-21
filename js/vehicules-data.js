@@ -58,6 +58,24 @@
    - "arme" : le paragraphe « Armement et capacités » : ses
      canons, torpilles, boucliers... Ce résumé est aussi affiché
      en petit sur la carte, sous le nom.
+   Précisions pour bien relire le fichier :
+   - Page qui l'utilise : html/vehicules.html charge ce fichier,
+     puis js/vehicules.js lit vehiculesGalaxie.
+   - Séparateurs de catégories : il n'y en a aucun dans le fichier.
+     Les fiches ne sont pas rangées en sections Spatial / Terrestre
+     / Maritime : c'est le champ "categorie" de chaque fiche qui
+     permet au programme de filtrer. Le seul commentaire après cet
+     en-tête est la ligne juste avant le const.
+   - Ordre : les fiches ne sont pas triées par ordre alphabétique
+     (Faucon Millenium est le premier) et l'ordre des 7 étiquettes
+     peut varier d'une fiche à l'autre. Ça ne change rien : le
+     programme retrouve chaque information par son étiquette.
+   - Valeurs vides : "citation" vaut "" (texte vide) sur 87 fiches ;
+     dans ce cas, aucune citation ne s'affiche. Les 6 autres
+     étiquettes sont toujours remplies, sur les 239 fiches.
+   - Petit piège de lecture : dans l'exemple du vocabulaire plus
+     haut, "nom" : "Luke Skywalker" illustre seulement la forme
+     étiquette : valeur ; ici, "nom" contient un nom de véhicule.
 */
 
 // Les véhicules de la galaxie.
