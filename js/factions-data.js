@@ -1,90 +1,28 @@
-/*
-   ============================================================
+/* ============================================================
    FACTIONS-DATA.JS — les données de la page Factions
-   ============================================================
-
-   À quoi sert ce fichier ?
-   C'est le « classeur » des 15 factions du site (Ordre Jedi,
-   Sith, Empire, Alliance rebelle...), avec leurs soldats et
-   combattants. Il n'affiche rien tout seul. C'est le fichier
-   factions.js qui le lit pour fabriquer les boutons de factions,
-   afficher la fiche de la faction choisie, puis les boutons de
-   ses soldats. L'illustration de chaque faction, elle, vient du
-   fichier images-data.js. Pour corriger un texte ou ajouter un
-   soldat, c'est ici qu'on modifie ; pour changer l'affichage,
-   c'est factions.js.
-
-   Le vocabulaire de base, valable pour tout le fichier :
-   - const : crée une « boîte » avec un nom (ici factionsGalaxie) et y range
-     une valeur. « const » veut dire que la boîte elle-même ne sera
-     jamais remplacée par une autre : le programme lit son contenu,
-     il ne le remplace pas.
-   - [ ] (crochets) : un tableau, c'est-à-dire une liste. Ici, la
-     liste contient une fiche par faction.
-   - { } (accolades) : un objet, c'est-à-dire une fiche. Une fiche
-     contient des informations rangées sous des étiquettes, par
-     exemple "nom" : "Luke Skywalker". À gauche des deux-points,
-     l'étiquette ; à droite, la valeur rangée sous cette étiquette.
-   - "texte entre guillemets" : une chaîne de texte. Tout ce qui est
-     entre guillemets est du texte à afficher, pas des ordres pour
-     l'ordinateur. Les virgules séparent les éléments de la liste
-     et les étiquettes d'une fiche.
-
-   Comment une fiche est structurée ?
-   Chaque faction est une fiche { } avec toujours les 6 mêmes
-   étiquettes. Leur ordre dans le fichier (par ordre alphabétique)
-   n'a aucune importance pour le programme : il retrouve chaque
-   information grâce à son étiquette, comme dans un classeur.
-
-   Rôle de chaque étiquette :
-   - "nom" : le nom de la faction, affiché sur son bouton et en
-     gros titre de sa fiche. Il sert aussi d'identifiant : quand
-     on clique un bouton, le programme cherche la fiche qui porte
-     exactement ce nom, et c'est aussi ce nom qui permet de
-     retrouver son illustration.
-   - "cote" : le camp moral de la faction (Lumineux, Obscur,
-     Neutre, Crime...). Affiché en haut de la fiche, il décide
-     aussi de ses couleurs.
-   - "presentation" : le paragraphe « Présentation » : ce qu'est
-     la faction, ses valeurs, son rôle dans la galaxie.
-   - "histoire" : le paragraphe « Histoire » : sa naissance, ses
-     grandes guerres, sa chute ou sa victoire.
-   - "organisation" : le paragraphe « Organisation » : comment
-     elle est dirigée et structurée (conseil, grades, rangs...).
-   - "soldats" : la seule étiquette qui ne contient pas du texte,
-     mais une liste [ ] de petites fiches { }, une par soldat ou
-     combattant de la faction. C'est une liste dans la fiche,
-     comme une pochette rangée dans le classeur. Chaque petite
-     fiche a 2 étiquettes :
-       * "nom" : le nom du soldat (Padawan, Stormtrooper...),
-         affiché sur son bouton ;
-       * "description" : le texte affiché quand on clique sur ce
-         bouton : son rôle, son équipement, sa formation.
-   Précisions pour bien relire le fichier :
-   - Page qui l'utilise : html/factions.html charge ce fichier (et
-     images-data.js), puis js/factions.js lit factionsGalaxie.
-   - Séparateurs de catégories : il n'y en a aucun dans le fichier.
-     Les 15 fiches se suivent sans sections par côté ; c'est le
-     champ "cote" qui donne les couleurs. Le seul commentaire après
-     cet en-tête est la ligne juste avant le const.
-   - Ordre : les fiches ne sont pas triées par ordre alphabétique
-     (Ordre Jedi est la première) et l'ordre des étiquettes peut
-     varier d'une fiche à l'autre, y compris dans les petites
-     fiches soldats. Ça ne change rien : le programme retrouve
-     chaque information par son étiquette.
-   - Comptage vérifié : 15 factions, chacune avec ses 6 étiquettes
-     toujours remplies et une liste "soldats" de 4 à 6 petites
-     fiches (73 soldats au total), chacune avec "nom" et
-     "description" toujours remplis.
-   - Lien avec l'illustration, précisé : ce n'est pas le champ
-     "nom" tout seul qui retrouve l'image. Dans factions.js, une
-     table de correspondance relie chaque nom de faction exact
-     (par exemple "Ordre Jedi") à une étiquette courte
-     d'images-data.js (par exemple "jedi"). Renommer une faction
-     ici sans toucher cette correspondance casserait l'image.
-   - Valeurs réelles de "cote" : Lumineux, Côté lumineux, Obscur,
-     Côté obscur, Neutre et Crime.
-*/
+   C'est le « classeur » des 15 factions, avec leurs soldats :
+   il n'affiche rien tout seul, factions.js le lit pour les boutons,
+   la fiche de la faction choisie et les boutons de ses soldats.
+   L'illustration de chaque faction vient de images-data.js.
+   Ici on corrige un texte ; l'affichage se change dans factions.js.
+   Une fiche { } par faction dans la liste [ ] factionsGalaxie,
+   toujours les 6 mêmes champs, ordre sans importance :
+   - "nom" : nom affiché, identifiant ; lié à l'illustration (voir plus bas).
+   - "cote" : camp moral (Lumineux, Obscur, Neutre, Crime...) ; décide des couleurs.
+   - "presentation" : paragraphe « Présentation » (valeurs, rôle).
+   - "histoire" : paragraphe « Histoire » (naissance, guerres, chute).
+   - "organisation" : paragraphe « Organisation » (direction, grades).
+   - "soldats" : liste [ ] de petites fiches { "nom", "description" }, 4 à 6 par faction.
+   Vocabulaire : const = boîte qu'on ne remplace pas, on lit son contenu ;
+   [ ] = liste ; { } = fiche à étiquettes ("nom" : valeur, étiquette à gauche) ;
+   "texte" = chaîne à afficher, pas un ordre ; virgules = séparateurs.
+   Page qui l'utilise : html/factions.html, via js/factions.js.
+   73 soldats au total, champs toujours remplis ; fiches non triées
+   par ordre alphabétique (Ordre Jedi en premier).
+   Renommer une faction casse son image si on ne touche pas la
+   correspondance nom -> étiquette courte dans factions.js
+   (par exemple "Ordre Jedi" -> "jedi" dans images-data.js).
+   ============================================================ */
 
 // Les 15 factions de la galaxie et leurs soldats.
 const factionsGalaxie = [

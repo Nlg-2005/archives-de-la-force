@@ -1,23 +1,13 @@
 <!DOCTYPE html>
-<!-- ============================================================ -->
-<!-- PAGE CARTE GALACTIQUE : la carte interactive des planètes Star Wars. -->
-<!-- On peut chercher une planète, filtrer par région et époque, zoomer, -->
-<!-- déplacer la carte et cliquer une planète pour voir sa fiche à côté. -->
-<!-- Ces lignes de commentaires sont invisibles pour le visiteur : -->
-<!-- ils servent uniquement à expliquer le code quand on le lit. -->
-<!-- La première ligne <!DOCTYPE html> dit au navigateur : « cette page est en HTML moderne ». -->
-<!-- ============================================================ -->
-<!-- <html> est la racine de la page : tout le reste est dedans. lang="fr" dit au navigateur et aux lecteurs d'écran que la page est en français. -->
+<!-- PAGE CARTE GALACTIQUE : carte interactive des planètes Star Wars. -->
+<!-- Recherche, filtres région/époque, zoom, déplacement, clic pour la fiche d'une planète. -->
+<!-- Commentaires invisibles pour le visiteur : ils expliquent le code à la lecture. -->
+<!-- html lang="fr" : racine de la page, en français. -->
 <html lang="fr">
-<!-- La balise <head> contient les réglages invisibles de la page (rien ne s'affiche à l'écran). -->
-<!-- <meta> = un réglage : charset UTF-8 pour les accents, viewport pour bien afficher sur téléphone, -->
-<!-- description pour les moteurs de recherche, theme-color pour la couleur de la barre du navigateur. -->
-<!-- <title> = le titre écrit dans l'onglet du navigateur. <link> relie un fichier extérieur : -->
-<!-- l'icône de l'onglet, les polices Google Fonts et surtout le CSS (rel="stylesheet"), qui donne -->
-<!-- les couleurs et la mise en page. href="..." indique l'adresse du fichier relié (../ = dossier parent). -->
-<!-- rel="preconnect" prépare à l'avance la connexion aux serveurs de polices Google pour charger plus vite ; -->
-<!-- crossorigin autorise ce chargement depuis un autre site. Le ?v=28 à la fin de style.css est un numéro de version : -->
-<!-- quand il change, le navigateur recharge le CSS au lieu de garder l'ancien en mémoire (cache). -->
+<!-- head : réglages invisibles de la page (rien ne s'affiche). -->
+<!-- meta : accents (UTF-8), affichage téléphone, description, couleur du navigateur. -->
+<!-- title : titre de l'onglet. link : icône, polices Google, CSS ; href = adresse (../ = dossier parent). -->
+<!-- preconnect prépare les polices Google ; ?v=28 force le navigateur à recharger le CSS. -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -30,19 +20,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<!-- <body> = tout ce qui s'affiche vraiment dans la fenêtre du navigateur. -->
-<!-- class="..." est une étiquette de style réutilisable : le CSS s'en sert pour habiller -->
-<!-- tous les éléments qui portent la même étiquette (ex. class="barre-haut" pour l'en-tête). -->
+<!-- body : tout ce qui s'affiche dans la fenêtre du navigateur. -->
+<!-- class = étiquette de style pour le CSS ; id = nom unique retrouvé par le JavaScript. -->
 <body>
 
-    <!-- En-tête visible en haut de la page : <header> regroupe le nom du site et le menu. -->
-    <!-- <nav> = la zone de navigation ; chaque <a href="page.html"> est un lien cliquable vers une autre page. -->
-    <!-- aria-label / aria-current sont des aides d'accessibilité : elles décrivent le menu et la page -->
-    <!-- actuelle aux lecteurs d'écran des personnes malvoyantes (invisible à l'œil). -->
+    <!-- header : en-tête visible, avec le nom du site et le menu. -->
+    <!-- nav : liens vers les autres pages du site. -->
+    <!-- aria-label / aria-current : aides pour les lecteurs d'écran (invisibles à l'œil). -->
     <header class="barre-haut">
         <a class="marque" href="index.html">ARCHIVES <span>DE LA FORCE</span></a>
-        <!-- Menu principal : <nav> regroupe les liens <a> vers les autres pages du site ; le lien du nom du site juste au-dessus ramène à l'accueil. -->
-        <!-- class="menu" est l'étiquette de style du menu ; aria-label le nomme pour les lecteurs d'écran. -->
         <nav class="menu" aria-label="Navigation principale">
             <a href="index.html">Accueil</a>
             <a href="personnages.html">Personnages</a>
@@ -55,12 +41,10 @@
         </nav>
     </header>
 
-    <!-- <main> = le contenu principal ; <section> juste en dessous est le grand bloc de la carte, -->
-    <!-- avec son titre et le texte qui explique comment s'en servir. -->
+    <!-- main : contenu principal, le grand bloc de la carte. -->
     <main class="conteneur page-carte page-carte-large">
-        <!-- <section> est un grand bloc thématique : ici tout le bloc carte, de l'en-tête explicatif jusqu'à la légende et la fiche latérale. -->
         <section class="section">
-            <!-- En-tête de la section : le titre <h2> de la carte et le paragraphe qui explique la grille galactique et comment zoomer, déplacer et cliquer. -->
+            <!-- En-tête de la section : titre et mode d'emploi de la carte. -->
             <div class="entete-section">
                 <h2>Carte de la galaxie</h2>
                 <p class="texte-secondaire">
@@ -72,19 +56,15 @@
                 </p>
             </div>
 
-            <!-- Barre d'outils : <input type="search"> est le champ de recherche d'une planète, -->
-            <!-- les deux <select> sont des listes déroulantes (région, époque) et chaque <option> un choix. -->
-            <!-- id="recherche-planete" etc. : un id est un nom unique pour retrouver l'élément en JavaScript. -->
-            <!-- Le compteur affiche le nombre de planètes visibles ; aria-live le fait annoncer aux lecteurs d'écran. -->
+            <!-- Barre d'outils : recherche d'une planète et listes déroulantes région / époque. -->
+            <!-- Compteur de planètes visibles, annoncé aux lecteurs d'écran quand il change. -->
             <div class="barre-outils">
-                <!-- Zone de recherche : <label> est l'étiquette du champ, reliée par for="..." à l'id du champ ; class="sr-only" la cache à l'œil -->
-                <!-- mais la garde pour les lecteurs d'écran. <input type="search"> est le champ où l'on tape ; placeholder="..." est le texte d'exemple -->
-                <!-- affiché en gris dans le champ vide ; autocomplete="off" empêche le navigateur de proposer d'anciennes saisies. Ici on cherche une planète par son nom. -->
+                <!-- label = étiquette du champ (cachée à l'œil) ; placeholder = exemple en gris dans le champ vide. -->
                 <div class="zone-recherche">
                     <label class="sr-only" for="recherche-planete">Rechercher une planète</label>
                     <input type="search" id="recherche-planete" class="champ-recherche" placeholder="Rechercher une planète (ex. Tatooine, Mandalore…)" autocomplete="off">
                 </div>
-                <!-- Filtre par région : <label> regroupe le mot « Région » et la liste déroulante <select> ; chaque <option> est un choix, value="..." est la valeur lue par le JavaScript (le texte affiché peut être différent). -->
+                <!-- Filtre par région : chaque option a une valeur lue par le JavaScript. -->
                 <label class="zone-tri">
                     <span>Région</span>
                     <select id="filtre-region" class="champ-tri">
@@ -101,7 +81,7 @@
                         <option value="Hors galaxie">Hors galaxie</option>
                     </select>
                 </label>
-                <!-- Filtre par époque : même principe que la région, <select> liste les époques et value="..." donne le code d'époque lu par le JavaScript. Le compteur juste après la barre affiche le nombre de planètes visibles. L'entité &amp; dans « Premier Ordre &amp; Résistance » est la façon d'écrire le signe & en HTML. -->
+                <!-- Filtre par époque : même principe que la région. -->
                 <label class="zone-tri">
                     <span>Époque</span>
                     <select id="filtre-epoque-carte" class="champ-tri">
@@ -118,20 +98,16 @@
                 <span id="compteur-planetes" class="compteur" aria-live="polite">Chargement…</span>
             </div>
 
-            <!-- Zone de la carte : à gauche la carte elle-même, à droite la fiche de la planète choisie. -->
-            <!-- Les <button> + / − / Recentrer commandent le zoom (aria-label les nomme pour l'accessibilité). -->
-            <!-- <svg id="carte-galaxie"> est le dessin vectoriel de la galaxie : vide en HTML, -->
-            <!-- le JavaScript y dessine les régions, les routes et un point par planète. -->
+            <!-- Zone de la carte : carte et légende à gauche, fiche de la planète choisie à droite. -->
             <div class="zone-carte">
-                <!-- Colonne de gauche de la zone carte : les boutons de zoom, le dessin <svg> de la galaxie, la note sur les positions et la légende ; la fiche de la planète choisie est à droite dans <aside>. -->
                 <div class="carte-gauche">
-                    <!-- Boutons de zoom : <button type="button"> est un bouton cliquable qui ne soumet aucun formulaire ; id="zoom-plus", id="zoom-moins" et id="zoom-reset" permettent au JavaScript de savoir lequel est cliqué (+, −, Recentrer). -->
+                    <!-- Boutons de zoom : +, − et Recentrer, commandés par le JavaScript. -->
                     <div class="controles-carte">
                         <button type="button" id="zoom-plus" aria-label="Zoomer">+</button>
                         <button type="button" id="zoom-moins" aria-label="Dézoomer">−</button>
                         <button type="button" id="zoom-reset">Recentrer</button>
                     </div>
-                    <!-- Dessin de la galaxie : <svg> est un dessin vectoriel fait de formes et de textes placés en coordonnées, pas une image. viewBox="0 0 1000 1000" définit sa zone de coordonnées (1000 sur 1000) ; role="img" dit aux lecteurs d'écran de le traiter comme une image, nommée par aria-label. Vide en HTML : carte.js y dessine régions, routes et planètes. -->
+                    <!-- svg : dessin vectoriel de la galaxie, vide en HTML ; carte.js y dessine régions, routes, planètes. -->
                     <svg id="carte-galaxie" viewBox="0 0 1000 1000" role="img" aria-label="Carte interactive de la galaxie Star Wars"></svg>
                     <p class="note-carte">
                         Positions vérifiées une par une sur la grille galactique standard
@@ -139,10 +115,9 @@
                         Kamino, absent de la carte officielle, et Peridea, hors galaxie,
                         restent placés de façon approchée.
                     </p>
-                    <!-- Légende sous la carte : elle explique chaque symbole (planète, vaisseau, bataille, SOS...). -->
+                    <!-- Légende : explique chaque symbole de la carte (planète, bataille, SOS...). -->
                     <div class="legende-carte" aria-label="Légende de la carte">
                         <h3>Légende</h3>
-                        <!-- Liste de la légende : <ul> est une liste à puces, chaque <li> est une ligne ; le <span class="symbole ..."> au début de chaque ligne dessine le petit symbole expliqué par le texte. -->
                         <ul>
                             <li><span class="symbole symbole-planete"></span> Planète — clique pour ouvrir sa page</li>
                             <li><span class="symbole symbole-vaisseau"></span> Vaisseau en vitesse lumière sur une route hyperspatiale (permanent)</li>
@@ -153,8 +128,7 @@
                         </ul>
                     </div>
                 </div>
-                <!-- <aside> = le panneau latéral : la fiche de la planète cliquée s'affiche ici. -->
-                <!-- Au départ il invite à choisir une planète ; le JavaScript remplace son contenu au clic. -->
+                <!-- aside : panneau latéral, fiche de la planète cliquée (remplacée à chaque clic). -->
                 <aside id="fiche-planete" class="fiche-planete" aria-live="polite">
                     <h3>Choisis une planète</h3>
                     <p>Clique un point sur la carte, ou cherche un nom, pour afficher sa fiche ici.</p>
@@ -163,7 +137,7 @@
         </section>
     </main>
 
-    <!-- Pied de page : <footer> affiche les codes Jedi et Sith et la mention « projet de fan ». -->
+    <!-- footer : pied de page, codes Jedi et Sith, mention « projet de fan ». -->
     <footer class="pied-page">
         <p class="pied-codes">
             <span class="code-jedi"><strong>Jedi :</strong> Il n'y a pas d'émotion, il y a la paix.</span>
@@ -172,19 +146,15 @@
         <p class="pied-note">Projet de fan, non affilié à Lucasfilm, Disney ou Star Wars.</p>
     </footer>
 
-    <!-- <noscript> ne s'affiche que si JavaScript est désactivé dans le navigateur : message d'avertissement. -->
+    <!-- noscript : message affiché seulement si JavaScript est désactivé. -->
     <noscript><p class="message-vide">Active JavaScript pour afficher la carte galactique.</p></noscript>
 
-    <!-- <script src="..."> charge un fichier JavaScript : src indique son adresse, comme href pour un lien. -->
-    <!-- Le JavaScript rend la page vivante (remplir les zones vides, réagir aux clics et aux recherches). -->
-    <!-- L'ordre compte : les fichiers de données d'abord, puis le fichier qui les utilise, puis menu.js (menu téléphone). -->
-    <!-- archives-sw.js : les données des 21 archives, plus la logique de l'accueil (recherche, filtres, tri, cartes) et des fiches. -->
+    <!-- script src charge un fichier JavaScript ; ordre : données, logique, puis menu.js. -->
+    <!-- archives-sw.js : données des archives. planetes-data.js : classeur des 53 planètes. -->
     <script src="../js/archives-sw.js"></script>
-    <!-- planetes-data.js : le classeur des 53 planètes (position sur la carte, région, archives liées) ; lu par carte.js et planete.js. -->
     <script src="../js/planetes-data.js"></script>
-    <!-- carte.js : dessine la carte dans le <svg>, gère recherche, filtres, zoom, déplacement et clics sur les planètes. -->
+    <!-- carte.js : dessin, recherche, filtres, zoom, clics. menu.js : menu téléphone, retour en haut. -->
     <script src="../js/carte.js"></script>
-    <!-- menu.js : le menu téléphone (bouton trois barres créé en petit écran) et la flèche retour en haut. ?v=7 force le navigateur à prendre la dernière version. -->
     <script src="../js/menu.js?v=7"></script>
 </body>
 </html>

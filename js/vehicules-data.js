@@ -1,82 +1,28 @@
-/*
-   ============================================================
+/* ============================================================
    VEHICULES-DATA.JS — les données de la page Véhicules
-   ============================================================
-
-   À quoi sert ce fichier ?
-   C'est le « classeur » des véhicules du site : il contient les
-   239 fiches de vaisseaux, véhicules terrestres et embarcations.
-   Il n'affiche rien tout seul. C'est le fichier vehicules.js qui
-   le lit pour fabriquer la grille de cartes, les boutons de
-   filtre par catégorie, la recherche, et la fiche complète quand
-   on clique sur une carte. Pour corriger un texte ou ajouter un
-   véhicule, c'est ici qu'on modifie ; pour changer l'affichage,
-   c'est vehicules.js.
-
-   Le vocabulaire de base, valable pour tout le fichier :
-   - const : crée une « boîte » avec un nom (ici vehiculesGalaxie) et y range
-     une valeur. « const » veut dire que la boîte elle-même ne sera
-     jamais remplacée par une autre : le programme lit son contenu,
-     il ne le remplace pas.
-   - [ ] (crochets) : un tableau, c'est-à-dire une liste. Ici, la
-     liste contient une fiche par véhicule.
-   - { } (accolades) : un objet, c'est-à-dire une fiche. Une fiche
-     contient des informations rangées sous des étiquettes, par
-     exemple "nom" : "Luke Skywalker". À gauche des deux-points,
-     l'étiquette ; à droite, la valeur rangée sous cette étiquette.
-   - "texte entre guillemets" : une chaîne de texte. Tout ce qui est
-     entre guillemets est du texte à afficher, pas des ordres pour
-     l'ordinateur. Les virgules séparent les éléments de la liste
-     et les étiquettes d'une fiche.
-
-   Comment une fiche est structurée ?
-   Chaque véhicule est une fiche { } avec toujours les 7 mêmes
-   étiquettes. Leur ordre dans le fichier (par ordre alphabétique)
-   n'a aucune importance pour le programme : il retrouve chaque
-   information grâce à son étiquette, comme dans un classeur.
-
-   Rôle de chaque étiquette (chaque valeur est du texte) :
-   - "nom" : le nom du véhicule (Faucon Millenium, X-wing...),
-     affiché en gros titre de la fiche et sur sa carte. Il sert
-     aussi d'identifiant : quand on clique une carte, le programme
-     cherche la fiche qui porte exactement ce nom. Deux fiches ne
-     doivent donc pas avoir le même nom.
-   - "categorie" : le type de véhicule : "Spatial", "Terrestre"
-     ou "Maritime". Elle sert aux boutons de filtre de la page et
-     décide de la couleur de la carte.
-   - "affiliation" : le camp qui utilise le véhicule (Rébellion,
-     Empire, République...). Affichée à côté de la catégorie, sur
-     la carte et en haut de la fiche ; la recherche la lit aussi.
-   - "citation" : une phrase liée au véhicule, affichée en
-     citation en haut de la fiche. Si la valeur est "" (des
-     guillemets vides), il n'y a pas de citation et rien ne
-     s'affiche à cet endroit.
-   - "presentation" : le paragraphe « Présentation » de la fiche :
-     à quoi ressemble le véhicule, sa forme, ses particularités.
-   - "histoire" : le paragraphe « Histoire » : qui l'a construit,
-     qui l'a piloté, ses grandes batailles dans la saga.
-   - "arme" : le paragraphe « Armement et capacités » : ses
-     canons, torpilles, boucliers... Ce résumé est aussi affiché
-     en petit sur la carte, sous le nom.
-   Précisions pour bien relire le fichier :
-   - Page qui l'utilise : html/vehicules.html charge ce fichier,
-     puis js/vehicules.js lit vehiculesGalaxie.
-   - Séparateurs de catégories : il n'y en a aucun dans le fichier.
-     Les fiches ne sont pas rangées en sections Spatial / Terrestre
-     / Maritime : c'est le champ "categorie" de chaque fiche qui
-     permet au programme de filtrer. Le seul commentaire après cet
-     en-tête est la ligne juste avant le const.
-   - Ordre : les fiches ne sont pas triées par ordre alphabétique
-     (Faucon Millenium est le premier) et l'ordre des 7 étiquettes
-     peut varier d'une fiche à l'autre. Ça ne change rien : le
-     programme retrouve chaque information par son étiquette.
-   - Valeurs vides : "citation" vaut "" (texte vide) sur 87 fiches ;
-     dans ce cas, aucune citation ne s'affiche. Les 6 autres
-     étiquettes sont toujours remplies, sur les 239 fiches.
-   - Petit piège de lecture : dans l'exemple du vocabulaire plus
-     haut, "nom" : "Luke Skywalker" illustre seulement la forme
-     étiquette : valeur ; ici, "nom" contient un nom de véhicule.
-*/
+   C'est le « classeur » des 239 fiches de vaisseaux, véhicules
+   terrestres et embarcations : il n'affiche rien tout seul,
+   vehicules.js le lit pour la grille, les filtres, la recherche, la fiche.
+   Ici on corrige un texte ou on ajoute un véhicule ;
+   pour changer l'affichage, c'est vehicules.js.
+   Une fiche { } par véhicule dans la liste [ ] vehiculesGalaxie,
+   toujours les 7 mêmes champs (texte), ordre sans importance :
+   - "nom" : nom affiché en titre et sur la carte, identifiant unique.
+   - "categorie" : "Spatial", "Terrestre" ou "Maritime" ; filtre et couleur.
+   - "affiliation" : camp qui l'utilise ; affiché et lu par la recherche.
+   - "citation" : phrase en haut de fiche ; "" = aucune (87 fiches).
+   - "presentation" : paragraphe « Présentation » (forme, particularités).
+   - "histoire" : paragraphe « Histoire » (constructeur, pilotes, batailles).
+   - "arme" : « Armement et capacités » ; résumé aussi affiché sur la carte.
+   Vocabulaire : const = boîte qu'on ne remplace pas, on lit son contenu ;
+   [ ] = liste ; { } = fiche à étiquettes ("nom" : valeur, étiquette à gauche) ;
+   "texte" = chaîne à afficher, pas un ordre ; virgules = séparateurs.
+   Page qui l'utilise : html/vehicules.html, via js/vehicules.js.
+   Pas de sections par catégorie : c'est le champ "categorie" qui filtre.
+   Fiches non triées par ordre alphabétique (Faucon Millenium en premier),
+   et l'ordre des champs peut varier d'une fiche à l'autre.
+   Les 6 autres champs sont toujours remplis, sur les 239 fiches.
+   ============================================================ */
 
 // Les véhicules de la galaxie.
 const vehiculesGalaxie = [

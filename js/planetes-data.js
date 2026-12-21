@@ -1,97 +1,28 @@
-/*
-   ============================================================
+/* ============================================================
    PLANETES-DATA.JS — les planètes de la carte galactique
-   ============================================================
-
-   À quoi sert ce fichier ?
-   C'est le « classeur » des 53 planètes de la carte galactique.
-   Il contient les informations courtes de chaque planète : où la
-   placer sur la carte, dans quelle région, et à quelles archives
-   (films et séries) elle est liée. Il n'affiche rien tout seul :
-   carte.js le lit pour dessiner la carte et ses points cliquables,
-   et planete.js le lit pour le haut de la page d'une planète. Les
-   longs textes de présentation sont dans planetes-details.js.
-   Pour déplacer une planète ou corriger sa description courte,
-   c'est ici qu'on modifie.
-
-   Le vocabulaire de base, valable pour tout le fichier :
-   - const : crée une « boîte » avec un nom (ici planetesGalaxie) et y range
-     une valeur. « const » veut dire que la boîte elle-même ne sera
-     jamais remplacée par une autre : le programme lit son contenu,
-     il ne le remplace pas.
-   - [ ] (crochets) : un tableau, c'est-à-dire une liste. Ici, la
-     liste contient une fiche par planète, écrite sur une seule ligne.
-   - { } (accolades) : un objet, c'est-à-dire une fiche. Une fiche
-     contient des informations rangées sous des étiquettes, par
-     exemple "nom" : "Coruscant". À gauche des deux-points,
-     l'étiquette ; à droite, la valeur rangée sous cette étiquette.
-   - "texte entre guillemets" : une chaîne de texte. Tout ce qui est
-     entre guillemets est du texte à afficher, pas des ordres pour
-     l'ordinateur. Les virgules séparent les éléments de la liste
-     et les étiquettes d'une fiche.
-
-   Petit détail d'écriture : dans ce fichier, les étiquettes sont
-   écrites sans guillemets (nom: "Coruscant"). C'est permis quand
-   l'étiquette est un seul mot sans espace ni accent. Ça veut dire
-   exactement la même chose que "nom" : "Coruscant" dans les
-   autres fichiers de données.
-
-   Rôle de chaque étiquette :
-   - nom : le nom de la planète, affiché sur la carte et en titre
-     de sa page. Il sert aussi d'identifiant : c'est avec ce nom,
-     écrit exactement pareil, que planete.js retrouve les longs
-     textes dans planetes-details.js.
-   - grille : la case de la grille galactique officielle, par
-     exemple "L-9". La lettre donne la colonne, le nombre donne la
-     ligne : c'est ce qui décide de la position du point sur la
-     carte. Affichée aussi sur la page de la planète.
-   - region : la grande région de la galaxie (Noyau, Bordure
-     Extérieure, Espace Hutt...). Elle sert au filtre par région
-     de la carte et est affichée sur la page de la planète.
-   - archives : une liste [ ] d'identifiants courts, par exemple
-     ["episode-3", "episode-4"]. Chaque identifiant désigne un
-     film ou une série des archives : le programme s'en sert pour
-     fabriquer les liens « Dans tes archives » et pour le filtre
-     par époque de la carte. Ce ne sont pas les titres affichés,
-     juste des codes que le programme sait reconnaître.
-   - description : la phrase courte de présentation, affichée
-     quand on clique le point sur la carte et en accroche en haut
-     de la page de la planète.
-   - decalage (optionnel, seulement quand c'est utile) : une liste
-     de deux nombres, par exemple [-18, 22]. Ce ne sont pas du
-     texte (pas de guillemets) mais des nombres : ils décalent le
-     point de la planète sur la carte, en pixels, vers la gauche
-     ou la droite puis vers le haut ou le bas. Ça évite que deux
-     planètes proches se marchent dessus. Sans cette étiquette,
-     le point reste exactement sur sa case de grille.
-   - horsCarte (optionnel, une seule planète : Peridea) : la
-     valeur true veut dire « vrai ». Elle signale une planète qui
-     n'est pas dans notre galaxie : la carte la place à part, dans
-     le coin « Hors galaxie », au lieu d'utiliser sa grille.
-   Comment une fiche est structurée ?
-   Chaque planète est une fiche { } écrite sur une seule ligne,
-   avec 5 étiquettes toujours présentes (nom, grille, region,
-   archives, description) et, seulement quand c'est utile, une
-   6e étiquette optionnelle : decalage sur 9 planètes, horsCarte
-   sur 1 planète (Peridea). Aucune fiche n'a les deux à la fois.
-   Types de valeurs : du texte pour nom, grille, region et
-   description ; une liste [ ] de textes pour archives (de 1 à
-   10 identifiants par planète) ; une liste de 2 nombres pour
-   decalage ; true (vrai, sans guillemets) pour horsCarte.
-
-   Précisions pour bien relire le fichier :
-   - Pages qui l'utilisent : html/carte.html (la carte, lue par
-     js/carte.js) et html/planete.html (la page d'une planète, lue
-     par js/planete.js) chargent toutes les deux ce fichier.
-   - Séparateurs de catégories : il n'y en a aucun dans le fichier.
-     Les fiches ne sont pas rangées en sections par région : c'est
-     le champ region de chaque fiche qui permet au programme de
-     filtrer la carte. Le seul commentaire après cet en-tête est
-     la ligne juste avant le const.
-   - Ordre : les fiches ne sont pas triées par ordre alphabétique
-     (Coruscant est la première) ; l'ordre des étiquettes, lui, est
-     toujours le même dans chaque fiche.
-*/
+   C'est le « classeur » des 53 planètes : infos courtes (position,
+   région, archives liées). Il n'affiche rien tout seul : carte.js
+   dessine la carte, planete.js fait le haut de la page d'une planète.
+   Les longs textes sont dans planetes-details.js ; ici on déplace
+   une planète ou on corrige sa description courte.
+   Une fiche { } par planète, sur une ligne, dans la liste [ ] planetesGalaxie.
+   Étiquettes sans guillemets ici (nom: "Coruscant") : même chose qu'avec.
+   - nom : nom affiché, identifiant ; doit correspondre à planetes-details.js.
+   - grille : case de la grille galactique, ex. "L-9" ; décide de la position.
+   - region : grande région (Noyau, Bordure Extérieure...) ; filtre de la carte.
+   - archives : liste [ ] d'identifiants, ex. ["episode-3"] ; liens et filtre époque.
+   - description : phrase courte, affichée au clic et en haut de la page planète.
+   - decalage (optionnel, 9 planètes) : [x, y] en pixels pour écarter les proches.
+   - horsCarte (optionnel, Peridea) : true = planète hors galaxie, encadré à part.
+   Vocabulaire : const = boîte qu'on ne remplace pas, on lit son contenu ;
+   [ ] = liste ; { } = fiche à étiquettes ("nom" : valeur, étiquette à gauche) ;
+   "texte" = chaîne à afficher, pas un ordre ; virgules = séparateurs.
+   Pages qui l'utilisent : html/carte.html et html/planete.html.
+   Pas de sections par région : c'est le champ region qui filtre.
+   Fiches non triées par ordre alphabétique (Coruscant en premier) ;
+   l'ordre des étiquettes, lui, est toujours le même dans chaque fiche.
+   5 champs toujours présents, le 6e seulement quand c'est utile.
+   ============================================================ */
 
 // Les 53 planètes de la carte : grille officielle, région, archives liées.
 const planetesGalaxie = [

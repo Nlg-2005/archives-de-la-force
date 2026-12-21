@@ -1,77 +1,28 @@
-/*
-   ============================================================
+/* ============================================================
    PERSONNAGES-DATA.JS — les données de la page Personnages
-   ============================================================
-
-   À quoi sert ce fichier ?
-   C'est le « classeur » des personnages du site : il contient les
-   248 fiches personnages, et rien d'autre. Il n'affiche rien tout
-   seul. C'est le fichier personnages.js qui le lit pour fabriquer
-   la grille de cartes, les boutons de filtre par affiliation, la
-   recherche, et la fiche complète quand on clique sur une carte.
-   Pour corriger un texte ou ajouter un personnage, c'est donc ici
-   qu'on modifie ; pour changer l'affichage, c'est personnages.js.
-
-   Le vocabulaire de base, valable pour tout le fichier :
-   - const : crée une « boîte » avec un nom (ici personnagesGalaxie) et y range
-     une valeur. « const » veut dire que la boîte elle-même ne sera
-     jamais remplacée par une autre : le programme lit son contenu,
-     il ne le remplace pas.
-   - [ ] (crochets) : un tableau, c'est-à-dire une liste. Ici, la
-     liste contient une fiche par personnage.
-   - { } (accolades) : un objet, c'est-à-dire une fiche. Une fiche
-     contient des informations rangées sous des étiquettes, par
-     exemple "nom" : "Luke Skywalker". À gauche des deux-points,
-     l'étiquette ; à droite, la valeur rangée sous cette étiquette.
-   - "texte entre guillemets" : une chaîne de texte. Tout ce qui est
-     entre guillemets est du texte à afficher, pas des ordres pour
-     l'ordinateur. Les virgules séparent les éléments de la liste
-     et les étiquettes d'une fiche.
-
-   Comment une fiche est structurée ?
-   Chaque personnage est une fiche { } avec toujours les 7 mêmes
-   étiquettes. Leur ordre dans le fichier (par ordre alphabétique)
-   n'a aucune importance pour le programme : il retrouve chaque
-   information grâce à son étiquette, comme dans un classeur.
-
-   Rôle de chaque étiquette (chaque valeur est du texte) :
-   - "nom" : le nom du personnage, affiché en gros titre de la
-     fiche et sur sa carte. Il sert aussi d'identifiant : quand on
-     clique une carte, le programme cherche la fiche qui porte
-     exactement ce nom. Deux fiches ne doivent donc pas avoir le
-     même nom.
-   - "titre" : la courte phrase sous le nom, par exemple
-     « Chevalier Jedi, héros de la Rébellion ». Affichée sur la
-     carte et en haut de la fiche ; la recherche la lit aussi.
-   - "affiliation" : le camp du personnage (Jedi, Rébellion,
-     Empire, Sith, Mandaloriens...). Elle sert aux boutons de
-     filtre de la page et décide de la couleur de la carte.
-   - "citation" : une phrase célèbre du personnage, affichée en
-     citation en haut de la fiche. Si la valeur est "" (des
-     guillemets vides), le personnage n'a pas de citation et rien
-     ne s'affiche à cet endroit.
-   - "presentation" : le paragraphe « Présentation » de la fiche :
-     qui est le personnage, à quoi il ressemble, d'où il vient.
-   - "histoire" : le paragraphe « Histoire » : ce qu'il vit dans
-     la saga, ses grandes actions et son destin.
-   - "arme" : le paragraphe « Arme et style » : son arme
-     principale et sa façon de combattre ou de s'habiller.
-   Précisions pour bien relire le fichier :
-   - Page qui l'utilise : html/personnages.html charge ce fichier,
-     puis js/personnages.js lit personnagesGalaxie.
-   - Séparateurs de catégories : il n'y en a aucun dans le fichier.
-     Les fiches ne sont pas rangées en sections par affiliation :
-     c'est le champ "affiliation" de chaque fiche qui permet au
-     programme de filtrer. Le seul commentaire après cet en-tête
-     est la ligne juste avant le const.
-   - Ordre : les fiches ne sont pas triées par ordre alphabétique
-     (Luke Skywalker est le premier) et l'ordre des 7 étiquettes
-     peut varier d'une fiche à l'autre. Ça ne change rien : le
-     programme retrouve chaque information par son étiquette.
-   - Valeurs vides : "citation" vaut "" (texte vide) sur 25 fiches ;
-     dans ce cas, aucune citation ne s'affiche. Les 6 autres
-     étiquettes sont toujours remplies, sur les 248 fiches.
-*/
+   C'est le « classeur » des 248 fiches personnages, rien d'autre :
+   il n'affiche rien tout seul, personnages.js le lit pour fabriquer
+   la grille, les filtres, la recherche et la fiche au clic.
+   Ici on corrige un texte ou on ajoute un personnage ;
+   pour changer l'affichage, c'est personnages.js.
+   Une fiche { } par personnage dans la liste [ ] personnagesGalaxie,
+   toujours les 7 mêmes champs (texte), ordre sans importance :
+   - "nom" : nom affiché en titre et sur la carte, identifiant unique.
+   - "titre" : courte phrase sous le nom ; la recherche la lit aussi.
+   - "affiliation" : camp (Jedi, Empire...) ; filtre et couleur de la carte.
+   - "citation" : phrase célèbre en haut de fiche ; "" = aucune (25 fiches).
+   - "presentation" : paragraphe « Présentation » (qui il est, d'où il vient).
+   - "histoire" : paragraphe « Histoire » (ses actions, son destin).
+   - "arme" : paragraphe « Arme et style » (arme, façon de combattre).
+   Vocabulaire : const = boîte qu'on ne remplace pas, on lit son contenu ;
+   [ ] = liste ; { } = fiche à étiquettes ("nom" : valeur, étiquette à gauche) ;
+   "texte" = chaîne à afficher, pas un ordre ; virgules = séparateurs.
+   Page qui l'utilise : html/personnages.html, via js/personnages.js.
+   Pas de sections par affiliation : c'est le champ "affiliation" qui filtre.
+   Fiches non triées par ordre alphabétique (Luke Skywalker en premier),
+   et l'ordre des champs peut varier d'une fiche à l'autre.
+   Les 6 autres champs sont toujours remplis, sur les 248 fiches.
+   ============================================================ */
 
 // Les personnages de la galaxie.
 const personnagesGalaxie = [

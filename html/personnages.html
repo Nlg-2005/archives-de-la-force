@@ -1,23 +1,13 @@
 <!DOCTYPE html>
-<!-- ============================================================ -->
-<!-- PAGE PERSONNAGES : la galerie des 248 personnages de la galaxie. -->
-<!-- On peut chercher un nom, filtrer par affiliation (Jedi, Sith, clones...), -->
-<!-- puis cliquer une carte pour ouvrir sa fiche complète. -->
-<!-- Ces lignes de commentaires sont invisibles pour le visiteur : -->
-<!-- ils servent uniquement à expliquer le code quand on le lit. -->
-<!-- La première ligne <!DOCTYPE html> dit au navigateur : « cette page est en HTML moderne ». -->
-<!-- ============================================================ -->
-<!-- <html> est la racine de la page : tout le reste est dedans. lang="fr" dit au navigateur et aux lecteurs d'écran que la page est en français. -->
+<!-- PAGE PERSONNAGES : galerie des 248 personnages de la galaxie. -->
+<!-- Recherche par nom, filtre par affiliation, clic sur une carte pour sa fiche. -->
+<!-- Commentaires invisibles pour le visiteur : ils expliquent le code à la lecture. -->
+<!-- html lang="fr" : racine de la page, en français. -->
 <html lang="fr">
-<!-- La balise <head> contient les réglages invisibles de la page (rien ne s'affiche à l'écran). -->
-<!-- <meta> = un réglage : charset UTF-8 pour les accents, viewport pour bien afficher sur téléphone, -->
-<!-- description pour les moteurs de recherche, theme-color pour la couleur de la barre du navigateur. -->
-<!-- <title> = le titre écrit dans l'onglet du navigateur. <link> relie un fichier extérieur : -->
-<!-- l'icône de l'onglet, les polices Google Fonts et surtout le CSS (rel="stylesheet"), qui donne -->
-<!-- les couleurs et la mise en page. href="..." indique l'adresse du fichier relié (../ = dossier parent). -->
-<!-- rel="preconnect" prépare à l'avance la connexion aux serveurs de polices Google pour charger plus vite ; -->
-<!-- crossorigin autorise ce chargement depuis un autre site. Le ?v=28 à la fin de style.css est un numéro de version : -->
-<!-- quand il change, le navigateur recharge le CSS au lieu de garder l'ancien en mémoire (cache). -->
+<!-- head : réglages invisibles de la page (rien ne s'affiche). -->
+<!-- meta : accents (UTF-8), affichage téléphone, description, couleur du navigateur. -->
+<!-- title : titre de l'onglet. link : icône, polices Google, CSS ; href = adresse (../ = dossier parent). -->
+<!-- preconnect prépare les polices Google ; ?v=28 force le navigateur à recharger le CSS. -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -30,18 +20,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css?v=28">
 </head>
-<!-- <body> = tout ce qui s'affiche vraiment dans la fenêtre du navigateur. -->
-<!-- class="..." est une étiquette de style réutilisable : le CSS s'en sert pour habiller -->
-<!-- tous les éléments qui portent la même étiquette (ex. class="barre-haut" pour l'en-tête). -->
+<!-- body : tout ce qui s'affiche dans la fenêtre du navigateur. -->
+<!-- class = étiquette de style pour le CSS ; id = nom unique retrouvé par le JavaScript. -->
 <body>
-    <!-- En-tête visible en haut de la page : <header> regroupe le nom du site et le menu. -->
-    <!-- <nav> = la zone de navigation ; chaque <a href="page.html"> est un lien cliquable vers une autre page. -->
-    <!-- aria-label / aria-current sont des aides d'accessibilité : elles décrivent le menu et la page -->
-    <!-- actuelle aux lecteurs d'écran des personnes malvoyantes (invisible à l'œil). -->
+    <!-- header : en-tête visible, avec le nom du site et le menu. -->
+    <!-- nav : liens vers les autres pages du site. -->
+    <!-- aria-label / aria-current : aides pour les lecteurs d'écran (invisibles à l'œil). -->
     <header class="barre-haut">
         <a class="marque" href="index.html">Archives de la Force</a>
-        <!-- Menu principal : <nav> regroupe les liens <a> vers les autres pages du site ; le lien du nom du site juste au-dessus ramène à l'accueil. -->
-        <!-- class="menu" est l'étiquette de style du menu ; aria-label le nomme pour les lecteurs d'écran. -->
         <nav class="menu" aria-label="Navigation principale">
             <a href="index.html">Accueil</a>
             <a href="personnages.html" aria-current="page">Personnages</a>
@@ -53,56 +39,44 @@
             <a href="jeux.html">Jeu</a>
         </nav>
     </header>
-    <!-- <main> = le contenu principal : titre, accroche, barre de recherche, filtres, fiche et grille. -->
+    <!-- main : contenu principal (titre, recherche, filtres, fiche, grille). -->
     <main class="conteneur page-personnages">
-        <!-- <h1> est le grand titre de la page (un seul par page) ; le <p> juste en dessous est la phrase d'accroche qui dit combien d'éléments il y a et comment chercher, filtrer et cliquer. -->
+        <!-- Grand titre de la page, puis phrase d'accroche. -->
         <h1 class="titre-planete">Les personnages de la galaxie</h1>
         <p class="accroche-planete">248 héros, Sith, clones, droïdes et soldats. Cherche un nom, filtre par affiliation, clique une carte pour sa fiche complète.</p>
-        <!-- Barre d'outils : <input type="search"> est le champ où l'on tape le nom cherché. -->
-        <!-- id="recherche-personnage" est son nom unique, pour que le JavaScript lise la saisie. -->
-        <!-- Le compteur affiche combien de personnages correspondent ; aria-live="polite" fait -->
-        <!-- annoncer ce nombre aux lecteurs d'écran (aide d'accessibilité) quand il change. -->
+        <!-- Barre d'outils : champ de recherche par nom. -->
+        <!-- Compteur de résultats, annoncé aux lecteurs d'écran quand il change. -->
         <div class="barre-outils">
-            <!-- Zone de recherche : <label> est l'étiquette du champ, reliée par for="..." à l'id du champ ; class="sr-only" la cache à l'œil -->
-            <!-- mais la garde pour les lecteurs d'écran. <input type="search"> est le champ où l'on tape ; placeholder="..." est le texte d'exemple -->
-            <!-- affiché en gris dans le champ vide ; autocomplete="off" empêche le navigateur de proposer d'anciennes saisies. Ici on cherche un personnage par son nom. -->
+            <!-- label = étiquette du champ (cachée à l'œil) ; placeholder = exemple en gris dans le champ vide. -->
             <div class="zone-recherche">
                 <label class="sr-only" for="recherche-personnage">Rechercher un personnage</label>
                 <input type="search" id="recherche-personnage" class="champ-recherche" placeholder="Rechercher un personnage (ex. Vador, Rex, droïdeka…)" autocomplete="off">
             </div>
             <span id="compteur-personnages" class="compteur" aria-live="polite">Chargement…</span>
         </div>
-        <!-- Boutons de filtre par affiliation : boîte vide en HTML, le JavaScript y crée un <button> -->
-        <!-- (bouton cliquable) par affiliation. role="group" et aria-label la décrivent pour l'accessibilité. -->
+        <!-- Boutons de filtre par affiliation : boîte vide, boutons créés par le JavaScript. -->
         <div id="filtres-affiliation" class="boutons-factions" role="group" aria-label="Filtrer par affiliation"></div>
-        <!-- <article> = un bloc de contenu autonome : ici la fiche complète du personnage cliqué, -->
-        <!-- vide au départ et remplie par le JavaScript. Juste en dessous, la grille des cartes : -->
-        <!-- un <div> vide que le JavaScript remplit avec une carte par personnage. -->
+        <!-- article : fiche complète de l'élément cliqué, vide au départ, remplie par le JavaScript. -->
         <article id="fiche-personnage"></article>
-        <!-- Grille des cartes : boîte <div> vide en HTML, le JavaScript y dépose une carte par personnage (image, nom, catégorie) ; cliquer une carte remplit la fiche <article> juste au-dessus. -->
+        <!-- Grille des cartes : boîte vide, le JavaScript y dépose une carte par personnage. -->
         <div id="grille-personnages" class="grille-personnages"></div>
-        <!-- <noscript> ne s'affiche que si JavaScript est désactivé dans le navigateur : message d'avertissement, car sans JavaScript cette zone reste vide. -->
+        <!-- noscript : message affiché seulement si JavaScript est désactivé. -->
         <noscript><p>Active JavaScript pour explorer les personnages.</p></noscript>
     </main>
-    <!-- Pied de page : <footer> affiche les codes Jedi et Sith et la mention « projet de fan ». -->
+    <!-- footer : pied de page, codes Jedi et Sith, mention « projet de fan ». -->
     <footer class="pied">
-        <!-- Boîte des deux codes, Jedi et Sith : <strong> met le mot en gras et en importance ; chaque <p> est un paragraphe. -->
         <div class="pied-codes">
             <p class="code-jedi"><strong>Jedi :</strong> « Il n'y a pas d'émotion, il y a la paix. »</p>
             <p class="code-sith"><strong>Sith :</strong> « La paix est un mensonge, il n'y a que la passion. »</p>
         </div>
         <p>Projet de fan, non affilié à Lucasfilm, Disney ou Star Wars.</p>
     </footer>
-    <!-- <script src="..."> charge un fichier JavaScript : src indique son adresse, comme href pour un lien. -->
-    <!-- Le JavaScript rend la page vivante (remplir les zones vides, réagir aux clics et aux recherches). -->
-    <!-- L'ordre compte : les fichiers de données d'abord, puis le fichier qui les utilise, puis menu.js (menu téléphone). -->
-    <!-- archives-sw.js : les données des 21 archives, plus la logique de l'accueil (recherche, filtres, tri, cartes) et des fiches. -->
+    <!-- script src charge un fichier JavaScript ; ordre : données, logique, puis menu.js. -->
+    <!-- archives-sw.js : données des archives. personnages-data.js : classeur des 248 personnages. -->
     <script src="../js/archives-sw.js"></script>
-    <!-- personnages-data.js : le classeur des 248 personnages ; il n'affiche rien tout seul, personnages.js le lit. -->
     <script src="../js/personnages-data.js"></script>
-    <!-- personnages.js : recherche, filtres par affiliation, grille de cartes et fiche complète du personnage cliqué. -->
+    <!-- personnages.js : recherche, filtres, grille et fiche. menu.js : menu téléphone et retour en haut. -->
     <script src="../js/personnages.js"></script>
-    <!-- menu.js : le menu téléphone (bouton trois barres créé en petit écran) et la flèche retour en haut. ?v=7 force le navigateur à prendre la dernière version. -->
     <script src="../js/menu.js?v=7"></script>
 </body>
 </html>

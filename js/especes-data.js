@@ -1,88 +1,28 @@
-/*
-   ============================================================
+/* ============================================================
    ESPECES-DATA.JS — les données de la page Espèces et créatures
-   ============================================================
-
-   À quoi sert ce fichier ?
-   C'est le « classeur » des espèces et créatures du site : il
-   contient les 240 fiches (Humains, Wookiees, rancors...). Il
-   n'affiche rien tout seul. C'est le fichier especes.js qui le
-   lit pour fabriquer la grille de cartes, les boutons de filtre
-   par catégorie, la recherche, et la fiche complète quand on
-   clique sur une carte. Pour corriger un texte ou ajouter une
-   espèce, c'est ici qu'on modifie ; pour changer l'affichage,
-   c'est especes.js.
-
-   Le vocabulaire de base, valable pour tout le fichier :
-   - const : crée une « boîte » avec un nom (ici especesGalaxie) et y range
-     une valeur. « const » veut dire que la boîte elle-même ne sera
-     jamais remplacée par une autre : le programme lit son contenu,
-     il ne le remplace pas.
-   - [ ] (crochets) : un tableau, c'est-à-dire une liste. Ici, la
-     liste contient une fiche par espèce ou créature.
-   - { } (accolades) : un objet, c'est-à-dire une fiche. Une fiche
-     contient des informations rangées sous des étiquettes, par
-     exemple "nom" : "Luke Skywalker". À gauche des deux-points,
-     l'étiquette ; à droite, la valeur rangée sous cette étiquette.
-   - "texte entre guillemets" : une chaîne de texte. Tout ce qui est
-     entre guillemets est du texte à afficher, pas des ordres pour
-     l'ordinateur. Les virgules séparent les éléments de la liste
-     et les étiquettes d'une fiche.
-
-   Comment une fiche est structurée ?
-   Chaque espèce ou créature est une fiche { } avec toujours les
-   7 mêmes étiquettes. Leur ordre dans le fichier (par ordre
-   alphabétique) n'a aucune importance pour le programme : il
-   retrouve chaque information grâce à son étiquette, comme dans
-   un classeur.
-
-   Rôle de chaque étiquette (chaque valeur est du texte) :
-   - "nom" : le nom de l'espèce ou de la créature, affiché en gros
-     titre de la fiche et sur sa carte. Il sert aussi
-     d'identifiant : quand on clique une carte, le programme
-     cherche la fiche qui porte exactement ce nom. Deux fiches ne
-     doivent donc pas avoir le même nom.
-   - "categorie" : "Espèce" pour un peuple (Wookiees, Twi'leks...)
-     ou "Créature" pour un animal (rancor, tauntaun...). Elle sert
-     aux boutons de filtre de la page et décide de la couleur de
-     la carte.
-   - "affiliation" : le camp auquel l'espèce est le plus liée
-     (Rébellion, Empire, Indépendants...). Affichée à côté de la
-     catégorie, sur la carte et en haut de la fiche ; la recherche
-     la lit aussi.
-   - "citation" : une phrase ou un cri emblématique, affichée en
-     citation en haut de la fiche. Si la valeur est "" (des
-     guillemets vides), il n'y a pas de citation et rien ne
-     s'affiche à cet endroit.
-   - "presentation" : le paragraphe « Présentation » de la fiche :
-     planète d'origine, apparence, taille, culture.
-   - "histoire" : le paragraphe « Histoire » : le passé de
-     l'espèce et son rôle dans les événements de la saga.
-   - "arme" : attention, malgré son nom, ce n'est pas une arme
-     ici. C'est le paragraphe « Planète, traits et capacités » :
-     d'où vient l'espèce et ce qui la rend spéciale (force,
-     longévité, sensibilité à la Force...). Ce résumé est aussi
-     affiché en petit sur la carte, sous le nom.
-   Précisions pour bien relire le fichier :
-   - Page qui l'utilise : html/especes.html charge ce fichier,
-     puis js/especes.js lit especesGalaxie.
-   - Séparateurs de catégories : il n'y en a aucun dans le fichier.
-     Les fiches ne sont pas rangées en sections Espèce / Créature :
-     c'est le champ "categorie" de chaque fiche qui permet au
-     programme de filtrer. Le seul commentaire après cet en-tête
-     est la ligne juste avant le const.
-   - Ordre : les fiches ne sont pas triées par ordre alphabétique
-     (Humains est la première) et l'ordre des 7 étiquettes peut
-     varier d'une fiche à l'autre. Ça ne change rien : le programme
-     retrouve chaque information par son étiquette.
-   - Valeurs vides : "citation" vaut "" (texte vide) sur 152 fiches ;
-     dans ce cas, aucune citation ne s'affiche. Les 6 autres
-     étiquettes sont toujours remplies, sur les 240 fiches.
-   - Petit piège de lecture : dans l'exemple du vocabulaire plus
-     haut, "nom" : "Luke Skywalker" illustre seulement la forme
-     étiquette : valeur ; ici, "nom" contient un nom d'espèce ou
-     de créature.
-*/
+   C'est le « classeur » des 240 fiches (Humains, Wookiees, rancors...) :
+   il n'affiche rien tout seul, especes.js le lit pour la grille,
+   les filtres, la recherche et la fiche au clic.
+   Ici on corrige un texte ou on ajoute une espèce ;
+   pour changer l'affichage, c'est especes.js.
+   Une fiche { } par espèce/créature dans la liste [ ] especesGalaxie,
+   toujours les 7 mêmes champs (texte), ordre sans importance :
+   - "nom" : nom affiché en titre et sur la carte, identifiant unique.
+   - "categorie" : "Espèce" (peuple) ou "Créature" (animal) ; filtre et couleur.
+   - "affiliation" : camp le plus lié ; affiché et lu par la recherche.
+   - "citation" : phrase ou cri emblématique ; "" = aucune (152 fiches).
+   - "presentation" : paragraphe « Présentation » (origine, apparence, culture).
+   - "histoire" : paragraphe « Histoire » (passé, rôle dans la saga).
+   - "arme" : malgré son nom, « Planète, traits et capacités » ; résumé sur la carte.
+   Vocabulaire : const = boîte qu'on ne remplace pas, on lit son contenu ;
+   [ ] = liste ; { } = fiche à étiquettes ("nom" : valeur, étiquette à gauche) ;
+   "texte" = chaîne à afficher, pas un ordre ; virgules = séparateurs.
+   Page qui l'utilise : html/especes.html, via js/especes.js.
+   Pas de sections par catégorie : c'est le champ "categorie" qui filtre.
+   Fiches non triées par ordre alphabétique (Humains en premier),
+   et l'ordre des champs peut varier d'une fiche à l'autre.
+   Les 6 autres champs sont toujours remplis, sur les 240 fiches.
+   ============================================================ */
 
 // Les espèces et créatures de la galaxie.
 const especesGalaxie = [

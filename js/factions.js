@@ -1,16 +1,10 @@
-/* ============================================================
-   * FACTIONS.JS — La page Factions.
-   * Boutons de factions en haut, fiche de la faction choisie (image,
-   * présentation, histoire, organisation), puis ses soldats un par un.
-   ============================================================ */
-// Page Factions : boutons de factions, puis boutons de soldats.
-// const = une boîte dont on ne remplace pas le contenu :
-// ici les deux zones de la page, les boutons et la fiche à remplir.
-// getElementById retrouve un élément par son identifiant unique.
+// FACTIONS.JS — Page Factions : boutons, fiche de la faction choisie, puis ses soldats.
+// Mots-clés : const/let = boîte fixe/changeante · function = recette · querySelectorAll = retrouve tous · addEventListener = écoute un événement.
+// Zones de la page : les boutons de factions et la fiche à remplir.
 const boutonsFactions = document.getElementById("boutons-factions");
 const zoneFaction = document.getElementById("presentation-faction");
 
-// L'effet visuel (particules, neige, braises...) associe à chaque faction.
+// Effet visuel (particules, neige, braises…) associé à chaque faction.
 const effetsFactions = {
     "Ordre Jedi": "effet-lumiere",
     "Sith": "effet-braises",
@@ -28,9 +22,9 @@ const effetsFactions = {
     "Soleil Noir": "effet-or",
     "Guilde des chasseurs de primes": "effet-hologramme"
 };
-// Les factions d'intérieur : pas de traînée lumineuse sur leur image.
+// Factions d'intérieur : pas de traînée lumineuse sur leur image.
 const factionsInterieur = ["Cartel des Hutts", "Syndicat Pyke", "Crimson Dawn (Aube écarlate)", "Soleil Noir", "Guilde des chasseurs de primes"];
-// La couleur principale associée à chaque faction.
+// Couleur principale associée à chaque faction.
 const couleursFactions = {
     "Ordre Jedi": "#38bdf8",
     "Sith": "#ff2a1f",
@@ -49,7 +43,7 @@ const couleursFactions = {
     "Guilde des chasseurs de primes": "#b45309"
 };
 
-// L'illustration associée à chaque faction (venues du fichier d'images).
+// Illustration associée à chaque faction.
 const imagesFactions = {
     "Ordre Jedi": illustrationsFactions.jedi,
     "Sith": illustrationsFactions.sith,
@@ -69,47 +63,33 @@ const imagesFactions = {
 };
 
 
-// function = une recette réutilisable. Celle-ci traduit le "côté" d'une
-// faction (lumineux, obscur, crime...) en étiquette de style.
+// Traduit le « côté » d'une faction en étiquette de style.
 function classeCote(cote) {
-    // On met le texte en minuscules pour comparer facilement ;
-    // si le côté est vide, on part d'un texte vide.
+    // Texte en minuscules pour comparer facilement (vide si absent).
     const texte = (cote || "").toLowerCase();
-    // if = si : si le texte contient "lumineux", return renvoie
-    // le résultat "faction-lumineuse" et la recette s'arrête là.
-    // Même principe pour obscur et crime ; sinon, faction neutre.
+    // Selon le mot trouvé : lumineux, obscur, crime, sinon neutre.
     if (texte.includes("lumineux")) return "faction-lumineuse";
     if (texte.includes("obscur")) return "faction-obscure";
     if (texte.includes("crime")) return "faction-crime";
     return "faction-neutre";
 }
 
-// Recette principale : affiche la fiche complète d'une faction donnée.
-// Appelée au depart (première faction) et à chaque clic de bouton.
+// Affiche la fiche complète d'une faction donnée.
 function afficherFaction(faction) {
-    // querySelectorAll = retrouve TOUS les éléments HTML qui correspondent
-    // (ici tous les boutons de faction). forEach = pour chaque élément,
-    // on fait la même chose. La flèche => est une fonction courte.
+    // Marque comme actif seulement le bouton de la faction affichée.
     document.querySelectorAll(".bouton-faction").forEach((bouton) => {
-        // On marque comme actif seulement le bouton de la faction affichee.
-        // classList = les étiquettes de style : toggle ajoute l'étiquette
-        // "bouton-actif" si la condition est vraie, sinon l'enlève.
         bouton.setAttribute("aria-pressed", bouton.dataset.nom === faction.nom ? "true" : "false");
         bouton.classList.toggle("bouton-actif", bouton.dataset.nom === faction.nom);
     });
-    // map = transforme chaque élément : ici chaque soldat de la faction
-    // devient un bouton. Les ${...} sont des trous remplis par les
-    // valeurs (numéro du soldat, son nom). join colle les boutons.
+    // Transforme chaque soldat en bouton cliquable.
     const soldats = faction.soldats.map((soldat, index) =>
         `<button type="button" class="bouton-soldat" data-index="${index}" aria-pressed="false">${soldat.nom}</button>`
     ).join("");
-    // On donne à la zone la classe et les couleurs de cette faction.
+    // Donne à la zone la classe et les couleurs de cette faction.
     zoneFaction.className = classeCote(faction.cote);
     zoneFaction.style.setProperty("--couleur-faction", couleursFactions[faction.nom] || "#e10600");
     zoneFaction.style.setProperty("--couleur-trainee", faction.nom === "Empire galactique" ? "#bfe3ff" : (couleursFactions[faction.nom] || "#ffffff"));
-    // innerHTML = remplit le HTML d'un élément : ici toute la fiche,
-    // image avec son effet, présentation, histoire, organisation,
-    // boutons des soldats et boutons faction précédente / suivante.
+    // Remplit la fiche : image, présentation, histoire, organisation, soldats, navigation.
     zoneFaction.innerHTML = `
         <p class="etiquette-planete">${faction.cote}</p>
         <h2 class="titre-faction">${faction.nom}</h2>
@@ -130,69 +110,58 @@ function afficherFaction(faction) {
             <button type="button" class="bouton-faction" id="faction-precedente">← Faction précédente</button>
             <button type="button" class="bouton-faction" id="faction-suivante">Faction suivante →</button>
         </div>`;
-    // La petite zone où s'affichera le détail du soldat choisi.
+    // Petite zone où s'affichera le détail du soldat choisi.
     const detail = document.getElementById("detail-soldat");
-    // Recette courte (flèche =>) qui affiche un soldat, à partir de
-    // son numéro dans la liste des soldats de la faction.
+    // Affiche un soldat à partir de son numéro dans la liste.
     const afficherSoldat = (index) => {
-        // Le soldat demandé, pris dans la liste à son numéro (index).
+        // Le soldat demandé, pris à son numéro (index).
         const soldat = faction.soldats[index];
-        // Pour chaque bouton de soldat : on marque actif seulement
-        // celui du soldat affiché (aria-pressed + étiquette de style).
+        // Marque comme actif seulement le bouton du soldat affiché.
         document.querySelectorAll(".bouton-soldat").forEach((bouton) => {
             const actif = Number(bouton.dataset.index) === index;
             bouton.setAttribute("aria-pressed", actif ? "true" : "false");
             bouton.classList.toggle("bouton-actif", actif);
         });
-        // On remplit le détail : nom et description du soldat.
+        // Remplit le détail : nom et description du soldat.
         detail.innerHTML = `<h3>${soldat.nom}</h3><p>${soldat.description}</p>`;
     };
-    // On branche les clics des boutons de soldats (pour chaque bouton).
+    // Branche les clics des boutons de soldats.
     document.querySelectorAll(".bouton-soldat").forEach((bouton) => {
-        // addEventListener = écoute un clic : au clic, on affiche le
-        // soldat dont le numéro est rangé dans le bouton (dataset.index).
         bouton.addEventListener("click", () => afficherSoldat(Number(bouton.dataset.index)));
     });
-    // let = une boîte qu'on peut changer : le numéro du soldat affiché
-    // changera à chaque clic précédent / suivant. Au depart, le premier (0).
+    // Numéro du soldat affiché : changera aux clics précédent/suivant.
     let soldatActuel = 0;
-    // Recette courte qui passe à un soldat en bouclant : après le dernier,
-    // on revient au premier (le % fait ce bouclage), et inversement.
+    // Passe à un soldat en bouclant (% : après le dernier, le premier).
     const montrerSoldat = (index) => {
         soldatActuel = (index + faction.soldats.length) % faction.soldats.length;
         afficherSoldat(soldatActuel);
     };
-    // On branche les boutons soldat précédent / suivant.
+    // Branche les boutons soldat précédent / suivant.
     document.getElementById("soldat-precedent").addEventListener("click", () => montrerSoldat(soldatActuel - 1));
     document.getElementById("soldat-suivant").addEventListener("click", () => montrerSoldat(soldatActuel + 1));
-    // La position de cette faction dans la liste, pour naviguer
-    // vers la faction précédente / suivante en bouclant aussi.
+    // Position de cette faction dans la liste, pour naviguer entre factions.
     const indexFaction = factionsGalaxie.findIndex((f) => f.nom === faction.nom);
-    // Au clic : on affiche la faction voisine, puis on défile en
-    // douceur jusqu'en haut de la fiche.
+    // Au clic : faction précédente (en bouclant), puis défilement vers la fiche.
     document.getElementById("faction-precedente").addEventListener("click", () => {
         afficherFaction(factionsGalaxie[(indexFaction - 1 + factionsGalaxie.length) % factionsGalaxie.length]);
         zoneFaction.scrollIntoView({ behavior: "smooth", block: "start" });
     });
-    // Même principe pour la faction suivante, en bouclant après la dernière.
+    // Même principe pour la faction suivante.
     document.getElementById("faction-suivante").addEventListener("click", () => {
         afficherFaction(factionsGalaxie[(indexFaction + 1) % factionsGalaxie.length]);
         zoneFaction.scrollIntoView({ behavior: "smooth", block: "start" });
     });
-    // À l'ouverture de la fiche, on affiche le premier soldat.
+    // À l'ouverture de la fiche, affiche le premier soldat.
     afficherSoldat(0);
 }
 
-// On fabrique les boutons de toutes les factions (map : une faction
-// devient un bouton, avec sa classe de côté et sa couleur),
-// et on les met dans la zone prévue en haut de la page.
+// Fabrique les boutons de toutes les factions, en haut de la page.
 boutonsFactions.innerHTML = factionsGalaxie.map((faction) =>
     `<button type="button" class="bouton-faction ${classeCote(faction.cote)}" style="--couleur-faction:${couleursFactions[faction.nom] || "#e10600"}" data-nom="${faction.nom}" aria-pressed="false">${faction.nom}</button>`
 ).join("");
-// On branche les clics de ces boutons (pour chaque bouton).
+// Branche les clics de ces boutons.
 document.querySelectorAll(".bouton-faction").forEach((bouton) => {
-    // Au clic : on retrouve la faction dont le nom est rangé dans le
-    // bouton, et si elle existe, on affiche sa fiche et on y défile.
+    // Au clic : retrouve la faction du bouton et affiche sa fiche.
     bouton.addEventListener("click", () => {
         const faction = factionsGalaxie.find((f) => f.nom === bouton.dataset.nom);
         if (faction) {
@@ -201,5 +170,5 @@ document.querySelectorAll(".bouton-faction").forEach((bouton) => {
         }
     });
 });
-// Premier affichage : la première faction de la liste, dès l'ouverture.
+// Premier affichage : la première faction, dès l'ouverture.
 afficherFaction(factionsGalaxie[0]);

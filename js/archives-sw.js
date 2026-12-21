@@ -1,29 +1,16 @@
-// ==================================================
-// GUIDE DE LECTURE — archives-sw.js
-// 1) D'abord les données : archivesSW, la liste des 21 archives.
-// 2) Ensuite la logique : accueil (recherche/filtres/tri/cartes) et fiche.
-//
-// const crée une variable qu'on ne réassigne pas : la liste reste la même,
-// on lit/filtre ses archives sans jamais remplacer le tableau entier.
-// Chaque archive est un objet { champ: valeur, ... } avec ces champs :
-// - id : identifiant court utilisé dans l'adresse (fiche.html?id=kotor)
-// - num : numéro affiché ("01", "02"...) ; categorie : films/series/jeux (filtres)
-// - titre ; anneeSortie : année réelle de sortie (sert au tri par sortie)
-// - chronologieGalactique : place dans l'histoire Star Wars (affichée sur la carte)
-// - heros : camp des héros (souvent Jedi/Résistance...) affiché sur la carte
-// - factionEnnemie : antagonistes (souvent Sith/Empire...) affichés sur la carte
-//   Autrement dit, pas de champs "jedi"/"sith" séparés : ce sont ces deux champs qui
-//      portent les deux camps, et la carte d'accueil les montre face à face.
+// archives-sw.js — d'abord les données, ensuite la logique (accueil + fiche).
+// archivesSW : la liste des 21 archives (const = liste jamais remplacée).
+// Chaque archive est un objet { champ: valeur } ; champs principaux :
+// - id : identifiant court dans l'adresse (fiche.html?id=kotor)
+// - num : numéro affiché ; categorie : films/series/jeux (filtres)
+// - titre ; anneeSortie : année de sortie (tri) ; chronologieGalactique : place dans la saga
+// - heros / factionEnnemie : les deux camps, montrés face à face sur la carte
 // - relique : artefact/enjeu central ; citation : phrase mise en avant
-// - epoque : cadre + planètes clés, en texte libre (pas le filtre période)
-// - image : chemin d'image éventuel (vide pour les 21 archives)
-// - couleurPrincipale/Secondaire/Glow : couleurs d'accent de la carte/fiche
-// - contexte : paragraphes de contexte ; histoirePasse : récit complet
-// - enjeuxForceEtLore : paragraphes Force/lore (sections de la fiche)
-// - personnagesEtLieux : liste de { nom, role } -> petites cartes de la fiche
-// Les textes entre "..." sont des chaînes ; [ ... ] est une liste (paragraphes).
-// Pas de commentaire par fiche : elles suivent toutes ce même modèle.
-// ==================================================
+// - epoque : cadre + planètes clés, texte libre (pas le filtre période)
+// - image : chemin éventuel (vide pour les 21) ; couleurPrincipale/Secondaire/Glow : accents
+// - contexte / histoirePasse / enjeuxForceEtLore : paragraphes des sections de la fiche
+// - personnagesEtLieux : liste de { nom, role }, petites cartes de la fiche
+// Même modèle pour toutes les fiches, donc pas de commentaire par fiche.
 const archivesSW = [
     {
         id: "kotor",
@@ -1001,19 +988,13 @@ const archivesSW = [
 ];
 
 // ==================================================
-// LOGIQUE DU SITE
-// Les données des 21 archives sont au-dessus, inchangées.
-// Ici : recherche, filtres, tri, grille et page fiche.
+// LOGIQUE DU SITE : recherche, filtres, tri, grille, fiche
 // ==================================================
 
-// function crée un bloc réutilisable ; return renvoie son résultat.
-// Ici on reçoit un texte et on renvoie sa version sans accents/minuscules.
-// Enlève les accents et passe en minuscules :
-// "Épisode" devient "episode", donc la recherche trouve tout.
+// function = bloc réutilisable, return = renvoie son résultat.
+// Enlève les accents et passe en minuscules : « Épisode » devient « episode ».
 function nettoyerTexte(texte) {
-    // La chaîne des transformations, dans l'ordre : normalize sépare les
-    // accents des lettres, replace les efface, toLowerCase met en
-    // minuscules, trim enlève les espaces aux extrémités.
+    // normalize sépare les accents, replace les efface, toLowerCase, trim (espaces aux bouts).
     return texte
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
@@ -1021,38 +1002,31 @@ function nettoyerTexte(texte) {
         .trim();
 }
 
-// Petit dictionnaire : clé technique -> nom affiché (films devient Film).
-// On le lit avec nomsFormats[item.categorie] quand on fabrique une carte.
+// Dictionnaire clé technique -> nom affiché (films devient Film),
+// lu avec nomsFormats[item.categorie] quand on fabrique une carte.
 const nomsFormats = {
     films: "Film",
     series: "Série",
     jeux: "Jeu vidéo"
 };
 
-// map transforme chaque personnage en texte "nom rôle", join les colle.
-// => est une fonction fléchée (function en court) ; ${...} insère une valeur
-// dans un texte entre accents graves (template literal).
-// Tous les textes d'une archive, pour chercher partout :
-// titre, héros, époque, faction, relique, citation,
-// personnages et planètes clés.
+// Tous les textes d'une archive réunis, pour chercher partout dedans.
+// map transforme, join colle, => = fonction courte, ${...} insère une valeur.
 function texteRecherchable(item) {
     const personnages = item.personnagesEtLieux
         .map((p) => `${p.nom} ${p.role}`)
         .join(" ");
-    // On colle tous les textes cherchables de l'archive en un seul, puis
-    // on le nettoie comme la recherche pour pouvoir comparer les deux.
+    // On colle les textes cherchables en un seul, nettoyé comme la recherche.
     return nettoyerTexte(
         `${item.titre} ${item.heros} ${item.epoque} ${item.chronologieGalactique} ` +
         `${item.factionEnnemie} ${item.relique} ${item.citation} ${item.anneeSortie} ${personnages}`
     );
 }
 
-// Math regroupe les calculs : Math.ceil arrondit au-dessus, Math.max
-// impose un minimum (au moins 1 minute), à raison de ~200 mots/minute.
-// Temps de lecture estimé de la fiche, à partir des textes.
+// Temps de lecture estimé : ~200 mots/minute, au moins 1 minute
+// (Math.ceil arrondit au-dessus, Math.max impose le minimum).
 function tempsLecture(item) {
-    // Tous les paragraphes des trois sections réunis (... = on verse les
-    // listes dans une seule), collés, découpés en mots, puis comptés.
+    // ... verse les paragraphes des trois sections dans une seule liste, puis on compte les mots.
     const mots = [...item.contexte, ...item.histoirePasse, ...item.enjeuxForceEtLore]
         .join(" ")
         .split(/\s+/)
@@ -1060,9 +1034,7 @@ function tempsLecture(item) {
     return Math.max(1, Math.ceil(mots / 200));
 }
 
-// Dictionnaire id -> période, pour le filtre époque de l'accueil,
-// réutilisé aussi par la carte galactique (carte.js).
-// L'époque de chaque archive, pour le filtre par période.
+// Dictionnaire id -> période, pour le filtre époque (réutilisé par carte.js).
 const epoquesArchives = {
     "kotor": "ancienne-republique",
     "the-acolyte": "haute-republique",
@@ -1087,7 +1059,7 @@ const epoquesArchives = {
     "episode-9": "premier-ordre"
 };
 
-// Dictionnaire période -> nom affiché en français sur cartes et fiche.
+// Dictionnaire période -> nom affiché en français.
 const nomsEpoques = {
     "ancienne-republique": "Ancienne République",
     "haute-republique": "Haute République",
@@ -1098,38 +1070,30 @@ const nomsEpoques = {
     "premier-ordre": "Premier Ordre & Résistance"
 };
 
-// let crée une variable modifiable : « choix » peut être retirage si
-// c'est la même archive que la précédente (if = « si », while = « tant que »).
-// Math.random() donne un nombre au hasard entre 0 et 1, converti en index.
-// Choisit une archive au hasard, sans retomber sur la précédente.
+// Choisit une archive au hasard, sans retomber sur la précédente
+// (Math.random = hasard entre 0 et 1, let = variable modifiable).
 function archiveAuHasard(pool) {
     const derniere = sessionStorage.getItem("derniere-archive-aleatoire");
     let choix = pool[Math.floor(Math.random() * pool.length)];
     if (pool.length > 1) {
-        // while = tant que : on retire au hasard tant qu'on retombe sur la
-        // même archive que la fois précédente.
+        // while = tant que : on retire tant qu'on retombe sur la même archive.
         while (choix.id === derniere) {
             choix = pool[Math.floor(Math.random() * pool.length)];
         }
     }
-    // On mémorise ce tirage pour éviter de retomber dessus la prochaine
-    // fois, puis return renvoie l'archive choisie à l'appelant.
+    // sessionStorage mémorise le dernier tirage pour l'éviter la fois suivante.
     sessionStorage.setItem("derniere-archive-aleatoire", choix.id);
     return choix;
 }
 
-// ==================================================
-// 1. PAGE D'ACCUEIL : grille, recherche, filtres, tri
-// ==================================================
-// document.getElementById cherche l'élément HTML avec cet id.
-// Si la grille n'existe pas (autre page), tout le bloc accueil est sauté (if).
+// ---- 1. Page d'accueil : grille, recherche, filtres, tri ----
+// getElementById cherche l'élément HTML avec cet id.
+// Bloc sauté si la grille n'existe pas dans la page (page fiche).
 const grille = document.getElementById("grille");
 
-// if = si : tout le bloc accueil ne tourne que si la grille existe
-// dans la page ; sur la page fiche, on saute directement plus bas.
+// if = si : le bloc accueil ne tourne que si la grille existe.
 if (grille) {
-    // On récupère les contrôles de l'accueil : recherche, tri, époque, compteur.
-    // querySelectorAll(".filtre") retrouve tous les boutons filtre d'un coup.
+    // Contrôles de l'accueil ; querySelectorAll(".filtre") = tous les boutons filtre.
     const champRecherche = document.getElementById("recherche");
     const boutonEffacer = document.getElementById("effacer-recherche");
     const champTri = document.getElementById("tri");
@@ -1138,10 +1102,8 @@ if (grille) {
     const boutonsFiltres = document.querySelectorAll(".filtre");
     const boutonAleatoire = document.getElementById("archive-aleatoire");
 
-    // let car filtre/tri/époque actifs changent quand l'utilisateur clique.
-    // Les if suivants corrigent une adresse invalide vers les valeurs par défaut.
-    // L'état de départ peut venir de l'adresse :
-    // index.html?q=anakin&filtre=films&tri=titre
+    // État de départ lu dans l'adresse, ex. index.html?q=anakin&filtre=films&tri=titre
+    // (let : filtre/tri/époque changent au clic ; adresse invalide corrigée).
     const parametres = new URLSearchParams(window.location.search);
     let filtreActif = parametres.get("filtre") || "tous";
     if (!["tous", "films", "series", "jeux"].includes(filtreActif)) filtreActif = "tous";
@@ -1149,17 +1111,12 @@ if (grille) {
     if (!["chronologie", "sortie-ancienne", "sortie-recente", "titre"].includes(triActif)) triActif = "chronologie";
     let epoqueActive = parametres.get("epoque") || "toutes";
     if (!["toutes", ...Object.keys(nomsEpoques)].includes(epoqueActive)) epoqueActive = "toutes";
-    // On applique l'état lu dans l'adresse aux champs visibles : recherche
-    // tapée, menu de tri et menu d'époque montrent les bons choix.
+    // On applique cet état aux champs visibles (recherche, tri, époque).
     champRecherche.value = parametres.get("q") || "";
     champTri.value = triActif;
     champEpoque.value = epoqueActive;
 
-    // forEach passe sur chaque option du menu ; filter garde les archives
-    // de cette époque, et .length compte combien il en reste.
-    // Le nombre d'archives dans chaque époque du menu.
-    // textContent = le texte simple affiché dans un élément : on ajoute
-    // ici le nombre d'archives à la fin du nom de chaque époque du menu.
+    // Nombre d'archives de chaque époque, ajouté dans le menu (textContent = texte affiché).
     champEpoque.querySelectorAll("option").forEach((option) => {
         const nombre = option.value === "toutes"
             ? archivesSW.length
@@ -1167,21 +1124,17 @@ if (grille) {
         option.textContent = `${option.textContent} (${nombre})`;
     });
 
-    // Liste actuellement affichée (copie de toutes les archives au départ).
-    // Le bouton "au hasard" piochera dedans, pas dans les archives masquées.
+    // Liste actuellement affichée : le bouton hasard pioche dedans, pas dans les masquées.
     let listeVisible = [...archivesSW];
 
-    // Compteurs du haut de page, recalculés depuis les vraies données.
-    // Les chiffres du hero, comptés depuis les vraies données.
-    // textContent écrit chaque chiffre dans la page ; filter compte les
-    // archives de chaque format (films, séries, jeux) pour les afficher.
+    // Compteurs du haut de page, recalculés depuis les vraies données
+    // (textContent écrit le chiffre ; filter compte par format).
     document.getElementById("chiffre-total").textContent = archivesSW.length;
     document.getElementById("chiffre-films").textContent = archivesSW.filter((a) => a.categorie === "films").length;
     document.getElementById("chiffre-series").textContent = archivesSW.filter((a) => a.categorie === "series").length;
     document.getElementById("chiffre-jeux").textContent = archivesSW.filter((a) => a.categorie === "jeux").length;
 
-    // Même idée sur chaque bouton filtre : Films (n), Séries (n)...
-    // Le nombre d'archives dans chaque bouton filtre.
+    // Nombre d'archives dans chaque bouton filtre : Films (n), Séries (n)...
     boutonsFiltres.forEach((btn) => {
         const format = btn.dataset.filtre;
         const nombre = format === "tous"
@@ -1190,9 +1143,9 @@ if (grille) {
         btn.textContent = `${btn.textContent} (${nombre})`;
     });
 
-    // sort trie la liste ; la fonction (a, b) dit qui passe avant qui.
-    // else if / else = « sinon si / sinon » : un seul tri est appliqué.
-    // On trie une copie [...liste] pour ne pas déranger l'ordre d'origine.
+    // Trie une copie de la liste (sort) sans déranger l'ordre d'origine ;
+    // « chronologie » = l'ordre du tableau, déjà l'ordre galactique.
+    // else if / else = sinon si / sinon : un seul tri est appliqué.
     function trierListe(liste) {
         const copie = [...liste];
         if (triActif === "sortie-ancienne") {
@@ -1202,39 +1155,30 @@ if (grille) {
         } else if (triActif === "titre") {
             copie.sort((a, b) => a.titre.localeCompare(b.titre, "fr"));
         }
-        // "chronologie" : l'ordre du tableau est déjà l'ordre galactique.
         return copie;
     }
 
-    // Réécrit l'adresse sans recharger la page (replaceState), pour
-    // qu'un lien copié rouvre la même recherche/filtres/tri.
-    // L'adresse suit la recherche, pour pouvoir la partager.
+    // L'adresse suit recherche/filtres/tri sans recharger (replaceState), pour la partager.
     function mettreAJourAdresse() {
         const params = new URLSearchParams();
         if (champRecherche.value.trim()) params.set("q", champRecherche.value.trim());
         if (filtreActif !== "tous") params.set("filtre", filtreActif);
-        // On n'écrit dans l'adresse que les choix différents des valeurs par
-        // défaut (tri, époque), pour garder une adresse courte et lisible.
+        // Seuls les choix différents des valeurs par défaut vont dans l'adresse.
         if (triActif !== "chronologie") params.set("tri", triActif);
         if (epoqueActive !== "toutes") params.set("epoque", epoqueActive);
-        // Adresse finale : les paramètres s'il y en a, sinon le chemin seul ;
-        // replaceState la remplace dans le navigateur sans recharger la page.
+        // Adresse finale remplacée sans recharger la page (replaceState).
         const adresse = params.toString() ? `?${params.toString()}` : window.location.pathname;
         window.history.replaceState(null, "", adresse);
     }
 
-    // Cœur de l'accueil : filter garde les archives qui passent recherche +
-    // format + époque, map transforme chacune en carte HTML, join les colle.
-    // addEventListener branche ici le bouton "Tout réafficher" si résultat vide.
+    // Cœur de l'accueil : filter garde les archives qui passent, map en fait des cartes, join colle.
+    // addEventListener branche le bouton « Tout réafficher » si résultat vide.
     function afficherGrille() {
-        // Recherche nettoyée pour comparer ; la croix d'effacement n'est
-        // visible que si le champ contient au moins une lettre.
+        // Recherche nettoyée pour comparer ; croix d'effacement visible si le champ a du texte.
         const recherche = nettoyerTexte(champRecherche.value);
         boutonEffacer.hidden = champRecherche.value.length === 0;
 
-        // filter garde une archive seulement si les trois conditions sont
-        // vraies : bon format, bonne époque et recherche retrouvée dedans.
-        // La liste gardée est ensuite triée selon le tri choisi.
+        // Une archive passe si format + époque + recherche correspondent ; puis on trie.
         listeVisible = trierListe(archivesSW.filter((item) => {
             const bonFormat = filtreActif === "tous" || item.categorie === filtreActif;
             const bonneEpoque = epoqueActive === "toutes" || epoquesArchives[item.id] === epoqueActive;
@@ -1246,17 +1190,14 @@ if (grille) {
         compteur.textContent = `${listeVisible.length} / ${archivesSW.length} archives affichées`;
         mettreAJourAdresse();
 
-        // if = si aucune archive ne passe les filtres : message vide avec un
-        // bouton pour tout réafficher. innerHTML = remplit le HTML à
-        // l'intérieur d'un élément, ici le message dans la grille.
+        // Aucun résultat : message vide avec bouton « Tout réafficher » (innerHTML remplit le HTML).
         if (listeVisible.length === 0) {
             grille.innerHTML = `
                 <div class="message-vide">
                     <p>Aucune archive ne correspond à cette recherche.</p>
                     <button type="button" id="reinitialiser" class="bouton-aleatoire">Tout réafficher</button>
                 </div>`;
-            // addEventListener = écoute un clic : ce bouton vide la recherche,
-            // remet époque et filtre à zéro, redessine et replace le curseur.
+            // Ce bouton vide la recherche, remet filtre/époque à zéro et redessine.
             document.getElementById("reinitialiser").addEventListener("click", () => {
                 champRecherche.value = "";
                 epoqueActive = "toutes";
@@ -1268,9 +1209,7 @@ if (grille) {
             return;
         }
 
-        // Cas normal : map transforme chaque archive visible en carte-lien
-        // vers sa fiche (numéro, format, titre, époque, héros, citation...),
-        // join colle toutes les cartes et innerHTML les met dans la grille.
+        // Cas normal : map fait une carte-lien par archive visible, innerHTML les met dans la grille.
         grille.innerHTML = listeVisible.map((item) => `
             <a class="carte-archive" href="fiche.html?id=${item.id}" style="--carte-accent: ${item.couleurPrincipale}">
                 <span class="carte-haut">
@@ -1295,8 +1234,7 @@ if (grille) {
         `).join("");
     }
 
-    // Marque le bouton filtre actif : classList.toggle ajoute/enlève la
-    // classe CSS actif (le style fait le reste), aria-pressed pour l'accessibilité.
+    // Marque le bouton filtre actif (classList.toggle ajoute/enlève la classe CSS).
     function choisirFiltre(format) {
         filtreActif = format;
         boutonsFiltres.forEach((btn) => {
@@ -1306,8 +1244,7 @@ if (grille) {
         });
     }
 
-    // Clic sur un filtre : on le marque actif puis on redessine la grille.
-    // Pour chaque bouton filtre, on branche son clic.
+    // Clic sur un filtre : il devient actif, grille redessinée.
     boutonsFiltres.forEach((btn) => {
         // Au clic : ce format devient le filtre actif, grille redessinée.
         btn.addEventListener("click", () => {
@@ -1316,10 +1253,10 @@ if (grille) {
         });
     });
 
-    // "input" = à chaque lettre tapée : la grille se met à jour en direct.
+    // "input" = à chaque lettre tapée : grille mise à jour en direct.
     champRecherche.addEventListener("input", afficherGrille);
 
-    // Croix d'effacement : vide la recherche, redessine, remet le curseur dedans.
+    // Croix d'effacement : vide la recherche et redessine.
     boutonEffacer.addEventListener("click", () => {
         champRecherche.value = "";
         afficherGrille();
@@ -1338,16 +1275,13 @@ if (grille) {
         afficherGrille();
     });
 
-    // Bouton hasard : pioche dans la liste visible (ou toutes si vide)
-    // et ouvre directement la fiche tirée.
+    // Bouton hasard : pioche dans la liste visible (ou toutes si vide) et ouvre la fiche.
     boutonAleatoire.addEventListener("click", () => {
         const pool = listeVisible.length > 0 ? listeVisible : archivesSW;
         window.location.href = `fiche.html?id=${archiveAuHasard(pool).id}`;
     });
 
-    // Raccourci clavier : "/" met le curseur dans la recherche,
-    // sauf si on est déjà en train d'écrire quelque part.
-    // La touche / place le curseur dans la recherche.
+    // Touche « / » : curseur dans la recherche, sauf si on écrit déjà quelque part.
     document.addEventListener("keydown", (evenement) => {
         const enTrainDEcrire = ["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName);
         if (evenement.key === "/" && !enTrainDEcrire) {
@@ -1361,28 +1295,22 @@ if (grille) {
     afficherGrille();
 }
 
-// ==================================================
-// 2. PAGE FICHE : une archive en détail
-// ==================================================
+// ---- 2. Page fiche : une archive en détail ----
 // Même principe que la grille : présent seulement sur la page fiche,
 // sinon tout le bloc fiche est sauté.
 const zoneFiche = document.getElementById("fiche");
 
-// if = si : tout le bloc fiche ne tourne que sur la page fiche, où
-// cette zone existe ; sur l'accueil, il est entièrement sauté.
+// if = si : le bloc fiche ne tourne que sur la page fiche.
 if (zoneFiche) {
-    // On lit l'id dans l'adresse (fiche.html?id=...), puis findIndex
-    // retrouve sa place dans la liste (-1 si introuvable).
+    // Id lu dans l'adresse (fiche.html?id=...) ; findIndex donne sa place, -1 si introuvable.
     const idDemande = new URLSearchParams(window.location.search).get("id");
     const index = archivesSW.findIndex((archive) => archive.id === idDemande);
     const item = archivesSW[index];
 
-    // if/else : id inconnu -> message d'erreur ; sinon -> vraie fiche.
+    // Id inconnu : message d'erreur ; sinon, vraie fiche.
     if (!item) {
         document.title = "Archive introuvable — Archives de la Force";
-        // On fabrique tout le HTML de la fiche d'un coup : en-tête, infos,
-        // citation, sommaire, sections (map = un <p> par paragraphe),
-        // cartes personnages et archives liées, puis on l'injecte dans la page.
+        // Message d'erreur si l'id ne correspond à aucune archive.
         zoneFiche.innerHTML = `
             <div class="message-vide">
                 <h1>Archive introuvable</h1>
@@ -1390,32 +1318,24 @@ if (zoneFiche) {
                 <p><a class="bouton-principal" href="index.html#archives">Retour aux archives</a></p>
             </div>`;
     } else {
-        // Les couleurs de l'archive deviennent les couleurs d'accent de la page,
-        // et le titre de l'onglet prend le titre de l'archive.
-        // Les couleurs de la fiche suivent celles de l'archive.
+        // Les couleurs de l'archive deviennent les couleurs d'accent ; titre de l'onglet mis à jour.
         document.documentElement.style.setProperty("--accent", item.couleurPrincipale);
         document.documentElement.style.setProperty("--accent-secondaire", item.couleurSecondaire);
         document.documentElement.style.setProperty("--accent-lueur", item.couleurGlow);
         document.title = `${item.titre} — Archives de la Force`;
 
-        // Archive précédente/suivante dans la chronologie (null aux extrémités),
-        // pour les boutons de navigation en bas de fiche.
+        // Archive précédente/suivante dans la chronologie (null aux extrémités).
         const precedent = index > 0 ? archivesSW[index - 1] : null;
         const suivant = index < archivesSW.length - 1 ? archivesSW[index + 1] : null;
 
-        // "À explorer ensuite" : même format, triées par proximité dans la
-        // chronologie (sort + Math.abs = distance sans signe), on en garde 3.
-        // Trois archives du même format, les plus proches dans la chronologie.
+        // « À explorer ensuite » : même format, les 3 plus proches dans la chronologie.
         const liees = archivesSW
             .filter((archive) => archive.categorie === item.categorie && archive.id !== item.id)
             .sort((a, b) => Math.abs(archivesSW.indexOf(a) - index) - Math.abs(archivesSW.indexOf(b) - index))
             .slice(0, 3);
 
-        // On fabrique tout le HTML de la fiche d'un coup et on l'injecte :
-        // en-tête, infos, citation, sommaire, puis chaque section où map
-        // transforme chaque paragraphe en <p> (join les colle), les cartes
-        // personnages/planètes, les archives liées et la navigation.
-        // Pas de commentaire dans le modèle HTML lui-même : il s'afficherait.
+        // Tout le HTML de la fiche fabriqué d'un coup puis injecté (map = un <p> par paragraphe).
+        // Pas de commentaire dans le modèle HTML lui-même : il s'afficherait dans la page.
         zoneFiche.innerHTML = `
             <header class="fiche-entete">
                 <p class="fiche-etiquette">Archive ${item.num} // ${nomsFormats[item.categorie]} // ${item.chronologieGalactique}</p>
@@ -1515,14 +1435,11 @@ if (zoneFiche) {
         });
     }
 
-    // Pendant le défilement (scroll) : barre de progression en haut et
-    // bouton retour-en-haut visible seulement après 600 px.
-    // Barre de progression de lecture + bouton retour en haut.
+    // Barre de progression de lecture + bouton retour-en-haut (visible après 600 px).
     const barreProgression = document.getElementById("barre-progression");
     const boutonRetourHaut = document.getElementById("retour-haut");
 
-    // À chaque défilement : largeur de la barre de progression selon la
-    // part de page déjà lue, et bouton retour-en-haut caché avant 600 px.
+    // À chaque défilement : largeur de la barre selon la part de page déjà lue.
     window.addEventListener("scroll", () => {
         const hauteurLisible = document.documentElement.scrollHeight - window.innerHeight;
         const progression = hauteurLisible > 0 ? (window.scrollY / hauteurLisible) * 100 : 0;
@@ -1530,7 +1447,7 @@ if (zoneFiche) {
         boutonRetourHaut.hidden = window.scrollY < 600;
     }, { passive: true });
 
-    // Clic retour-en-haut : défilement doux jusqu'au sommet de la page.
+    // Clic retour-en-haut : défilement doux jusqu'au sommet.
     boutonRetourHaut.addEventListener("click", () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
     });

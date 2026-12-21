@@ -1,11 +1,6 @@
-/* ============================================================
-   * PERSONNAGES.JS — La page Personnages.
-   * Recherche par nom, filtres par affiliation (Jedi, Sith, Empire...),
-   * grille de cartes cliquables et fiche complète du personnage choisi.
-   ============================================================ */
-// Page Personnages : recherche, filtres par affiliation, fiche complète.
-// const = une boîte dont on ne remplace pas le contenu :
-// ici la couleur associée à chaque affiliation.
+// PERSONNAGES.JS — Page Personnages : recherche, filtres par affiliation, grille et fiche complète.
+// Mots-clés : const/let = boîte fixe/changeante · function = recette · querySelectorAll = retrouve tous · addEventListener = écoute un événement.
+// Couleur associée à chaque affiliation.
 const couleursAffiliations = {
     "Jedi": "#38bdf8", "Sith": "#ff2a1f", "Empire": "#e10600",
     "Rébellion": "#f97316", "République": "#b91c1c", "Séparatistes": "#2563eb",
@@ -14,92 +9,68 @@ const couleursAffiliations = {
     "Indépendants": "#c7ccd4"
 };
 
-// On retrouve dans la page les zones dont on va se servir : le champ
-// de recherche, les filtres, la grille, la fiche et le compteur.
-// getElementById retrouve un élément par son identifiant unique.
+// Zones de la page : recherche, filtres, grille, fiche (par identifiant).
 const champRecherchePerso = document.getElementById("recherche-personnage");
 const zoneFiltres = document.getElementById("filtres-affiliation");
 const grillePerso = document.getElementById("grille-personnages");
 const fiche = document.getElementById("fiche-personnage");
-// Le compteur « x / total affichés » au-dessus de la grille.
+// Compteur « x / total affichés » au-dessus de la grille.
 const compteurPerso = document.getElementById("compteur-personnages");
-// let = une boîte qu'on peut changer : l'affiliation choisie changera
-// à chaque clic sur un filtre. Au depart, "Toutes" (aucun filtre).
+// Affiliation choisie : changera à chaque clic sur un filtre.
 let affiliationChoisie = "Toutes";
 
-// La liste des affiliations à proposer : "Toutes" plus celles qui ont
-// au moins un personnage. filter = garde seulement celles qui... ;
-// la flèche => est une fonction courte ; some = "au moins un correspond".
+// Affiliations proposées : « Toutes » + celles ayant au moins un personnage.
 const affiliations = ["Toutes", ...Object.keys(couleursAffiliations).filter(
     (a) => personnagesGalaxie.some((p) => p.affiliation === a))];
 
-// On fabrique les boutons de filtre et on les met dans la zone prévue.
-// innerHTML = remplit le HTML d'un élément ; map = transforme chaque
-// élément (chaque affiliation) en un bouton.
+// Fabrique les boutons de filtre (un bouton par affiliation).
 zoneFiltres.innerHTML = affiliations.map((a) => {
-    // On compte combien de personnages sont dans cette affiliation.
-    // Le ? : veut dire "si Toutes, alors le total, sinon le compte filtré".
+    // Nombre de personnages de l'affiliation (? : = si Toutes, total, sinon compte filtré).
     const nombre = a === "Toutes" ? personnagesGalaxie.length
         : personnagesGalaxie.filter((p) => p.affiliation === a).length;
-    // return = renvoie le résultat : le bouton HTML de cette affiliation.
-    // Les accents graves avec ${} : un texte avec des trous remplis
-    // par les valeurs (nom de l'affiliation, nombre, couleur).
+    // Renvoie le bouton HTML de cette affiliation.
     return `<button type="button" class="bouton-faction" data-affiliation="${a}" aria-pressed="${a === "Toutes"}" style="--couleur-faction:${couleursAffiliations[a] || "#e10600"}">${a} (${nombre})</button>`;
 }).join("");
 
-// function = une recette réutilisable. Celle-ci renvoie la liste des
-// personnages à afficher selon le filtre et la recherche.
+// Renvoie la liste à afficher selon filtre et recherche.
 function personnagesVisibles() {
-    // Le texte tapé dans la recherche, nettoyé (sans accents, en minuscules)
-    // pour comparer facilement.
+    // Texte cherché, nettoyé (sans accents, minuscules) pour comparer.
     const recherche = nettoyerTexte(champRecherchePerso.value);
-    // filter garde seulement ceux qui passent les deux conditions :
-    // bonne affiliation ET (&&) nom/titre/affiliation qui contient
-    // le texte cherché. return renvoie cette liste filtrée.
+    // Garde ceux qui passent les deux conditions : affiliation ET recherche.
     return personnagesGalaxie.filter((p) =>
         (affiliationChoisie === "Toutes" || p.affiliation === affiliationChoisie)
         && (!recherche || nettoyerTexte(p.nom + " " + p.titre + " " + p.affiliation).includes(recherche)));
 }
 
-// Recette qui dessine la grille de cartes à partir de la liste visible.
+// Dessine la grille de cartes à partir de la liste visible.
 function afficherGrille() {
-    // On récupère la liste filtrée grâce à la recette ci-dessus.
+    // Liste filtrée à afficher.
     const visibles = personnagesVisibles();
-    // textContent = le texte simple affiché dans un élément :
-    // ici le compteur, par exemple "12 / 248 personnages affichés".
-    // Encore un texte avec des trous ${...}.
+    // Met à jour le compteur de personnages affichés.
     compteurPerso.textContent = `${visibles.length} / ${personnagesGalaxie.length} personnages affichés`;
-    // On remplit la grille : map transforme chaque personnage visible
-    // en une carte-bouton cliquable, join colle toutes les cartes.
-    // Si la liste est vide, on affiche "Aucun personnage trouvé".
+    // Remplit la grille : une carte cliquable par personnage, ou message si vide.
     grillePerso.innerHTML = visibles.map((p) => `
         <button type="button" class="carte-personnage" data-nom="${p.nom}" style="--couleur-faction:${couleursAffiliations[p.affiliation]}">
             <span class="etiquette-planete">${p.affiliation}</span>
             <strong>${p.nom}</strong>
             <span>${p.titre}</span>
         </button>`).join("") || "<p>Aucun personnage trouvé.</p>";
-    // querySelectorAll = retrouve TOUS les éléments HTML qui correspondent
-    // (ici toutes les cartes). forEach = pour chaque élément de la liste,
-    // on fait la même chose : ici brancher un clic sur chaque carte.
+    // Pour chaque carte de la grille…
     grillePerso.querySelectorAll(".carte-personnage").forEach((carte) => {
-        // addEventListener = écoute un clic : au clic, on ouvre la fiche
-        // du personnage dont le nom est rangé dans la carte (dataset.nom).
+        // …brancher un clic qui ouvre sa fiche (dataset.nom = nom rangé dans la carte).
         carte.addEventListener("click", () => afficherFiche(carte.dataset.nom));
     });
 }
 
-// Recette qui affiche la fiche complète d'un personnage, à partir de son nom.
+// Affiche la fiche complète d'un personnage, à partir de son nom.
 function afficherFiche(nom) {
-    // find retrouve le premier personnage dont le nom correspond.
+    // Retrouve le personnage de ce nom.
     const p = personnagesGalaxie.find((x) => x.nom === nom);
-    // if = si : si on n'a rien trouvé, return sans valeur arrête la
-    // recette tout de suite (on n'affiche rien).
+    // Si introuvable, on arrête la recette sans rien afficher.
     if (!p) return;
-    // On donne à la fiche la couleur de l'affiliation (variable CSS).
+    // Donne à la fiche la couleur de l'affiliation.
     fiche.style.setProperty("--couleur-faction", couleursAffiliations[p.affiliation]);
-    // On remplit la fiche en HTML : affiliation, nom, titre, citation
-    // si elle existe, présentation, histoire, arme, boutons précédent/suivant.
-    // Les ${...} sont les trous remplis par les données du personnage.
+    // Remplit la fiche : nom, titre, citation, présentation, histoire, arme, navigation.
     fiche.innerHTML = `
         <div class="cadre-image-faction fiche-hologramme">
             <p class="etiquette-planete">${p.affiliation}</p>
@@ -115,37 +86,32 @@ function afficherFiche(nom) {
             </div>
             <span class="particules"></span>
         </div>`;
-    // On retrouve la position du personnage dans la liste visible,
-    // pour savoir qui sont le précédent et le suivant.
-    // Le % fait boucler : après le dernier, on revient au premier.
+    // Position dans la liste visible, pour précédent/suivant.
     const visibles = personnagesVisibles();
     const index = visibles.findIndex((x) => x.nom === nom);
+    // Précédent et suivant (% fait boucler : après le dernier, le premier).
     const precedent = visibles[(index - 1 + visibles.length) % visibles.length];
     const suivant = visibles[(index + 1) % visibles.length];
-    // On branche les clics des boutons précédent / suivant :
-    // chacun rouvre la fiche du personnage voisin.
+    // Branche les clics précédent / suivant.
     document.getElementById("perso-precedent").addEventListener("click", () => afficherFiche(precedent.nom));
     document.getElementById("perso-suivant").addEventListener("click", () => afficherFiche(suivant.nom));
-    // On défile en douceur jusqu'à la fiche pour la montrer.
+    // Défile en douceur jusqu'à la fiche.
     fiche.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-// On branche les clics des boutons de filtre (pour chaque bouton).
+// Branche les clics des boutons de filtre.
 zoneFiltres.querySelectorAll(".bouton-faction").forEach((bouton) => {
-    // Au clic sur un filtre : on change la boîte let de l'affiliation,
-    // on marque ce bouton comme actif (aria-pressed), et on redessine
-    // la grille avec le nouveau filtre.
+    // Au clic sur un filtre…
     bouton.addEventListener("click", () => {
+        // …on change l'affiliation choisie,
         affiliationChoisie = bouton.dataset.affiliation;
-        // forEach : pour chaque bouton de filtre, aria-pressed vaut vrai
-        // seulement pour le bouton cliqué, faux pour tous les autres.
+        // …on marque ce bouton comme actif, puis on redessine la grille.
         zoneFiltres.querySelectorAll(".bouton-faction").forEach((b) =>
             b.setAttribute("aria-pressed", String(b === bouton)));
         afficherGrille();
     });
 });
-// addEventListener "input" = écoute chaque saisie dans la recherche :
-// à chaque lettre tapée, la grille est redessinée.
+// À chaque lettre tapée dans la recherche, grille redessinée.
 champRecherchePerso.addEventListener("input", afficherGrille);
-// Premier affichage de la grille dès l'ouverture de la page.
+// Premier affichage dès l'ouverture de la page.
 afficherGrille();
