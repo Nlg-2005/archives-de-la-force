@@ -1,3 +1,75 @@
+/*
+   ============================================================
+   PLANETES-DATA.JS — les planètes de la carte galactique
+   ============================================================
+
+   À quoi sert ce fichier ?
+   C'est le « classeur » des 53 planètes de la carte galactique.
+   Il contient les informations courtes de chaque planète : où la
+   placer sur la carte, dans quelle région, et à quelles archives
+   (films et séries) elle est liée. Il n'affiche rien tout seul :
+   carte.js le lit pour dessiner la carte et ses points cliquables,
+   et planete.js le lit pour le haut de la page d'une planète. Les
+   longs textes de présentation sont dans planetes-details.js.
+   Pour déplacer une planète ou corriger sa description courte,
+   c'est ici qu'on modifie.
+
+   Le vocabulaire de base, valable pour tout le fichier :
+   - const : crée une « boîte » avec un nom (ici planetesGalaxie) et y range
+     une valeur. « const » veut dire que la boîte elle-même ne sera
+     jamais remplacée par une autre : le programme lit son contenu,
+     il ne le remplace pas.
+   - [ ] (crochets) : un tableau, c'est-à-dire une liste. Ici, la
+     liste contient une fiche par planète, écrite sur une seule ligne.
+   - { } (accolades) : un objet, c'est-à-dire une fiche. Une fiche
+     contient des informations rangées sous des étiquettes, par
+     exemple "nom" : "Coruscant". À gauche des deux-points,
+     l'étiquette ; à droite, la valeur rangée sous cette étiquette.
+   - "texte entre guillemets" : une chaîne de texte. Tout ce qui est
+     entre guillemets est du texte à afficher, pas des ordres pour
+     l'ordinateur. Les virgules séparent les éléments de la liste
+     et les étiquettes d'une fiche.
+
+   Petit détail d'écriture : dans ce fichier, les étiquettes sont
+   écrites sans guillemets (nom: "Coruscant"). C'est permis quand
+   l'étiquette est un seul mot sans espace ni accent. Ça veut dire
+   exactement la même chose que "nom" : "Coruscant" dans les
+   autres fichiers de données.
+
+   Rôle de chaque étiquette :
+   - nom : le nom de la planète, affiché sur la carte et en titre
+     de sa page. Il sert aussi d'identifiant : c'est avec ce nom,
+     écrit exactement pareil, que planete.js retrouve les longs
+     textes dans planetes-details.js.
+   - grille : la case de la grille galactique officielle, par
+     exemple "L-9". La lettre donne la colonne, le nombre donne la
+     ligne : c'est ce qui décide de la position du point sur la
+     carte. Affichée aussi sur la page de la planète.
+   - region : la grande région de la galaxie (Noyau, Bordure
+     Extérieure, Espace Hutt...). Elle sert au filtre par région
+     de la carte et est affichée sur la page de la planète.
+   - archives : une liste [ ] d'identifiants courts, par exemple
+     ["episode-3", "episode-4"]. Chaque identifiant désigne un
+     film ou une série des archives : le programme s'en sert pour
+     fabriquer les liens « Dans tes archives » et pour le filtre
+     par époque de la carte. Ce ne sont pas les titres affichés,
+     juste des codes que le programme sait reconnaître.
+   - description : la phrase courte de présentation, affichée
+     quand on clique le point sur la carte et en accroche en haut
+     de la page de la planète.
+   - decalage (optionnel, seulement quand c'est utile) : une liste
+     de deux nombres, par exemple [-18, 22]. Ce ne sont pas du
+     texte (pas de guillemets) mais des nombres : ils décalent le
+     point de la planète sur la carte, en pixels, vers la gauche
+     ou la droite puis vers le haut ou le bas. Ça évite que deux
+     planètes proches se marchent dessus. Sans cette étiquette,
+     le point reste exactement sur sa case de grille.
+   - horsCarte (optionnel, une seule planète : Peridea) : la
+     valeur true veut dire « vrai ». Elle signale une planète qui
+     n'est pas dans notre galaxie : la carte la place à part, dans
+     le coin « Hors galaxie », au lieu d'utiliser sa grille.
+*/
+
 // Les 53 planètes de la carte : grille officielle, région, archives liées.
 const planetesGalaxie = [
     { nom: "Coruscant", grille: "L-9", region: "Noyau", archives: ["the-acolyte", "episode-1", "episode-2", "the-clone-wars", "episode-3", "andor"], description: "Planète-cité capitale de la galaxie : Sénat, Temple Jedi, puis trône de l'Empereur." },

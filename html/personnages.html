@@ -1,5 +1,19 @@
 <!DOCTYPE html>
+<!-- ============================================================ -->
+<!-- PAGE PERSONNAGES : la galerie des 248 personnages de la galaxie. -->
+<!-- On peut chercher un nom, filtrer par affiliation (Jedi, Sith, clones...), -->
+<!-- puis cliquer une carte pour ouvrir sa fiche complète. -->
+<!-- Ces lignes de commentaires sont invisibles pour le visiteur : -->
+<!-- ils servent uniquement à expliquer le code quand on le lit. -->
+<!-- La première ligne <!DOCTYPE html> dit au navigateur : « cette page est en HTML moderne ». -->
+<!-- ============================================================ -->
 <html lang="fr">
+<!-- La balise <head> contient les réglages invisibles de la page (rien ne s'affiche à l'écran). -->
+<!-- <meta> = un réglage : charset UTF-8 pour les accents, viewport pour bien afficher sur téléphone, -->
+<!-- description pour les moteurs de recherche, theme-color pour la couleur de la barre du navigateur. -->
+<!-- <title> = le titre écrit dans l'onglet du navigateur. <link> relie un fichier extérieur : -->
+<!-- l'icône de l'onglet, les polices Google Fonts et surtout le CSS (rel="stylesheet"), qui donne -->
+<!-- les couleurs et la mise en page. href="..." indique l'adresse du fichier relié (../ = dossier parent). -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,7 +26,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css?v=28">
 </head>
+<!-- <body> = tout ce qui s'affiche vraiment dans la fenêtre du navigateur. -->
+<!-- class="..." est une étiquette de style réutilisable : le CSS s'en sert pour habiller -->
+<!-- tous les éléments qui portent la même étiquette (ex. class="barre-haut" pour l'en-tête). -->
 <body>
+    <!-- En-tête visible en haut de la page : <header> regroupe le nom du site et le menu. -->
+    <!-- <nav> = la zone de navigation ; chaque <a href="page.html"> est un lien cliquable vers une autre page. -->
+    <!-- aria-label / aria-current sont des aides d'accessibilité : elles décrivent le menu et la page -->
+    <!-- actuelle aux lecteurs d'écran des personnes malvoyantes (invisible à l'œil). -->
     <header class="barre-haut">
         <a class="marque" href="index.html">Archives de la Force</a>
         <nav class="menu" aria-label="Navigation principale">
@@ -26,9 +47,14 @@
             <a href="jeux.html">Jeu</a>
         </nav>
     </header>
+    <!-- <main> = le contenu principal : titre, accroche, barre de recherche, filtres, fiche et grille. -->
     <main class="conteneur page-personnages">
         <h1 class="titre-planete">Les personnages de la galaxie</h1>
         <p class="accroche-planete">248 héros, Sith, clones, droïdes et soldats. Cherche un nom, filtre par affiliation, clique une carte pour sa fiche complète.</p>
+        <!-- Barre d'outils : <input type="search"> est le champ où l'on tape le nom cherché. -->
+        <!-- id="recherche-personnage" est son nom unique, pour que le JavaScript lise la saisie. -->
+        <!-- Le compteur affiche combien de personnages correspondent ; aria-live="polite" fait -->
+        <!-- annoncer ce nombre aux lecteurs d'écran (aide d'accessibilité) quand il change. -->
         <div class="barre-outils">
             <div class="zone-recherche">
                 <label class="sr-only" for="recherche-personnage">Rechercher un personnage</label>
@@ -36,11 +62,17 @@
             </div>
             <span id="compteur-personnages" class="compteur" aria-live="polite">Chargement…</span>
         </div>
+        <!-- Boutons de filtre par affiliation : boîte vide en HTML, le JavaScript y crée un <button> -->
+        <!-- (bouton cliquable) par affiliation. role="group" et aria-label la décrivent pour l'accessibilité. -->
         <div id="filtres-affiliation" class="boutons-factions" role="group" aria-label="Filtrer par affiliation"></div>
+        <!-- <article> = un bloc de contenu autonome : ici la fiche complète du personnage cliqué, -->
+        <!-- vide au départ et remplie par le JavaScript. Juste en dessous, la grille des cartes : -->
+        <!-- un <div> vide que le JavaScript remplit avec une carte par personnage. -->
         <article id="fiche-personnage"></article>
         <div id="grille-personnages" class="grille-personnages"></div>
         <noscript><p>Active JavaScript pour explorer les personnages.</p></noscript>
     </main>
+    <!-- Pied de page : <footer> affiche les codes Jedi et Sith et la mention « projet de fan ». -->
     <footer class="pied">
         <div class="pied-codes">
             <p class="code-jedi"><strong>Jedi :</strong> « Il n'y a pas d'émotion, il y a la paix. »</p>
@@ -48,6 +80,9 @@
         </div>
         <p>Projet de fan, non affilié à Lucasfilm, Disney ou Star Wars.</p>
     </footer>
+    <!-- <script src="..."> charge un fichier JavaScript : src indique son adresse, comme href pour un lien. -->
+    <!-- Le JavaScript rend la page vivante (remplir les zones vides, réagir aux clics et aux recherches). -->
+    <!-- L'ordre compte : les fichiers de données d'abord, puis le fichier qui les utilise, puis menu.js (menu téléphone). -->
     <script src="../js/archives-sw.js"></script>
     <script src="../js/personnages-data.js"></script>
     <script src="../js/personnages.js"></script>

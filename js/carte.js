@@ -1,12 +1,26 @@
 // ==================================================
+// GUIDE DE LECTURE — carte.js (carte galactique)
+// Ce fichier dessine la carte des planètes et gère recherche, filtres,
+// zoom, déplacement au doigt/souris et petits événements animés.
+// Il réutilise des données/fonctions d'autres fichiers : planetesGalaxie,
+// archivesSW, epoquesArchives, nomsEpoques et nettoyerTexte.
+// SVG = dessin vectoriel dans la page : cercles, lignes et textes placés
+// avec des coordonnées x/y (ici une zone de 1000 x 1000), pas une image.
+// ==================================================
+// ==================================================
 // CARTE GALACTIQUE
 // Positions selon la grille galactique standard :
 // colonnes A à U (ouest vers est), lignes 1 à 21 (nord vers sud).
 // Coruscant est en L-9, Tatooine en R-16, Mandalore en O-7.
 // ==================================================
 
+// const crée une variable qu'on ne réassigne pas : ici le raccourci
+// « planetes » désigne la liste venue de planetes-data.js.
+// (On peut lire ses éléments ; const bloque seulement le remplacement.)
 const planetes = planetesGalaxie;
 
+// Chaque paire [départ, arrivée] devient une ligne sur la carte.
+// On écrit les noms, le code retrouvera les coordonnées des planètes.
 // Les grandes routes hyperspatiales, en noms de planètes.
 const routesHyperspatiales = [
     ["Coruscant", "Mandalore"],
@@ -23,6 +37,9 @@ const routesHyperspatiales = [
     ["Hoth", "Endor"]
 ];
 
+// document.getElementById(...) va chercher dans le HTML l'élément
+// qui porte cet id, pour pouvoir le remplir ou écouter ses clics.
+// svg = la zone de dessin ; les autres = fiche, recherche, filtres, compteur.
 const svg = document.getElementById("carte-galaxie");
 const fichePlanete = document.getElementById("fiche-planete");
 const champRecherchePlanete = document.getElementById("recherche-planete");
@@ -30,6 +47,9 @@ const filtreRegion = document.getElementById("filtre-region");
 const filtreEpoqueCarte = document.getElementById("filtre-epoque-carte");
 const compteurPlanetes = document.getElementById("compteur-planetes");
 
+// function crée un bloc réutilisable : on l'appelle avec une valeur
+// entre parenthèses, et return renvoie le résultat à l'appelant.
+// Ici : "R-16" entre, [x, y] sort, prêt à placer un point SVG.
 // Convertit une case de grille, par exemple "R-16", en coordonnées SVG.
 function coordonneesGrille(grille) {
     const colonne = grille.charCodeAt(0) - 65; // A = 0, U = 20
@@ -37,6 +57,9 @@ function coordonneesGrille(grille) {
     return [62 + colonne * 43.8, 62 + ligne * 43.8];
 }
 
+// if = « si » : si la planète est hors carte (Peridea), on renvoie
+// directement sa place dans l'encadré, sinon on calcule depuis sa grille.
+// decalage sert à écarter légèrement des planètes trop proches.
 function positionPlanete(planete) {
     if (planete.horsCarte) return [862, 112];
     const [x, y] = coordonneesGrille(planete.grille);
@@ -44,6 +67,9 @@ function positionPlanete(planete) {
     return [x + dx, y + dy];
 }
 
+// Vrai seulement si recherche + région + époque correspondent toutes.
+// => est une fonction fléchée, forme courte de function ; .some(...)
+// répond vrai dès qu'au moins une archive de la planète a la bonne époque.
 function planeteVisible(planete) {
     const recherche = nettoyerTexte(champRecherchePlanete.value);
     const bonneRecherche = !recherche || nettoyerTexte(planete.nom).includes(recherche);
@@ -53,6 +79,9 @@ function planeteVisible(planete) {
     return bonneRecherche && bonneRegion && bonneEpoque;
 }
 
+// let crée une variable modifiable : « fond » grandit morceau par morceau.
+// Les `...${valeur}...` (template literals) insèrent des valeurs dans du texte.
+// Math regroupe les calculs : Math.PI, Math.cos/sin (positions), Math.hypot (distance).
 // Le fond de la carte : grille, régions en anneaux, routes.
 function fondCarte() {
     let fond = "";
@@ -126,8 +155,13 @@ function fondCarte() {
     return fond;
 }
 
+// Nom de la planète sélectionnée (null = aucune pour l'instant).
+// let car ce choix change quand on clique une autre planète.
 let planeteChoisie = null;
 
+// filter garde les planètes visibles ; map transforme chacune en morceau de SVG, join("") les colle.
+// querySelectorAll retrouve tous les points, forEach passe sur chacun.
+// addEventListener écoute clic/Entrée sur un point pour ouvrir la page de la planète.
 function afficherCarte() {
     const visibles = planetes.filter(planeteVisible);
     compteurPlanetes.textContent = `${visibles.length} / ${planetes.length} planètes affichées`;
@@ -182,6 +216,8 @@ function afficherCarte() {
     });
 }
 
+// Remplit la fiche sous la carte : infos de la planète + liens vers ses archives.
+// map fabrique un <li> par archive ; defiler=false évite de faire défiler au chargement.
 function choisirPlanete(nom, defiler = true) {
     const planete = planetes.find((p) => p.nom === nom);
     if (!planete) return;
@@ -203,15 +239,21 @@ function choisirPlanete(nom, defiler = true) {
     afficherCarte();
 }
 
+// Dès qu'on tape ou change un filtre, on redessine la carte.
+// "input" = à chaque lettre tapée ; "change" = quand le menu change.
 champRecherchePlanete.addEventListener("input", afficherCarte);
 filtreRegion.addEventListener("change", afficherCarte);
 filtreEpoqueCarte.addEventListener("change", afficherCarte);
 
 // Zoom et déplacement : on change la fenêtre visible du SVG.
+// vue = fenêtre visible du SVG (coin x/y + taille) ; let car elle change au zoom.
 let vue = { x: 0, y: 0, taille: 1000 };
+// Applique la fenêtre au SVG via viewBox : plus taille est petite, plus on est zoomé.
 function appliquerVue() {
     svg.setAttribute("viewBox", `${vue.x} ${vue.y} ${vue.taille} ${vue.taille}`);
 }
+// Multiplie la taille par facteur (<1 zoome, >1 dézoome), bornée entre 180 et 1000.
+// Math.min/Math.max servent de limites : jamais trop zoomé ni hors carte.
 function zoomer(facteur) {
     const nouvelle = Math.min(1000, Math.max(180, vue.taille * facteur));
     const centreX = vue.x + vue.taille / 2;
@@ -221,21 +263,27 @@ function zoomer(facteur) {
     vue.y = Math.min(1000 - nouvelle, Math.max(0, centreY - nouvelle / 2));
     appliquerVue();
 }
+// Boutons + / − / retour à la vue entière, branchés sur zoomer().
 document.getElementById("zoom-plus").addEventListener("click", () => zoomer(0.7));
 document.getElementById("zoom-moins").addEventListener("click", () => zoomer(1.4));
 document.getElementById("zoom-reset").addEventListener("click", () => {
     vue = { x: 0, y: 0, taille: 1000 };
     appliquerVue();
 });
+// Molette : preventDefault empêche la page de défiler pendant le zoom.
+// deltaY < 0 = molette vers le haut = zoom avant.
 svg.addEventListener("wheel", (evenement) => {
     evenement.preventDefault();
     zoomer(evenement.deltaY < 0 ? 0.85 : 1.18);
 }, { passive: false });
 
+// Glisser-déplacer : on mémorise le départ du pointeur et de la vue (null = pas de glissement).
 let glissement = null;
+// Au toucher/clic maintenu, on note le départ du pointeur et de la vue.
 svg.addEventListener("pointerdown", (evenement) => {
     glissement = { x: evenement.clientX, y: evenement.clientY, vueX: vue.x, vueY: vue.y };
 });
+// Pendant le glissement, la vue suit le pointeur (converti à l'échelle du zoom).
 svg.addEventListener("pointermove", (evenement) => {
     if (!glissement) return;
     const echelle = vue.taille / svg.clientWidth;
@@ -243,21 +291,31 @@ svg.addEventListener("pointermove", (evenement) => {
     vue.y = Math.min(1000 - vue.taille, Math.max(0, glissement.vueY - (evenement.clientY - glissement.y) * echelle));
     appliquerVue();
 });
+// Relâcher le pointeur termine le glissement.
 window.addEventListener("pointerup", () => { glissement = null; });
 
 // Pincement deux doigts sur téléphone et double-clic sur ordinateur.
+// Map mémorise les doigts posés (par identifiant) pour mesurer leur écart.
+// Écarter/rapprocher les doigts zoome ; le double-clic zoome aussi.
 const doigts = new Map();
 let distanceDoigts = 0;
 svg.addEventListener("pointerdown", (e) => { doigts.set(e.pointerId, e); if (doigts.size === 2) { const [a,b]=[...doigts.values()]; distanceDoigts = Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY); glissement = null; }});
 svg.addEventListener("pointermove", (e) => { if (!doigts.has(e.pointerId)) return; doigts.set(e.pointerId, e); if (doigts.size === 2) { const [a,b]=[...doigts.values()]; const d = Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY); if (distanceDoigts > 0) zoomer(distanceDoigts / d); distanceDoigts = d; }});
+// Quand un doigt se lève, on l'oublie et on repart de zéro pour l'écart.
 const oublierDoigt = (e) => { doigts.delete(e.pointerId); distanceDoigts = 0; };
 svg.addEventListener("pointerup", oublierDoigt);
 svg.addEventListener("pointercancel", oublierDoigt);
+// Double-clic : zoom rapide sur ordinateur.
 svg.addEventListener("dblclick", () => zoomer(0.6));
 
+// Au chargement : dessiner la carte, puis afficher la fiche de Coruscant
+// sans faire défiler la page (false).
 afficherCarte();
 choisirPlanete("Coruscant", false);
 
+// else if / else = « sinon si / sinon » : un seul événement est choisi selon le hasard.
+// createElementNS crée un groupe SVG et appendChild l'ajoute à la carte.
+// setTimeout attend puis agit une fois (retirer après 8 s) ; setInterval, absent ici, répéterait.
 // Événements temporaires : batailles, comètes et signaux, au hasard.
 function evenementCarte() {
     const couche = document.getElementById("evenements-carte");
@@ -304,8 +362,11 @@ function evenementCarte() {
 }
 // Enchaînement : un événement dure 8 secondes, le suivant apparaît ailleurs
 // au bout de 5 secondes, avant que le premier se termine, et ainsi de suite.
+// Elle se rappelle elle-même via setTimeout : nouvel événement toutes les 5 s,
+// sans bloquer le reste de la page pendant l'attente.
 function boucleEvenements() {
     evenementCarte();
     setTimeout(boucleEvenements, 5000);
 }
+// Premier événement après 2,5 s, le temps de voir la carte.
 setTimeout(boucleEvenements, 2500);

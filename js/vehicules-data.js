@@ -1,3 +1,65 @@
+/*
+   ============================================================
+   VEHICULES-DATA.JS — les données de la page Véhicules
+   ============================================================
+
+   À quoi sert ce fichier ?
+   C'est le « classeur » des véhicules du site : il contient les
+   239 fiches de vaisseaux, véhicules terrestres et embarcations.
+   Il n'affiche rien tout seul. C'est le fichier vehicules.js qui
+   le lit pour fabriquer la grille de cartes, les boutons de
+   filtre par catégorie, la recherche, et la fiche complète quand
+   on clique sur une carte. Pour corriger un texte ou ajouter un
+   véhicule, c'est ici qu'on modifie ; pour changer l'affichage,
+   c'est vehicules.js.
+
+   Le vocabulaire de base, valable pour tout le fichier :
+   - const : crée une « boîte » avec un nom (ici vehiculesGalaxie) et y range
+     une valeur. « const » veut dire que la boîte elle-même ne sera
+     jamais remplacée par une autre : le programme lit son contenu,
+     il ne le remplace pas.
+   - [ ] (crochets) : un tableau, c'est-à-dire une liste. Ici, la
+     liste contient une fiche par véhicule.
+   - { } (accolades) : un objet, c'est-à-dire une fiche. Une fiche
+     contient des informations rangées sous des étiquettes, par
+     exemple "nom" : "Luke Skywalker". À gauche des deux-points,
+     l'étiquette ; à droite, la valeur rangée sous cette étiquette.
+   - "texte entre guillemets" : une chaîne de texte. Tout ce qui est
+     entre guillemets est du texte à afficher, pas des ordres pour
+     l'ordinateur. Les virgules séparent les éléments de la liste
+     et les étiquettes d'une fiche.
+
+   Comment une fiche est structurée ?
+   Chaque véhicule est une fiche { } avec toujours les 7 mêmes
+   étiquettes. Leur ordre dans le fichier (par ordre alphabétique)
+   n'a aucune importance pour le programme : il retrouve chaque
+   information grâce à son étiquette, comme dans un classeur.
+
+   Rôle de chaque étiquette (chaque valeur est du texte) :
+   - "nom" : le nom du véhicule (Faucon Millenium, X-wing...),
+     affiché en gros titre de la fiche et sur sa carte. Il sert
+     aussi d'identifiant : quand on clique une carte, le programme
+     cherche la fiche qui porte exactement ce nom. Deux fiches ne
+     doivent donc pas avoir le même nom.
+   - "categorie" : le type de véhicule : "Spatial", "Terrestre"
+     ou "Maritime". Elle sert aux boutons de filtre de la page et
+     décide de la couleur de la carte.
+   - "affiliation" : le camp qui utilise le véhicule (Rébellion,
+     Empire, République...). Affichée à côté de la catégorie, sur
+     la carte et en haut de la fiche ; la recherche la lit aussi.
+   - "citation" : une phrase liée au véhicule, affichée en
+     citation en haut de la fiche. Si la valeur est "" (des
+     guillemets vides), il n'y a pas de citation et rien ne
+     s'affiche à cet endroit.
+   - "presentation" : le paragraphe « Présentation » de la fiche :
+     à quoi ressemble le véhicule, sa forme, ses particularités.
+   - "histoire" : le paragraphe « Histoire » : qui l'a construit,
+     qui l'a piloté, ses grandes batailles dans la saga.
+   - "arme" : le paragraphe « Armement et capacités » : ses
+     canons, torpilles, boucliers... Ce résumé est aussi affiché
+     en petit sur la carte, sous le nom.
+*/
+
 // Les véhicules de la galaxie.
 const vehiculesGalaxie = [
     {

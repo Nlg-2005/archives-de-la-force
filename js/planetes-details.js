@@ -1,3 +1,54 @@
+/*
+   ============================================================
+   PLANETES-DETAILS.JS — les longs textes des pages planètes
+   ============================================================
+
+   À quoi sert ce fichier ?
+   C'est le « classeur » des longs textes des 53 planètes : pour
+   chacune, les paragraphes affichés sur sa page (planete.html).
+   Il n'affiche rien tout seul : c'est planete.js qui le lit, en
+   complément de planetes-data.js (qui contient le nom, la
+   position sur la carte, la région et la description courte).
+   Pour corriger un long texte sur une planète, c'est ici qu'on
+   modifie.
+
+   Le vocabulaire de base, valable pour tout le fichier :
+   - const : crée une « boîte » avec un nom (ici detailsPlanetes)
+     et y range une valeur. « const » veut dire que la boîte
+     elle-même ne sera jamais remplacée par une autre : le
+     programme lit son contenu, il ne le remplace pas.
+   - { } (accolades) : un objet, c'est-à-dire une fiche avec des
+     étiquettes. Ici, particularité : la grande fiche ne contient
+     pas une liste [ ], mais une étiquette par planète. Chaque
+     étiquette est le nom d'une planète, par exemple "Alderaan",
+     et la valeur rangée sous cette étiquette est elle-même une
+     fiche { } avec les textes de cette planète. C'est comme un
+     classeur avec un intercalaire par planète.
+   - "texte entre guillemets" : une chaîne de texte. Tout ce qui
+     est entre guillemets est du texte à afficher, pas des ordres
+     pour l'ordinateur. Les virgules séparent les étiquettes.
+
+   Attention au nom de l'étiquette : il doit être écrit exactement
+   comme le nom de la planète dans planetes-data.js, accents et
+   majuscules compris. C'est ce nom qui fait le lien entre les
+   deux fichiers : si l'étiquette est mal orthographiée, le
+   programme ne retrouve pas les textes et la page de la planète
+   s'affiche sans ses paragraphes.
+
+   Rôle de chaque étiquette dans la fiche d'une planète (chaque
+   valeur est du texte, un paragraphe affiché tel quel) :
+   - "presentation" : le paragraphe « Présentation » : à quoi
+     ressemble la planète, son climat, ses habitants, sa culture.
+   - "histoire" : le paragraphe « Ce qui s'y passe dans la saga » :
+     les événements des films et séries qui s'y déroulent.
+   - "lieux" : le paragraphe « Lieux et peuples emblématiques » :
+     ses villes, palais, temples et peuples connus.
+   - "creatures" : le paragraphe « Créatures » : les animaux et
+     bêtes qui y vivent.
+   - "role" : le paragraphe « Son rôle dans la saga » : pourquoi
+     cette planète compte dans l'histoire Star Wars.
+*/
+
 // Présentations détaillées des 53 planètes de la carte galactique.
 const detailsPlanetes = {
   "Alderaan": {

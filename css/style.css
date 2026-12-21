@@ -1,3 +1,16 @@
+/* ============================================================
+   GUIDE DE LECTURE (pour débuter en CSS)
+   Ce fichier est la « peinture + mise en page » du site :
+   le HTML dit QUOI afficher (titres, cartes, boutons),
+   ce CSS dit À QUOI ça ressemble (couleurs, tailles,
+   positions, espacements, animations).
+   Comment lire une règle : un sélecteur (ex. .carte-lore)
+   suivi d'accolades, et dedans des lignes « propriété: valeur; »
+   Les propriétés sont les « mots bleus » dans VS Code :
+   ce sont elles qui changent l'aspect à l'écran.
+   Astuce : quand une règle plus bas vise le même élément,
+   c'est souvent elle qui gagne (le fichier se lit de haut en bas).
+   ============================================================ */
 /* ==================================================
    ARCHIVES DE LA FORCE — feuille de style
    1. Variables et base
@@ -8,7 +21,15 @@
    6. Pied de page, mobile et animations réduites
    ================================================== */
 
+/* === SECTION 1 : les couleurs de base et le fond de page ===
+   Ici on choisit l'ambiance générale : fond noir, texte clair,
+   rouge en couleur d'accent. Tout le reste du site réutilise ça. */
 /* ---------- 1. Variables et base ---------- */
+/* :root = la racine de la page. On y range des VARIABLES :
+   --fond, --texte, --accent... sont des noms qu'on donne à des
+   couleurs, comme des pots de peinture étiquetés.
+   Plus bas, var(--accent) veut dire « reprends la couleur du pot
+   --accent ». Si on change la couleur ici, tout le site suit. */
 :root {
     --fond: #050505;
     --fond-doux: #0b0b0d;
@@ -23,6 +44,11 @@
     --rayon: 2px;
 }
 
+/* L'étoile * vise TOUS les éléments d'un coup.
+   margin = espace À L'EXTÉRIEUR d'une boîte (entre elle et ses voisines).
+   padding = espace À L'INTÉRIEUR (entre le bord et le contenu).
+   Ici on les met à zéro pour partir d'une page propre, sans
+   les espacements par défaut du navigateur. */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -33,6 +59,10 @@ html {
     scroll-behavior: smooth;
 }
 
+/* body = toute la page visible : fond noir quadrillé très discret,
+   texte clair, police de lecture.
+   transition = « quand ça change, fais-le en douceur » :
+   ici la couleur de fond met 0,35 seconde à changer au lieu de sauter. */
 body {
     background-color: var(--fond);
     background-image:
@@ -59,6 +89,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     outline-offset: 3px;
 }
 
+/* Texte invisible à l'œil mais lu par les lecteurs d'écran (accessibilité).
+   position: absolute = l'élément sort du rang normal et se place
+   précisément (avec top/left) par rapport à son parent.
+   overflow: hidden = ce qui dépasse de la boîte est coupé, pas affiché. */
 .sr-only {
     position: absolute;
     width: 1px;
@@ -68,6 +102,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     white-space: nowrap;
 }
 
+/* z-index = qui passe DEVANT quand deux éléments se recouvrent
+   (plus le chiffre est grand, plus c'est devant, comme des feuilles empilées).
+   border-radius = coins arrondis (0 = coins carrés, grand chiffre = très rond). */
 /* Lien d'évitement : visible seulement au clavier (touche Tab) */
 .lien-evitement {
     position: absolute;
@@ -87,6 +124,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     top: 1rem;
 }
 
+/* Le conteneur centre le contenu : largeur max 1180px,
+   margin: 0 auto = marges automatiques à gauche/droite, donc centré,
+   avec de l'air sur les côtés grâce au padding en %. */
 .conteneur {
     max-width: 1180px;
     margin: 0 auto;
@@ -125,7 +165,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     margin-top: 1rem;
 }
 
+/* === SECTION 2 : barre du haut (logo + menu) et grand titre d'accueil ===
+   C'est ce qu'on voit en premier en arrivant sur le site. */
 /* ---------- 2. Barre du haut et hero ---------- */
+/* position: sticky = la barre défile avec la page, puis reste
+   COLLÉE en haut de l'écran quand on descend (top: 0).
+   display: flex = mise en page EN LIGNE : les éléments se rangent
+   côte à côte (logo à gauche, menu à droite ici).
+   gap = l'espace entre les éléments rangés en ligne ou en grille. */
 .barre-haut {
     position: sticky;
     top: 0;
@@ -174,6 +221,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     color: var(--accent-secondaire);
 }
 
+/* Le « hero » = le grand bloc d'accueil avec le titre géant.
+   position: relative = l'élément reste à sa place normale, mais il
+   devient le repère pour placer des éléments absolute dedans
+   (le fond étoilé juste en dessous, par exemple). */
 .hero {
     position: relative;
     overflow: hidden;
@@ -188,6 +239,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
         linear-gradient(180deg, #050505 0%, #0b0b0d 100%);
 }
 
+/* ::before = un faux élément créé par le CSS, juste pour décorer.
+   Ici il dessine les étoiles derrière le titre, sans image.
+   pointer-events: none = la souris passe au travers, il ne gêne aucun clic. */
 /* Fond étoilé : des points dessinés en CSS, sans image */
 .hero::before {
     content: "";
@@ -246,6 +300,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     margin-bottom: 2.6rem;
 }
 
+/* Les deux boutons de l'accueil : plein rouge et contour discret.
+   Au survol (:hover = quand la souris passe dessus), transform
+   les soulève de 2px : transform sert à DÉPLACER, ZOOMER ou TOURNER
+   un élément sans pousser les voisins. */
 .bouton-principal, .bouton-contour {
     display: inline-block;
     padding: 0.9rem 1.9rem;
@@ -307,7 +365,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     letter-spacing: 1.4px;
 }
 
+/* === SECTION 3 : cartes de présentation (côté lumineux / obscur) ===
+   Deux grandes cartes côte à côte sous le titre d'accueil. */
 /* ---------- 3. Sections et cartes de lore ---------- */
+/* display: grid = mise en page EN GRILLE (lignes + colonnes),
+   comme un tableau invisible. Ici 1fr 1fr = deux colonnes égales.
+   Différence avec flex : flex range surtout en ligne, grid range en 2D. */
 .grille-deux {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -355,6 +418,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     color: var(--texte);
 }
 
+/* === SECTION 4 : recherche, filtres et grille des cartes d'archives ===
+   C'est la partie « catalogue » : on cherche, on filtre par époque,
+   et les cartes des archives s'affichent en grille. */
 /* ---------- 4. Barre d'outils, filtres et grille ---------- */
 .entete-section {
     margin-bottom: 1.6rem;
@@ -400,6 +466,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     color: var(--texte-doux);
 }
 
+/* cursor: pointer = le curseur devient une main au survol,
+   pour montrer « ici, ça se clique ». */
 .bouton-effacer {
     position: absolute;
     right: 0.45rem;
@@ -458,6 +526,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     white-space: nowrap;
 }
 
+/* Les boutons de filtre (époques) rangés en ligne avec flex ;
+   flex-wrap: wrap = s'il n'y a plus de place, ils passent à la ligne. */
 .filtres {
     display: flex;
     flex-wrap: wrap;
@@ -489,6 +559,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     color: var(--fond);
 }
 
+/* La grille des cartes : le navigateur met autant de colonnes
+   que la largeur le permet, et les cartes passent à la ligne
+   toutes seules sur petit écran. */
 .grille-cartes {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -673,7 +746,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     box-shadow: 0 0 20px color-mix(in srgb, var(--carte-accent) 30%, transparent);
 }
 
+/* === SECTION 5 : page fiche (le détail d'une archive) ===
+   Grand titre, badges, infos clés, chapitres, personnages liés. */
 /* ---------- 5. Page fiche ---------- */
+/* position: fixed = collé à L'ÉCRAN, pas à la page : cette fine
+   barre rouge reste tout en haut même quand on fait défiler,
+   et elle se remplit selon l'avancement de la lecture. */
 .barre-progression {
     position: fixed;
     top: 0;
@@ -923,6 +1001,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 
+/* === CARTE GALACTIQUE : la galaxie en hologramme ===
+   Planètes cliquables, routes hyperspatiales, zoom à la souris/doigt.
+   box-shadow = ombre (ou halo lumineux) autour d'une boîte :
+   ici le halo rouge qui fait « projection holographique ». */
 /* ---------- Carte galactique ---------- */
 .zone-carte {
     display: grid;
@@ -950,6 +1032,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     animation: hologramme-scintille 4.5s ease-in-out infinite;
 }
 
+/* animation + @keyframes = un mouvement qui se répète tout seul.
+   animation dit « joue tel mouvement, en tant de secondes, en boucle »,
+   et @keyframes (juste en dessous) décrit les étapes du mouvement
+   (début, milieu, fin), comme les images d'un dessin animé. */
 /* Lignes de balayage d'hologramme par-dessus la carte */
 .carte-gauche::after {
     content: "";
@@ -1010,6 +1096,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     cursor: grabbing;
 }
 
+/* Les boutons + / - / recentrer de la carte, posés par-dessus
+   le dessin grâce à position: absolute et z-index. */
 .controles-carte {
     position: absolute;
     top: 0.8rem;
@@ -1080,6 +1168,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     stroke-dasharray: 6 5;
 }
 
+/* Chaque planète de la carte : un point lumineux + son nom.
+   Au survol ou au clavier, le halo grossit pour montrer laquelle
+   on va ouvrir. */
 .point-planete {
     cursor: pointer;
 }
@@ -1124,6 +1215,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     font-size: 0.85rem;
 }
 
+/* Le panneau qui décrit la planète choisie, à côté de la carte. */
 .fiche-planete {
     padding: 1.5rem;
     background: linear-gradient(145deg, var(--surface) 0%, #0a0a0c 100%);
@@ -1176,6 +1268,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     font-size: 0.82rem;
 }
 
+/* @media = des règles « SEULEMENT SI » l'écran est petit :
+   ici, en dessous de 900px de large (tablette/téléphone),
+   la carte et son panneau passent l'un sous l'autre. */
 @media (max-width: 900px) {
     .zone-carte {
         grid-template-columns: 1fr;
@@ -1186,6 +1281,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     }
 }
 
+/* === SECTION 6 : pied de page + réglages téléphone ===
+   Le bas de page (codes Jedi/Sith) et l'adaptation aux petits écrans. */
 /* ---------- 6. Pied de page, mobile, animations ---------- */
 .pied-page {
     text-align: center;
@@ -1218,6 +1315,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     opacity: 0.75;
 }
 
+/* Téléphone : menu qui passe sous le logo, titres plus petits,
+   grilles en une seule colonne. Même page, juste réorganisée. */
 @media (max-width: 768px) {
     .barre-haut {
         flex-wrap: wrap;
@@ -1283,6 +1382,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     }
 }
 
+/* Accessibilité : si la personne a demandé « moins d'animations »
+   dans son téléphone/ordinateur, on coupe les mouvements. */
 /* Si l'utilisateur demande moins d'animations, on les coupe */
 @media (prefers-reduced-motion: reduce) {
     html {
@@ -1300,6 +1401,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     width: min(1480px, calc(100% - 2rem));
 }
 
+/* === PAGE PLANÈTE : la fiche détaillée d'une planète ===
+   Titre, accroche, sections de texte, liens vers les archives liées. */
 /* ---------- Page planète ---------- */
 .page-planete {
     max-width: 860px;
@@ -1355,6 +1458,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     line-height: 1.75;
 }
 
+/* === PAGE FACTIONS : boutons des camps + soldats ===
+   Chaque faction a sa couleur : les boutons et l'image de la
+   faction choisie prennent cette couleur (variable --couleur-faction). */
 /* ---------- Page factions ---------- */
 .page-factions {
     max-width: 980px;
@@ -1443,6 +1549,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .carte-image { width: 100%; height: auto; display: block; border: 1px solid var(--carte-accent, var(--bordure)); margin-bottom: 0.8rem; }
 .image-fiche { width: 100%; height: auto; display: block; border: 1px solid var(--bordure); margin: 1rem 0; }
 
+/* === ANIMATIONS DOUCES : images qui « respirent », cartes qui se soulèvent ===
+   Que du décor : rien ne change au contenu, ça rend juste le site vivant.
+   La plupart sont des @keyframes rejoués en boucle (infinite). */
 /* ---------- Mouvement : images vivantes et hologramme amélioré ---------- */
 
 /* L'image de faction respire : zoom très lent, comme une caméra qui avance */
@@ -1526,6 +1635,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     to { opacity: 1; }
 }
 
+/* Même idée, en plus visible : caméra qui zoome sur les images,
+   spirale de la galaxie qui tourne, halos qui pulsent plus fort. */
 /* ---------- Mouvement renforcé, bien visible ---------- */
 
 /* Toutes les images de factions : vraie caméra qui zoome et glisse */
@@ -1585,6 +1696,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     animation-duration: 45s;
 }
 
+/* Traînées de vaisseaux et poussière lumineuse par-dessus les images
+   des factions : des points qui traversent ou montent lentement. */
 /* ---------- Traînées de vaisseaux et particules sur les images ---------- */
 
 .cadre-image-faction {
@@ -1649,6 +1762,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     box-shadow: 0 0 8px var(--couleur-trainee, #fff);
 }
 
+/* Une ambiance animée par faction : braises pour les Sith,
+   neige pour le Premier Ordre, pluie pour la Nouvelle République... */
 /* ---------- Une animation différente par faction ---------- */
 
 /* Traînées seulement pour République et Empire */
@@ -1753,6 +1868,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     animation: lumiere-respire 1.6s steps(3) infinite alternate;
 }
 
+/* La carte galactique s'anime : tirs, explosions, signaux,
+   comme si des batailles avaient lieu pendant qu'on regarde. */
 /* ---------- Carte vivante : vaisseaux, batailles, comètes, signaux ---------- */
 
 .vaisseau-point { fill: #ffffff; filter: drop-shadow(0 0 5px #ff5040); }
@@ -1789,6 +1906,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .signal-2 { animation-delay: 0.8s; }
 @keyframes signal-onde { 0% { transform: scale(0.5); opacity: 1; } 100% { transform: scale(2.2); opacity: 0; } }
 
+/* Les images deviennent des hologrammes projetés : cadre lumineux,
+   lignes de balayage, léger scintillement, base de projection en dessous. */
 /* ---------- Images en hologrammes projetés ---------- */
 
 /* Le cadre devient un projecteur : halo coloré, coins lumineux */
@@ -1847,6 +1966,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     animation: lumiere-respire 3s ease-in-out infinite alternate;
 }
 
+/* La légende sous la carte : explique les symboles (planète,
+   vaisseau, menace...) pour qu'on comprenne le dessin. */
 /* ---------- Légende de la carte galactique ---------- */
 
 .legende-carte {
@@ -1930,6 +2051,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .tir-bataille { animation-iteration-count: 10; }
 .explosion-bataille { animation-iteration-count: 9; }
 
+/* === PAGE PERSONNAGES : grille de fiches personnages ===
+   Cartes cliquables qui se soulèvent au survol, comme les archives. */
 /* ---------- Page Personnages ---------- */
 
 .grille-personnages {
@@ -1975,6 +2098,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     padding-left: 1rem;
 }
 
+/* === ATELIER SABRE LASER : on fabrique son sabre ===
+   Choix de la couleur/type de lame et du manche ; le sabre se
+   dessine en CSS (lame lumineuse + manche) et crépite en boucle. */
 /* ---------- Atelier sabre laser ---------- */
 
 .atelier-grille {
@@ -2050,6 +2176,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     box-shadow: 0 0 10px #f8fafc, 0 0 28px #f8fafc, 0 0 55px #94a3b8;
 }
 
+/* Deuxième passe sur le sabre : lame plus fine et brillante,
+   manche plus détaillé. Ces règles écrasent celles du dessus
+   (même sélecteur, plus bas dans le fichier = c'est elles qui gagnent). */
 /* ---------- Sabre plus réaliste ---------- */
 
 .cadre-sabre {
@@ -2152,6 +2281,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     z-index: -1;
 }
 
+/* Petit réglage de structure : le pied de page reste en bas
+   même sur les pages courtes, et boutons précédent/suivant des fiches. */
 /* Pied de page toujours en bas de l'écran */
 body {
     display: flex;
@@ -2170,6 +2301,9 @@ main { flex: 1; }
     flex-wrap: wrap;
 }
 
+/* === PASSE FINALE : harmoniser toutes les pages ===
+   Derniers ajustements communs (titres, cartes, téléphone)
+   pour que tout le site ait la même tête. */
 /* ===== Passe finale : cohérence de toutes les pages ===== */
 ::selection { background: #e10600; color: #fff; }
 html { scroll-behavior: smooth; }
@@ -2198,6 +2332,8 @@ footer, .pied-page { margin-top: auto; }
     .grille-personnages { grid-template-columns: 1fr; }
 }
 
+/* Hologramme plein écran : fines lignes + balayage lumineux
+   par-dessus toute la page, très discret, sans gêner la lecture. */
 /* ===== Ambiance Star Wars : hologramme plein écran ===== */
 body::before {
     content: "";
@@ -2262,6 +2398,8 @@ body::after {
     to { transform: translateY(600vh); }
 }
 
+/* Renfort de l'effet hologramme : scintillement léger des titres
+   et des cartes, comme une projection un peu instable. */
 /* ===== Vrai hologramme : scintillement, lignes, distorsion ===== */
 body::before {
     background:
@@ -2305,6 +2443,9 @@ body::before {
     opacity: .75;
 }
 
+/* === TÉLÉPHONE : derniers réglages petits écrans ===
+   Rien ne doit dépasser sur les côtés, boutons assez grands
+   pour être touchés au doigt, menu en bouton « trois barres ». */
 /* Téléphone : rien ne déborde, tout se touche facilement */
 @media (max-width: 720px) {
     body { overflow-x: hidden; font-size: 16px; }
@@ -2346,6 +2487,8 @@ body::before {
     .barre-outils, .barre-ancres { position: static !important; top: auto !important; }
 }
 
+/* La flèche « retour en haut » : position: fixed, donc toujours
+   visible en bas à droite pendant qu'on fait défiler la page. */
 /* Flèche retour en haut, suit le défilement */
 .fleche-haut {
     position: fixed; right: 1rem; bottom: 1rem; z-index: 80;
@@ -2372,6 +2515,10 @@ body::before {
 }
 body::after { display: none; animation: none; }
 
+/* === ONGLET JEU : ancien jeu Guerre Galactique (archivé) ===
+   Le jeu a déménagé sur son propre site ; ces règles restent ici
+   mais ne servent plus à l'onglet Jeu actuel (voir tout en bas).
+   On les garde au cas où, elles ne gênent pas les autres pages. */
 /* ===== Onglet Jeu : Guerre Galactique ===== */
 .jeux-cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin: 24px 0 36px; }
 .jeu-carte { border: 1px solid #2e3138; border-radius: 6px; padding: 20px; background: #0b0b0d; }
@@ -2440,6 +2587,7 @@ body::after { display: none; animation: none; }
   .journal-guerre { height: 260px; }
 }
 
+/* Jeu archivé, version 2 : couleurs par camp, héros, trajets de flottes. */
 /* ===== Guerre Galactique v2 : couleurs par camp, heros, trajets ===== */
 :root { --couleur-joueur: #e10600; --couleur-ennemi: #38bdf8; }
 .pastille-camp { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 7px; box-shadow: 0 0 8px currentColor; vertical-align: -1px; }
@@ -2492,6 +2640,7 @@ body::after { display: none; animation: none; }
   .carte-heros { padding: 9px 11px; }
 }
 
+/* Jeu archivé, version 3 : planètes détaillées, domination, historique. */
 /* ===== Guerre Galactique v3 : planetes lore, domination, historique ===== */
 .domination-guerre { border: 1px solid #2e3138; border-radius: 6px; background: #0b0b0d; padding: 12px 16px; margin: 16px 0 0; }
 .domination-titre { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 700; font-size: .92rem; margin-bottom: 8px; }
@@ -2601,6 +2750,7 @@ body::after { display: none; animation: none; }
   .historique-guerre { max-height: 180px; padding: 12px 14px; }
 }
 
+/* Jeu archivé, version 4 : grande carte, choix du camp, règles, crédits. */
 /* ===== Guerre Galactique v4 : grande carte, choix immersif, regles, credits ===== */
 .page-jeux { width: min(1540px, calc(100% - 2rem)); }
 .page-jeux .guerre { width: 100%; }
@@ -2690,6 +2840,7 @@ body::after { display: none; animation: none; }
   .journal-guerre { height: 300px; }
 }
 
+/* Jeu archivé, fin de la v4 : rapport de bataille et retour à la carte. */
 /* ===== Guerre Galactique v4 final : rapport, retour carte, harmonisation ===== */
 .rapport-guerre { scroll-margin-top: 18px; margin-top: 30px; border: 1px solid #2e3138; border-radius: 12px;
   padding: clamp(16px, 2.4vw, 28px); background: linear-gradient(160deg, #0d0d11, #070708 60%);
@@ -2727,6 +2878,8 @@ body::after { display: none; animation: none; }
   .bouton-remonter-carte, .page-jeux .bouton-guerre { transition: none; }
 }
 
+/* Jeu archivé, versions 5 à 7 : beaucoup de héros par faction,
+   pouvoirs, mode solo/duo et écran de passage entre joueurs. */
 /* ===== Guerre Galactique v5 : beaucoup de heros par faction ===== */
 .grille-heros { grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 8px; }
 .carte-heros { padding: 9px 11px; font-size: .88rem; }
@@ -2754,6 +2907,8 @@ body::after { display: none; animation: none; }
 #choix-mode .bouton-difficulte { min-width: min(320px, 100%); }
 @media (max-width: 620px) { .passage-carte { padding: 26px 18px; } .passage-carte h3 { font-size: 1.45rem; } }
 
+/* Jeu archivé, version 8 : vraie grande carte galactique,
+   hologramme rouge, zoom. */
 /* ===== Guerre v8 : carte galactique reelle, tres grande, hologramme rouge, zoom ===== */
 .carte-guerre-cadre { position: relative; }
 .carte-guerre { width: 100%; height: auto; aspect-ratio: 1 / 1; min-height: 0; max-height: none;
@@ -2800,6 +2955,7 @@ body::after { display: none; animation: none; }
   .controles-zoom-guerre button { min-width: 44px; min-height: 44px; padding: 6px 10px; }
 }
 
+/* Jeu archivé, version 9 : flottes en transit pendant 1 à 3 tours. */
 /* ===== Guerre v9 : flottes en transit 1 a 3 tours ===== */
 .route-transit { position: absolute; height: 0; border-top: 2px dashed; transform-origin: 0 50%;
   pointer-events: none; z-index: 3; opacity: .75; }
@@ -2816,6 +2972,7 @@ body::after { display: none; animation: none; }
   .flotte-transit .eta-transit { font-size: .6rem; padding: 1px 5px; }
 }
 
+/* Jeu archivé, version 10 : menu des modes Solo / À deux. */
 /* ===== Guerre v10 : vrai menu des modes Solo / A deux ===== */
 .menu-modes-guerre { border: 1px solid rgba(225,6,0,.55); border-radius: 14px;
   padding: clamp(20px, 3.5vw, 42px); margin: 24px 0;
@@ -2866,6 +3023,8 @@ body::after { display: none; animation: none; }
   .carte-mode-guerre:hover { transform: none; }
 }
 
+/* Jeu archivé, version 12 : défilement automatique vers l'étape
+   suivante, halo sur l'étape en cours, duel miroir. */
 /* ===== Guerre v12 : defilement auto vers l'etape suivante, halo, duel miroir ===== */
 .etape-guerre { scroll-margin-top: 18px; border-radius: 14px; padding: 6px 14px 2px; margin: 0 -14px; }
 .etape-guerre.etape-surlignee { animation: halo-etape-guerre 2s ease-out; }
@@ -2880,6 +3039,8 @@ body::after { display: none; animation: none; }
     box-shadow: 0 0 0 2px rgba(250,204,21,.8); }
 }
 
+/* Jeu archivé, version 14 : planètes sans chevauchement,
+   rien ne déborde, molette libre pour zoomer la carte. */
 /* ===== Guerre v14 : planetes sans chevauchement, anti-debordement, molette libre ===== */
 html, body { overflow-x: clip; }
 @supports not (overflow: clip) { html, body { overflow-x: hidden; } }
@@ -2943,6 +3104,8 @@ html { scrollbar-width: thin; scrollbar-color: #7f1d1d #0b0b0d; }
   .badge-heros { right: -13px; top: -8px; }
 }
 
+/* Jeu archivé, version 15 : carte prioritaire, panneau héros
+   large, rapport de bataille en pleine largeur. */
 /* ===== Guerre v15 : carte prioritaire, panneau heros large, rapport pleine largeur ===== */
 .page-jeux { width: min(1920px, calc(100% - 1.5rem)); }
 .page-jeux .guerre-grille {
@@ -3005,6 +3168,8 @@ html { scrollbar-width: thin; scrollbar-color: #7f1d1d #0b0b0d; }
     height: calc(var(--taille-planete, 24px) * .45); }
 }
 
+/* Jeu archivé, version 16 : étiquettes compactes sur la carte,
+   badges discrets quand on zoome fort. */
 /* ===== Guerre v16 : etiquettes compactes, contre-zoom, badges discrets ===== */
 .carte-guerre { --contre-zoom: 1; }
 .planete-guerre { --echelle-etiquette: 1; }
@@ -3055,6 +3220,8 @@ html { scrollbar-width: thin; scrollbar-color: #7f1d1d #0b0b0d; }
   .carte-guerre.zoom-fort .planete-guerre .badge-heros { opacity: .92; }
 }
 
+/* Jeu archivé, version 17 : grande carte pleine largeur,
+   panneau en dessous, plein écran possible. */
 /* ===== Guerre v17 : GRANDE carte pleine largeur, panneau dessous ===== */
 .page-jeux { width: min(2000px, calc(100% - 1rem)); }
 .page-jeux .guerre-grille {
@@ -3108,6 +3275,8 @@ html { scrollbar-width: thin; scrollbar-color: #7f1d1d #0b0b0d; }
     height: calc(var(--taille-planete, 24px) * .34); }
 }
 
+/* Dernier réglage du jeu archivé : bouton « Fin du tour »
+   bien visible et toujours atteignable. */
 /* Bouton Fin du tour bien visible */
 .barre-actions-guerre { position: sticky; top: 0; z-index: 60; background: rgba(5,5,5,.92); padding: 10px 0; backdrop-filter: blur(4px); }
 .bouton-fin-tour { background: linear-gradient(180deg,#facc15,#eab308); border: 2px solid #fde68a; color: #050505; font-weight: 900; letter-spacing: .02em; box-shadow: 0 0 18px rgba(250,204,21,.45); }
@@ -3124,6 +3293,9 @@ html { scrollbar-width: thin; scrollbar-color: #7f1d1d #0b0b0d; }
 .bloc-jeux-etiquette { color: #f87171; font-weight: 800; letter-spacing: .14em; font-size: .82rem; margin: 0; }
 .bloc-jeux-bientot { display: inline-block; border: 1px solid #facc15; color: #fde68a; font-weight: 900; padding: 10px 16px; margin-top: 10px; }
 
+/* === ONGLET JEU ACTUEL : « les jeux déménagent » ===
+   Le bloc d'annonce affiché aujourd'hui : les jeux auront
+   chacun leur propre site, on liste ici ceux qui arrivent. */
 /* ===== Onglet Jeu : les jeux demenagent (v25) ===== */
 .page-jeux-demenagent { padding-top: clamp(28px, 5vw, 64px); padding-bottom: clamp(36px, 6vw, 72px); }
 .jeux-demenagent-badge { display: flex; align-items: center; gap: 14px; color: #ff2a1f; font-family: Orbitron, sans-serif; font-weight: 800; letter-spacing: .32em; font-size: clamp(.72rem, 1.6vw, .9rem); text-transform: uppercase; margin: 0 0 18px; text-shadow: 0 0 14px rgba(225,6,0,.65); }
@@ -3149,6 +3321,8 @@ html { scrollbar-width: thin; scrollbar-color: #7f1d1d #0b0b0d; }
 .bloc-jeux-liste li { border-left: 4px solid #e10600; background: rgba(255,255,255,.035); border-radius: 8px; padding: 12px 16px; line-height: 1.65; }
 .bloc-jeux-liste strong { color: #e8c877; font-family: Cinzel, Orbitron, serif; letter-spacing: .02em; }
 
+/* Petites animations du bloc d'annonce : il entre en douceur,
+   le badge pulse, le titre doré respire. */
 /* ===== v27 : petites animations du bloc « Les jeux déménagent » =====
    Même langage que les cartes/boutons du site : soulèvement au survol,
    halo rouge/doré, reflet qui passe, apparition douce. */
@@ -3203,6 +3377,8 @@ html { scrollbar-width: thin; scrollbar-color: #7f1d1d #0b0b0d; }
   .jeux-demenagent-liste li:hover, .bloc-jeux-liste li:hover, .bloc-jeux-bientot:hover { transform: none; }
 }
 
+/* Liste des prochaines idées de jeux annoncées dans l'onglet Jeu,
+   avec leurs animations d'entrée. Fin du fichier. */
 /* ===== v28 : onglet Jeu, annonces des prochaines idées ===== */
 .jeux-a-venir { margin: clamp(30px,5vw,48px) auto 0; max-width: 860px; border-top: 1px solid rgba(212,175,55,.35); padding-top: clamp(24px,4vw,36px); text-align: center; }
 .jeux-a-venir h2 { font-family: Cinzel, Orbitron, serif; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; font-size: clamp(1.3rem,3.4vw,2rem); color: #e8c877; margin: 0 0 12px; text-shadow: 0 0 18px rgba(250,204,21,.32); animation: jeux-titre-dore-respire 2.6s ease-in-out infinite alternate; }
