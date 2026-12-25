@@ -7,7 +7,7 @@
 <!-- head : réglages invisibles de la page (rien ne s'affiche). -->
 <!-- meta : accents (UTF-8), affichage téléphone, description, couleur du navigateur. -->
 <!-- title : titre de l'onglet. link : icône, polices Google, CSS ; href = adresse (../ = dossier parent). -->
-<!-- preconnect prépare les polices Google ; ?v=28 force le navigateur à recharger le CSS. -->
+<!-- preconnect prépare les polices Google ; ?v=29 force le navigateur à recharger le CSS. -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css?v=28">
+    <link rel="stylesheet" href="../css/style.css?v=29">
 </head>
 <!-- body : tout ce qui s'affiche dans la fenêtre du navigateur. -->
 <!-- class = étiquette de style pour le CSS ; id = nom unique retrouvé par le JavaScript. -->
@@ -43,14 +43,14 @@
     <main class="conteneur page-personnages">
         <!-- Grand titre de la page, puis phrase d'accroche. -->
         <h1 class="titre-planete">Les personnages de la galaxie</h1>
-        <p class="accroche-planete">248 héros, Sith, clones, droïdes et soldats. Cherche un nom, filtre par affiliation, clique une carte pour sa fiche complète.</p>
+        <p class="accroche-planete">248 héros, Sith, clones, droïdes et soldats. Cherche un nom ou un acteur, filtre par affiliation, clique une carte pour sa fiche complète.</p>
         <!-- Barre d'outils : champ de recherche par nom. -->
         <!-- Compteur de résultats, annoncé aux lecteurs d'écran quand il change. -->
         <div class="barre-outils">
             <!-- label = étiquette du champ (cachée à l'œil) ; placeholder = exemple en gris dans le champ vide. -->
             <div class="zone-recherche">
                 <label class="sr-only" for="recherche-personnage">Rechercher un personnage</label>
-                <input type="search" id="recherche-personnage" class="champ-recherche" placeholder="Rechercher un personnage (ex. Vador, Rex, droïdeka…)" autocomplete="off">
+                <input type="search" id="recherche-personnage" class="champ-recherche" placeholder="Rechercher un personnage ou un acteur (ex. Vador, Mark Hamill…)" autocomplete="off">
             </div>
             <span id="compteur-personnages" class="compteur" aria-live="polite">Chargement…</span>
         </div>
@@ -74,9 +74,9 @@
     <!-- script src charge un fichier JavaScript ; ordre : données, logique, puis menu.js. -->
     <!-- archives-sw.js : données des archives. personnages-data.js : classeur des 248 personnages. -->
     <script src="../js/archives-sw.js"></script>
-    <script src="../js/personnages-data.js"></script>
+    <script src="../js/personnages-data.js?v=2"></script>
     <!-- personnages.js : recherche, filtres, grille et fiche. menu.js : menu téléphone et retour en haut. -->
-    <script src="../js/personnages.js"></script>
+    <script src="../js/personnages.js?v=2"></script>
     <script src="../js/menu.js?v=7"></script>
 </body>
 </html>

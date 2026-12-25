@@ -39,10 +39,10 @@ function personnagesVisibles() {
     // Garde ceux qui passent les deux conditions : affiliation ET recherche.
     return personnagesGalaxie.filter((p) =>
         (affiliationChoisie === "Toutes" || p.affiliation === affiliationChoisie)
-        && (!recherche || nettoyerTexte(p.nom + " " + p.titre + " " + p.affiliation).includes(recherche)));
+        && (!recherche || nettoyerTexte(p.nom + " " + (p.acteur || "") + " " + p.titre + " " + p.affiliation).includes(recherche)));
 }
 
-// Dessine la grille de cartes à partir de la liste visible.
+// Dessine la grille : nom + acteur entre parenthèses si connu.
 function afficherGrille() {
     // Liste filtrée à afficher.
     const visibles = personnagesVisibles();
@@ -52,7 +52,7 @@ function afficherGrille() {
     grillePerso.innerHTML = visibles.map((p) => `
         <button type="button" class="carte-personnage" data-nom="${p.nom}" style="--couleur-faction:${couleursAffiliations[p.affiliation]}">
             <span class="etiquette-planete">${p.affiliation}</span>
-            <strong>${p.nom}</strong>
+            <strong>${p.nom}${p.acteur ? ` <span class="acteur-personnage">(${p.acteur})</span>` : ""}</strong>
             <span>${p.titre}</span>
         </button>`).join("") || "<p>Aucun personnage trouvé.</p>";
     // Pour chaque carte de la grille…
@@ -74,7 +74,7 @@ function afficherFiche(nom) {
     fiche.innerHTML = `
         <div class="cadre-image-faction fiche-hologramme">
             <p class="etiquette-planete">${p.affiliation}</p>
-            <h2 class="titre-faction">${p.nom}</h2>
+            <h2 class="titre-faction">${p.nom}${p.acteur ? ` <span class="acteur-personnage acteur-fiche">(${p.acteur})</span>` : ""}</h2>
             <p class="accroche-planete">${p.titre}</p>
             ${p.citation ? `<blockquote class="citation-personnage">« ${p.citation} »</blockquote>` : ""}
             <section class="section-planete"><h2>Présentation</h2><p>${p.presentation}</p></section>

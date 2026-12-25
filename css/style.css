@@ -2172,7 +2172,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     box-shadow: 0 0 18px var(--couleur-faction, transparent);
 }
 
-.carte-personnage strong { font-family: 'Orbitron', sans-serif; }
+.carte-personnage strong { font-family: 'Orbitron', sans-serif; overflow-wrap: anywhere; }
+/* Acteur à côté du nom : plus petit et doré, passe à la ligne sur téléphone. */
+.acteur-personnage { color: #e8c877; font-family: 'Plus Jakarta Sans', sans-serif; font-size: .78em; font-weight: 600; overflow-wrap: anywhere; }
+.acteur-fiche { font-size: .45em; vertical-align: middle; }
 .carte-personnage span:last-child { color: var(--texte-doux); }
 
 /* Fiche du personnage choisi : bloc aéré sous la grille, citation en italique colorée de la
