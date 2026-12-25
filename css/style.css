@@ -3663,3 +3663,6 @@ html { scrollbar-width: thin; scrollbar-color: #7f1d1d #0b0b0d; }
   .jeux-a-venir-liste li::after { display: none; }
   .jeux-a-venir-liste li:hover { transform: none; }
 }
+
+/* Boutons jouer dans onglet Jeu */
+.jeux-jouer { display:flex; flex-wrap:wrap; gap:12px; margin:16px 0 2px; }
