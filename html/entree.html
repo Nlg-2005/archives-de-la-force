@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ouverture — Archives de la Force</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { height:100%; background:#000; overflow:hidden; font-family: Arial, Helvetica, sans-serif; }
+  #etoiles { position:fixed; inset:0; }
+  .etoile { position:absolute; background:#fff; border-radius:50%; }
+
+  /* Texte bleu d'ouverture */
+  #texte-bleu {
+    position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+    color:#4bd5ee; font-size:clamp(20px,4.5vw,44px); line-height:1.5; text-align:left;
+    padding:0 12vw; opacity:0; transition:opacity 1.2s;
+  }
+
+  /* Logo qui apparait puis recule */
+  #logo {
+    position:fixed; inset:0; display:none; align-items:center; justify-content:center;
+    flex-direction:column; color:#ffe81f; text-align:center;
+  }
+  #logo .titre {
+    font-weight:900; letter-spacing:.12em; line-height:1.05;
+    font-size:clamp(34px,9vw,110px);
+    -webkit-text-stroke:2px #ffe81f; color:transparent;
+    text-shadow:0 0 34px rgba(255,232,31,.35);
+  }
+  #logo .trait { width:62%; height:6px; background:#ffe81f; margin:18px 0; box-shadow:0 0 18px rgba(255,232,31,.6); }
+  @keyframes reculLogo {
+    0% { transform:scale(1.25); opacity:0; }
+    12% { opacity:1; }
+    100% { transform:scale(.12); opacity:0; }
+  }
+  #logo.anime { animation:reculLogo 5.5s linear forwards; }
+
+  /* Defilement jaune en perspective */
+  #defilement {
+    position:fixed; inset:0; display:none; overflow:hidden;
+  }
+  #texte-defilant {
+    position:absolute; left:50%; top:0; width:min(680px,84vw);
+    transform:translateX(-50%);
+    color:#ffe81f; text-align:justify; font-weight:700;
+    font-size:clamp(20px,3.2vw,33px); line-height:1.6;
+  }
+  #texte-defilant h2 { text-align:center; font-size:1.15em; margin-bottom:1.2em; letter-spacing:.08em; }
+  #texte-defilant p { margin-bottom:1.4em; }
+  /* Defilement simple, a plat : le bloc part en haut et descend jusqu'en bas */
+  @keyframes defileBas {
+    from { top:2%; opacity:1; }
+    96%  { opacity:1; }
+    to   { top:104%; opacity:0; }
+  }
+  #texte-defilant.anime { animation:defileBas 60s linear forwards; }
+
+  /* Fondu haut du texte */
+  #fondu-haut {
+    position:fixed; left:0; right:0; bottom:0; height:26vh; display:none;
+    background:linear-gradient(to top, #000 40%, transparent);
+    pointer-events:none;
+  }
+
+  /* Page d'entree, avant l'intro */
+  #entree {
+    position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+    flex-direction:column; gap:20px; text-align:center; padding:0 8vw; z-index:20;
+    background:radial-gradient(ellipse at center, rgba(60,0,0,.45), rgba(0,0,0,.92) 70%);
+  }
+  #entree .entree-titre {
+    color:#ffe81f; font-weight:900; letter-spacing:.1em;
+    font-size:clamp(28px,6.5vw,64px); text-shadow:0 0 30px rgba(255,232,31,.35);
+  }
+  #entree .entree-sous { color:#c7ccd4; font-size:clamp(15px,2.4vw,20px); max-width:640px; line-height:1.5; }
+  #entree .entree-note { color:#8a8f98; font-size:14px; }
+  #entrer {
+    background:#0a0a0a; color:#fff; border:2px solid #e10600; cursor:pointer;
+    padding:16px 38px; font-size:clamp(17px,2.6vw,22px); font-weight:700; letter-spacing:.12em;
+  }
+  #entrer:hover { background:#e10600; }
+
+  /* Boutons */
+  #boutons {
+    position:fixed; left:0; right:0; bottom:26px; display:flex; gap:14px;
+    justify-content:center; z-index:10;
+  }
+  #boutons button {
+    background:rgba(10,10,10,.75); color:#c7ccd4; border:1px solid #e10600;
+    padding:10px 22px; font-size:16px; cursor:pointer; letter-spacing:.06em;
+  }
+  #boutons button:hover { background:#e10600; color:#fff; }
+
+  /* Ecran fin de l'apercu */
+  #fin {
+    position:fixed; inset:0; display:none; align-items:center; justify-content:center;
+    flex-direction:column; gap:18px; color:#c7ccd4; text-align:center; padding:0 8vw;
+  }
+  #fin .gros { color:#ffe81f; font-size:clamp(22px,4vw,38px); font-weight:800; letter-spacing:.08em; }
+</style>
+</head>
+<body>
+
+<canvas id="etoiles"></canvas>
+
+<div id="texte-bleu">Il y a bien longtemps, dans une galaxie<br>lointaine, très lointaine...</div>
+
+<div id="logo">
+  <div class="titre">ARCHIVES</div>
+  <div class="trait"></div>
+  <div class="titre">DE LA FORCE</div>
+</div>
+
+<div id="defilement">
+  <div id="texte-defilant">
+    <h2>ARCHIVES DE LA FORCE</h2>
+    <p>La galaxie n'a jamais connu une paix durable. Née dans la lumière de la République, elle a vu les Jedi protéger les mondes pendant des générations, sabre à la main, gardiens d'un ordre fragile.</p>
+    <p>Puis l'ombre est revenue. Les Sith ont frappé, la Guerre des Clones a embrasé les étoiles, et de ses cendres est né l'Empire, qui a écrasé la galaxie sous sa poigne de fer.</p>
+    <p>Pourtant, l'espoir n'est jamais mort. Une Rébellion s'est levée, des héros ordinaires ont renversé un empire, et une Nouvelle République a tenté de rebâtir ce que la guerre avait brisé.</p>
+    <p>Mais dans les ténèbres, une nouvelle menace grandissait déjà : le Premier Ordre, héritier de l'Empire, prêt à faire replonger la galaxie dans la guerre.</p>
+    <p>Toutes ces époques, tous ces héros, toutes ces batailles sont rassemblés ici : les films, les séries et les jeux dans l'ordre, 248 personnages, les factions, les vaisseaux, les espèces, et les 53 planètes de la carte galactique. Bienvenue dans les Archives de la Force.</p>
+  </div>
+</div>
+<div id="fondu-haut"></div>
+
+<div id="fin">
+  <div class="gros">LES SCÈNES ARRIVENT ENSUITE...</div>
+  <div>République, guerre terrestre et spatiale, Empire, Premier Ordre, puis l'arrivée dans les Archives.</div>
+</div>
+
+<div id="entree">
+  <div class="entree-titre">ARCHIVES DE LA FORCE</div>
+  <div class="entree-sous">Un site de fan Star Wars : films, séries, jeux, personnages, factions et carte galactique.</div>
+  <button id="entrer" type="button">ENTRER DANS LE SITE</button>
+  <div class="entree-note">L'intro se lancera, puis le site s'ouvrira.</div>
+</div>
+
+<div id="boutons">
+  <button id="rejouer" type="button">↻ Rejouer</button>
+  <button id="passer" type="button">Passer l'intro ≫</button>
+</div>
+
+<script>
+// Champ d'etoiles dessine sur un canvas
+const canvas = document.getElementById('etoiles');
+const ctx = canvas.getContext('2d');
+let etoiles = [];
+function preparerEtoiles() {
+  canvas.width = innerWidth; canvas.height = innerHeight;
+  etoiles = [];
+  for (let i = 0; i < 260; i++) {
+    etoiles.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, r: Math.random()*1.4+0.3, a: Math.random()*0.7+0.3 });
+  }
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  for (const e of etoiles) {
+    ctx.globalAlpha = e.a; ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, Math.PI*2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+addEventListener('resize', preparerEtoiles);
+preparerEtoiles();
+
+// Deroulement de l'ouverture, en code, sans musique pour l'instant
+const bleu = document.getElementById('texte-bleu');
+const logo = document.getElementById('logo');
+const defilement = document.getElementById('defilement');
+const texte = document.getElementById('texte-defilant');
+const fondu = document.getElementById('fondu-haut');
+const fin = document.getElementById('fin');
+let minuteurs = [];
+
+function plusTard(fn, ms) { minuteurs.push(setTimeout(fn, ms)); }
+
+function jouer() {
+  minuteurs.forEach(clearTimeout); minuteurs = [];
+  fin.style.display = 'none';
+  defilement.style.display = 'none';
+  fondu.style.display = 'none';
+  logo.style.display = 'none';
+  logo.classList.remove('anime');
+  texte.classList.remove('anime');
+  bleu.style.opacity = 0;
+
+  // 1. Texte bleu
+  plusTard(() => { bleu.style.opacity = 1; }, 300);
+  plusTard(() => { bleu.style.opacity = 0; }, 2300);
+
+  // 2. Logo qui apparait juste apres, puis recule dans les etoiles
+  plusTard(() => {
+    logo.style.display = 'flex';
+    void logo.offsetWidth;
+    logo.classList.add('anime');
+  }, 2600);
+  plusTard(() => { logo.style.display = 'none'; }, 8200);
+
+  // 3. Texte jaune : moins d'une seconde apres la fin du titre
+  plusTard(() => {
+    defilement.style.display = 'block';
+    fondu.style.display = 'block';
+    void texte.offsetWidth;
+    texte.classList.add('anime');
+  }, 8800);
+
+  // 4. Fin du texte : les scenes suivront ici, en attendant on montre l'ecran de fin
+  plusTard(() => {
+    defilement.style.display = 'none';
+    fondu.style.display = 'none';
+    fin.style.display = 'flex';
+  }, 69500);
+  // 5. Puis l'accueil du site
+  plusTard(() => { location.href = 'index.html'; }, 75000);
+}
+
+function passer() {
+  // Passer l'intro = aller directement a l'accueil du site
+  location.href = 'index.html';
+}
+
+document.getElementById('rejouer').addEventListener('click', jouer);
+document.getElementById('passer').addEventListener('click', passer);
+
+// Ordre voulu : page d'entree -> intro -> site
+// L'intro ne demarre qu'au clic sur le bouton Entrer
+document.getElementById('entrer').addEventListener('click', () => {
+  document.getElementById('entree').style.display = 'none';
+  jouer();
+});
+</script>
+</body>
+</html>
