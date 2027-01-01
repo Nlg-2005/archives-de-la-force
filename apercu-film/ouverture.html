@@ -268,7 +268,7 @@ function jouer() {
     video.classList.add('anime');
     video.currentTime = 0;
     video.play().catch(() => {});
-  }, 36000);
+  }, 39500);
 
   // 5. Scene 3 juste apres la scene 2 (12,5 s) : le vaisseau separatiste attaque
   const scene3 = document.getElementById('scene-bataille');
@@ -278,13 +278,13 @@ function jouer() {
     scene3.style.display = 'block';
     video3.currentTime = 0;
     video3.play().catch(() => {});
-  }, 48500);
+  }, 52000);
 
   // 6. Fin de l'apercu : les autres scenes suivront
   plusTard(() => {
     scene3.style.display = 'none';
     fin.style.display = 'flex';
-  }, 58500);
+  }, 62000);
 }
 
 function passer() {
