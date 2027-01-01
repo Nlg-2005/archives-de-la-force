@@ -63,6 +63,19 @@
     pointer-events:none;
   }
 
+  /* Scene apres le texte : la camera descend sur le vaisseau */
+  #scene-republique {
+    position:fixed; inset:0; display:none; overflow:hidden; background:#000;
+  }
+  #video-republique {
+    width:100%; height:100%; object-fit:cover;
+  }
+  @keyframes descenteCamera {
+    from { transform:scale(1.18) translateY(-5%); }
+    to   { transform:scale(1.18) translateY(5%); }
+  }
+  #video-republique.anime { animation:descenteCamera 8s linear forwards; }
+
   /* Page d'entree, avant l'intro */
   #entree {
     position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
@@ -136,11 +149,20 @@
   <div class="entree-note">L'intro se lancera, puis le site s'ouvrira.</div>
 </div>
 
+<div id="scene-republique">
+  <video id="video-republique" muted playsinline preload="auto"></video>
+</div>
+
 <div id="boutons">
   <button id="rejouer" type="button">↻ Rejouer</button>
   <button id="passer" type="button">Passer l'intro ≫</button>
 </div>
 
+<script src="../js/video-republique-data.js"></script>
+<script>
+// La video vient du fichier de donnees
+window.addEventListener('load', () => { const v=document.getElementById('video-republique'); if (window.VIDEO_REPUBLIQUE) v.src = window.VIDEO_REPUBLIQUE; });
+</script>
 <script>
 // Champ d'etoiles dessine sur un canvas
 const canvas = document.getElementById('etoiles');
@@ -203,14 +225,26 @@ function jouer() {
     texte.classList.add('anime');
   }, 8800);
 
-  // 4. Fin du texte : les scenes suivront ici, en attendant on montre l'ecran de fin
+  // 4. Quand le texte disparait : la camera descend sur le vaisseau de la Republique
+  const scene = document.getElementById('scene-republique');
+  const video = document.getElementById('video-republique');
   plusTard(() => {
     defilement.style.display = 'none';
     fondu.style.display = 'none';
-    fin.style.display = 'flex';
+    scene.style.display = 'block';
+    video.classList.remove('anime');
+    void video.offsetWidth;
+    video.classList.add('anime');
+    video.currentTime = 0;
+    video.play().catch(() => {});
   }, 74500);
-  // 5. Puis l'accueil du site
-  plusTard(() => { location.href = 'index.html'; }, 80000);
+
+  // 5. Ecran de fin (les autres scenes viendront), puis l'accueil du site
+  plusTard(() => {
+    scene.style.display = 'none';
+    fin.style.display = 'flex';
+  }, 83000);
+  plusTard(() => { location.href = 'index.html'; }, 88500);
 }
 
 function passer() {
