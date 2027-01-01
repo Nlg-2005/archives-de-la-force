@@ -48,18 +48,18 @@
   }
   #texte-defilant h2 { text-align:center; font-size:1.15em; margin-bottom:1.2em; letter-spacing:.08em; }
   #texte-defilant p { margin-bottom:1.4em; }
-  /* Defilement simple, a plat : le bloc part en haut et descend jusqu'en bas */
-  @keyframes defileBas {
-    from { top:2%; opacity:1; }
+  /* Defilement simple, a plat : le texte apparait en bas et monte */
+  @keyframes defileHaut {
+    from { top:100%; opacity:1; }
     96%  { opacity:1; }
-    to   { top:104%; opacity:0; }
+    to   { top:-175%; opacity:0; }
   }
-  #texte-defilant.anime { animation:defileBas 60s linear forwards; }
+  #texte-defilant.anime { animation:defileHaut 65s linear forwards; }
 
   /* Fondu haut du texte */
   #fondu-haut {
-    position:fixed; left:0; right:0; bottom:0; height:26vh; display:none;
-    background:linear-gradient(to top, #000 40%, transparent);
+    position:fixed; left:0; right:0; top:0; height:26vh; display:none;
+    background:linear-gradient(to bottom, #000 40%, transparent);
     pointer-events:none;
   }
 
@@ -208,9 +208,9 @@ function jouer() {
     defilement.style.display = 'none';
     fondu.style.display = 'none';
     fin.style.display = 'flex';
-  }, 69500);
+  }, 74500);
   // 5. Puis l'accueil du site
-  plusTard(() => { location.href = 'index.html'; }, 75000);
+  plusTard(() => { location.href = 'index.html'; }, 80000);
 }
 
 function passer() {
